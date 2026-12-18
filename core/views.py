@@ -260,6 +260,8 @@ def leave_review(request, pk):
 @login_required
 def inbox(request, user_id=None):
     me = request.user
+    if user_id:
+        Message.objects.filter(sender_id=user_id, receiver=me, is_read=False).update(is_read=True)
     # build conversation partner list with a simple loop
     partners = []
     seen = set()
@@ -283,7 +285,6 @@ def inbox(request, user_id=None):
                 notify(other, _("New message"), _("%(name)s sent you a message.") % {"name": me})
             return redirect("thread", user_id=other.id)
         thread = Message.objects.filter(Q(sender=me, receiver=other) | Q(sender=other, receiver=me)).order_by("sent_at")
-        thread.filter(receiver=me, is_read=False).update(is_read=True)
         if other.id not in seen:
             partners.insert(0, {"user": other, "last": None, "unread": 0})
 
