@@ -62,5 +62,5 @@ th{font-size:12px;text-transform:uppercase;color:var(--muted)}
 .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:2fr 1fr;gap:18px}
 @media(max-width:800px){.split{grid-template-columns:1fr}}
-.metric{font-size:32px;font-weight:800;color:var(--brand)}
+.metric{display:block;font-size:32px;font-weight:800;color:var(--brand)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
