@@ -4,7 +4,7 @@ Tutor search and booking platform — final project for **Basics of Information 
 
 Students find approved tutors, book sessions, track progress, leave reviews and chat with tutors. Admins approve tutors, ban users and manage all data.
 
-**Team:** Zhenisbek Rakhat (24B031784)
+**Team:** Zhenisbek Rakhat (24B031784), Rakhymzhan Kuanysh
 
 ## Features (exam checklist)
 
