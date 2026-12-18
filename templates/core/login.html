@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="card form" style="max-width:400px;margin:auto">
+  <h1>{% trans "Log in" %}</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <p><label>{% trans "Username" %}</label>{{ form.username }}</p>
+    <p><label>{% trans "Password" %}</label>{{ form.password }}</p>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn">{% trans "Log in" %}</button>
+  </form>
+  <p class="muted">{% trans "No account?" %} <a href="{% url 'register' %}">{% trans "Sign up" %}</a></p>
+</div>
+{% endblock %}

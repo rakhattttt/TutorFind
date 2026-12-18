@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% trans "Messages" %}</h1>
+<div class="chat">
+  <div class="card conv">
+    {% for p in partners %}
+      <a href="{% url 'thread' p.user.id %}" class="{% if other and other.id == p.user.id %}on{% endif %}"><b>{{ p.user }}</b>{% if p.unread %}<span class="badge">{{ p.unread }}</span>{% endif %}
+        <div class="muted" style="font-size:12px">{{ p.last.body|truncatechars:30|default:"" }}</div></a>
+    {% empty %}<p class="muted">{% trans "No conversations yet." %}</p>{% endfor %}
+  </div>
+  <div class="card">
+    {% if other %}
+      <h2>{{ other }}</h2>
+      <div class="thread" id="thread">
+        {% for m in thread %}<div class="bubble {% if m.sender == user %}me{% endif %}">{{ m.body|linebreaksbr }}<small>{{ m.sent_at|date:"d.m H:i" }}</small></div>
+        {% empty %}<p class="muted">{% trans "Say hello!" %}</p>{% endfor %}
+      </div>
+      <form method="post" class="row" style="margin-top:10px">{% csrf_token %}
+        <input name="body" placeholder="{% trans 'Type a message…' %}" style="flex:1" required autofocus>
+        <button class="btn">{% trans "Send" %}</button>
+      </form>
+      <script>var t=document.getElementById('thread');t.scrollTop=t.scrollHeight;</script>
+    {% else %}<p class="muted">{% trans "Choose a conversation." %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

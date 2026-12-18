@@ -1,0 +1,476 @@
+#
+msgid ""
+msgstr ""
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%(name)s is waiting for approval."
+msgstr "%(name)s ожидает одобрения."
+
+#, python-format
+msgid "%(name)s sent you a message."
+msgstr "%(name)s отправил(а) вам сообщение."
+
+#, python-format
+msgid "%(student)s booked a session on %(date)s."
+msgstr "%(student)s записался(ась) на занятие %(date)s."
+
+#, python-format
+msgid "%(student)s rated you %(n)s/5."
+msgstr "%(student)s оценил(а) вас на %(n)s/5."
+
+msgid "About"
+msgstr "О себе"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Action not allowed."
+msgstr "Действие не разрешено."
+
+msgid "Active"
+msgstr "Активен"
+
+msgid "Active / Upcoming sessions"
+msgstr "Активные / Предстоящие занятия"
+
+msgid "Add new"
+msgstr "Добавить"
+
+msgid "Admin"
+msgstr "Администратор"
+
+msgid "Admin Panel"
+msgstr "Админ-панель"
+
+msgid "Admins only."
+msgstr "Только для администраторов."
+
+msgid "All"
+msgstr "Все"
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "Any"
+msgstr "Любой"
+
+msgid "Approve"
+msgstr "Одобрить"
+
+msgid "Approved"
+msgstr "Одобрен"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Back to Admin Panel"
+msgstr "Назад в админ-панель"
+
+msgid "Ban"
+msgstr "Заблокировать"
+
+msgid "Banned"
+msgstr "Заблокирован"
+
+msgid "Bio"
+msgstr "О себе"
+
+msgid "Book"
+msgstr "Записаться"
+
+msgid "Book a session"
+msgstr "Записаться на занятие"
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "Certificate"
+msgstr "Сертификат"
+
+msgid "Choose a conversation."
+msgstr "Выберите диалог."
+
+msgid "Choose a time in the future."
+msgstr "Выберите время в будущем."
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Complete"
+msgstr "Завершить"
+
+msgid "Completed"
+msgstr "Завершено"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Confirmed"
+msgstr "Подтверждено"
+
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Date and time"
+msgstr "Дата и время"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete?"
+msgstr "Удалить?"
+
+msgid "Deleted."
+msgstr "Удалено."
+
+msgid "Duration"
+msgstr "Длительность"
+
+msgid "Duration (minutes)"
+msgstr "Длительность (минут)"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Filters must be numbers."
+msgstr "Фильтры должны быть числами."
+
+msgid "Find the right tutor for any subject"
+msgstr "Найдите подходящего репетитора по любому предмету"
+
+msgid "Full name"
+msgstr "ФИО"
+
+msgid "Hourly rate (₸)"
+msgstr "Цена за час (₸)"
+
+msgid "I am a"
+msgstr "Я"
+
+msgid "Kazakh"
+msgstr "Казахский"
+
+msgid "Leave a review"
+msgstr "Оставить отзыв"
+
+msgid "Leave empty to keep the current password."
+msgstr "Оставьте пустым, чтобы сохранить текущий пароль."
+
+msgid "Leave review"
+msgstr "Оставить отзыв"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Log in as a student to book a session."
+msgstr "Войдите как студент, чтобы записаться."
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Mark all as read"
+msgstr "Отметить все как прочитанные"
+
+msgid "Mark as read"
+msgstr "Отметить как прочитанное"
+
+msgid "Max price"
+msgstr "Макс. цена"
+
+msgid "Message tutor"
+msgstr "Написать репетитору"
+
+msgid "Messages"
+msgstr "Сообщения"
+
+msgid "Min price"
+msgstr "Мин. цена"
+
+msgid "Min rating"
+msgstr "Мин. рейтинг"
+
+msgid "My profile"
+msgstr "Мой профиль"
+
+msgid "Name (EN)"
+msgstr "Название (EN)"
+
+msgid "Name (KZ)"
+msgstr "Название (KZ)"
+
+msgid "Name (RU)"
+msgstr "Название (RU)"
+
+msgid "New message"
+msgstr "Новое сообщение"
+
+msgid "New review"
+msgstr "Новый отзыв"
+
+msgid "New session request"
+msgstr "Новая заявка на занятие"
+
+msgid "New tutor registered"
+msgstr "Зарегистрирован новый репетитор"
+
+msgid "No account?"
+msgstr "Нет аккаунта?"
+
+msgid "No active sessions."
+msgstr "Нет активных занятий."
+
+msgid "No completed sessions yet."
+msgstr "Пока нет завершённых занятий."
+
+msgid "No conversations yet."
+msgstr "Пока нет диалогов."
+
+msgid "No notifications."
+msgstr "Нет уведомлений."
+
+msgid "No reviews found."
+msgstr "Отзывы не найдены."
+
+msgid "No reviews yet."
+msgstr "Пока нет отзывов."
+
+msgid "No subjects found."
+msgstr "Предметы не найдены."
+
+msgid "No tutors found."
+msgstr "Репетиторы не найдены."
+
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Only students can book sessions."
+msgstr "Записываться могут только студенты."
+
+msgid "Open public page"
+msgstr "Открыть публичную страницу"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Pending"
+msgstr "Ожидает"
+
+msgid "Pending tutors"
+msgstr "Репетиторы на проверке"
+
+msgid "Please update your profile and certificate."
+msgstr "Обновите профиль и сертификат."
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Profile approved"
+msgstr "Профиль одобрен"
+
+msgid "Profile rejected"
+msgstr "Профиль отклонён"
+
+msgid "Profile saved."
+msgstr "Профиль сохранён."
+
+msgid "Rate"
+msgstr "Цена"
+
+msgid "Rating"
+msgstr "Рейтинг"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Rejected"
+msgstr "Отклонён"
+
+msgid "Review"
+msgstr "Отзыв"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "Say hello!"
+msgstr "Поздоровайтесь!"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search tutors, subjects, reviews"
+msgstr "Поиск репетиторов, предметов, отзывов"
+
+msgid "Send"
+msgstr "Отправить"
+
+#, python-format
+msgid "Session on %(date)s is now: %(status)s"
+msgstr "Занятие %(date)s теперь: %(status)s"
+
+msgid "Session requested! The tutor will confirm it."
+msgstr "Заявка отправлена! Репетитор её подтвердит."
+
+msgid "Session status updated"
+msgstr "Статус занятия обновлён"
+
+msgid "Sessions"
+msgstr "Занятия"
+
+msgid "Sessions Completed"
+msgstr "Завершённые занятия"
+
+msgid "Sign up"
+msgstr "Регистрация"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Student"
+msgstr "Студент"
+
+msgid "Subject"
+msgstr "Предмет"
+
+msgid "Subjects"
+msgstr "Предметы"
+
+msgid "Submit"
+msgstr "Отправить"
+
+msgid "Thank you for your review!"
+msgstr "Спасибо за отзыв!"
+
+msgid "This account is inactive."
+msgstr "Этот аккаунт неактивен."
+
+msgid "This tutor is not approved yet."
+msgstr "Этот репетитор ещё не одобрен."
+
+msgid "Total completed"
+msgstr "Всего завершено"
+
+msgid "Total study hours"
+msgstr "Всего часов обучения"
+
+msgid "Tutor"
+msgstr "Репетитор"
+
+msgid "Tutor profile"
+msgstr "Профиль репетитора"
+
+msgid "Tutor profile resubmitted"
+msgstr "Профиль репетитора отправлен повторно"
+
+msgid "Tutor status updated."
+msgstr "Статус репетитора обновлён."
+
+msgid "Tutors"
+msgstr "Репетиторы"
+
+msgid "Type a message…"
+msgstr "Введите сообщение…"
+
+msgid "Unban"
+msgstr "Разблокировать"
+
+msgid "User banned."
+msgstr "Пользователь заблокирован."
+
+msgid "User unbanned."
+msgstr "Пользователь разблокирован."
+
+msgid "Username"
+msgstr "Логин"
+
+msgid "Users"
+msgstr "Пользователи"
+
+msgid "Verified"
+msgstr "Проверен"
+
+msgid "View certificate"
+msgstr "Посмотреть сертификат"
+
+msgid "Welcome to TutorFind!"
+msgstr "Добро пожаловать в TutorFind!"
+
+msgid "Wrong username or password."
+msgstr "Неверный логин или пароль."
+
+msgid "You already reviewed this session."
+msgstr "Вы уже оставили отзыв на это занятие."
+
+msgid "You cannot ban yourself."
+msgstr "Нельзя заблокировать себя."
+
+msgid "You cannot delete yourself."
+msgstr "Нельзя удалить себя."
+
+msgid "Your account has been banned."
+msgstr "Ваш аккаунт заблокирован."
+
+msgid ""
+"Your profile is waiting for admin approval. It will appear in search after "
+"approval."
+msgstr ""
+"Ваш профиль ожидает одобрения администратора. После одобрения он появится в "
+"поиске."
+
+msgid "Your profile was rejected. Update it and save to send it again."
+msgstr ""
+"Ваш профиль отклонён. Обновите его и сохраните, чтобы отправить снова."
+
+msgid "Your tutor profile is now visible in search."
+msgstr "Ваш профиль репетитора теперь виден в поиске."
+
+msgid "about"
+msgstr "о"
+
+msgid "e.g. Python, CS101, patient"
+msgstr "например: Python, CS101, терпеливый"
+
+msgid "hour"
+msgstr "час"
+
+msgid "min"
+msgstr "мин"
+
+msgid "reviews"
+msgstr "отзывов"

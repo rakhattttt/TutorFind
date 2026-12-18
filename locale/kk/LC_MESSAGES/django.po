@@ -1,0 +1,475 @@
+#
+msgid ""
+msgstr ""
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%(name)s is waiting for approval."
+msgstr "%(name)s мақұлдауды күтуде."
+
+#, python-format
+msgid "%(name)s sent you a message."
+msgstr "%(name)s сізге хабарлама жіберді."
+
+#, python-format
+msgid "%(student)s booked a session on %(date)s."
+msgstr "%(student)s %(date)s күніне сабаққа жазылды."
+
+#, python-format
+msgid "%(student)s rated you %(n)s/5."
+msgstr "%(student)s сізді %(n)s/5 деп бағалады."
+
+msgid "About"
+msgstr "Өзі туралы"
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Action not allowed."
+msgstr "Бұл әрекетке рұқсат жоқ."
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Active / Upcoming sessions"
+msgstr "Белсенді / Алдағы сабақтар"
+
+msgid "Add new"
+msgstr "Жаңа қосу"
+
+msgid "Admin"
+msgstr "Әкімші"
+
+msgid "Admin Panel"
+msgstr "Әкімші панелі"
+
+msgid "Admins only."
+msgstr "Тек әкімшілерге."
+
+msgid "All"
+msgstr "Барлығы"
+
+msgid "Already have an account?"
+msgstr "Аккаунтыңыз бар ма?"
+
+msgid "Any"
+msgstr "Кез келген"
+
+msgid "Approve"
+msgstr "Мақұлдау"
+
+msgid "Approved"
+msgstr "Мақұлданған"
+
+msgid "Avatar"
+msgstr "Аватар"
+
+msgid "Back to Admin Panel"
+msgstr "Әкімші панеліне оралу"
+
+msgid "Ban"
+msgstr "Бұғаттау"
+
+msgid "Banned"
+msgstr "Бұғатталған"
+
+msgid "Bio"
+msgstr "Өзі туралы"
+
+msgid "Book"
+msgstr "Жазылу"
+
+msgid "Book a session"
+msgstr "Сабаққа жазылу"
+
+msgid "Cancel"
+msgstr "Болдырмау"
+
+msgid "Cancelled"
+msgstr "Болдырылмаған"
+
+msgid "Certificate"
+msgstr "Сертификат"
+
+msgid "Choose a conversation."
+msgstr "Әңгімені таңдаңыз."
+
+msgid "Choose a time in the future."
+msgstr "Болашақ уақытты таңдаңыз."
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Comment"
+msgstr "Пікір"
+
+msgid "Complete"
+msgstr "Аяқтау"
+
+msgid "Completed"
+msgstr "Аяқталған"
+
+msgid "Confirm"
+msgstr "Растау"
+
+msgid "Confirmed"
+msgstr "Расталған"
+
+msgid "Create account"
+msgstr "Аккаунт құру"
+
+msgid "Date"
+msgstr "Күні"
+
+msgid "Date and time"
+msgstr "Күні мен уақыты"
+
+msgid "Delete"
+msgstr "Жою"
+
+msgid "Delete?"
+msgstr "Жою керек пе?"
+
+msgid "Deleted."
+msgstr "Жойылды."
+
+msgid "Duration"
+msgstr "Ұзақтығы"
+
+msgid "Duration (minutes)"
+msgstr "Ұзақтығы (минут)"
+
+msgid "Edit"
+msgstr "Өңдеу"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "English"
+msgstr "Ағылшынша"
+
+msgid "Filters must be numbers."
+msgstr "Сүзгілер сан болуы керек."
+
+msgid "Find the right tutor for any subject"
+msgstr "Кез келген пәнге лайық репетиторды табыңыз"
+
+msgid "Full name"
+msgstr "Толық аты-жөні"
+
+msgid "Hourly rate (₸)"
+msgstr "Сағаттық баға (₸)"
+
+msgid "I am a"
+msgstr "Мен"
+
+msgid "Kazakh"
+msgstr "Қазақша"
+
+msgid "Leave a review"
+msgstr "Пікір қалдыру"
+
+msgid "Leave empty to keep the current password."
+msgstr "Ағымдағы құпиясөзді сақтау үшін бос қалдырыңыз."
+
+msgid "Leave review"
+msgstr "Пікір қалдыру"
+
+msgid "Log in"
+msgstr "Кіру"
+
+msgid "Log in as a student to book a session."
+msgstr "Сабаққа жазылу үшін студент ретінде кіріңіз."
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid "Mark all as read"
+msgstr "Барлығын оқылды деп белгілеу"
+
+msgid "Mark as read"
+msgstr "Оқылды деп белгілеу"
+
+msgid "Max price"
+msgstr "Ең жоғары баға"
+
+msgid "Message tutor"
+msgstr "Репетиторға жазу"
+
+msgid "Messages"
+msgstr "Хабарламалар"
+
+msgid "Min price"
+msgstr "Ең төменгі баға"
+
+msgid "Min rating"
+msgstr "Ең төменгі рейтинг"
+
+msgid "My profile"
+msgstr "Менің профилім"
+
+msgid "Name (EN)"
+msgstr "Атауы (EN)"
+
+msgid "Name (KZ)"
+msgstr "Атауы (KZ)"
+
+msgid "Name (RU)"
+msgstr "Атауы (RU)"
+
+msgid "New message"
+msgstr "Жаңа хабарлама"
+
+msgid "New review"
+msgstr "Жаңа пікір"
+
+msgid "New session request"
+msgstr "Жаңа сабаққа сұраныс"
+
+msgid "New tutor registered"
+msgstr "Жаңа репетитор тіркелді"
+
+msgid "No account?"
+msgstr "Аккаунтыңыз жоқ па?"
+
+msgid "No active sessions."
+msgstr "Белсенді сабақтар жоқ."
+
+msgid "No completed sessions yet."
+msgstr "Әзірге аяқталған сабақтар жоқ."
+
+msgid "No conversations yet."
+msgstr "Әзірге әңгімелер жоқ."
+
+msgid "No notifications."
+msgstr "Хабарландырулар жоқ."
+
+msgid "No reviews found."
+msgstr "Пікірлер табылмады."
+
+msgid "No reviews yet."
+msgstr "Әзірге пікірлер жоқ."
+
+msgid "No subjects found."
+msgstr "Пәндер табылмады."
+
+msgid "No tutors found."
+msgstr "Репетиторлар табылмады."
+
+msgid "Nothing found."
+msgstr "Ештеңе табылмады."
+
+msgid "Notifications"
+msgstr "Хабарландырулар"
+
+msgid "Only students can book sessions."
+msgstr "Сабаққа тек студенттер жазыла алады."
+
+msgid "Open public page"
+msgstr "Ашық парақшаны ашу"
+
+msgid "Password"
+msgstr "Құпиясөз"
+
+msgid "Pending"
+msgstr "Күтуде"
+
+msgid "Pending tutors"
+msgstr "Күтудегі репетиторлар"
+
+msgid "Please update your profile and certificate."
+msgstr "Профиліңізді және сертификатыңызды жаңартыңыз."
+
+msgid "Preview"
+msgstr "Алдын ала қарау"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Profile approved"
+msgstr "Профиль мақұлданды"
+
+msgid "Profile rejected"
+msgstr "Профиль қабылданбады"
+
+msgid "Profile saved."
+msgstr "Профиль сақталды."
+
+msgid "Rate"
+msgstr "Баға"
+
+msgid "Rating"
+msgstr "Рейтинг"
+
+msgid "Reject"
+msgstr "Қабылдамау"
+
+msgid "Rejected"
+msgstr "Қабылданбаған"
+
+msgid "Review"
+msgstr "Пікір"
+
+msgid "Reviews"
+msgstr "Пікірлер"
+
+msgid "Role"
+msgstr "Рөлі"
+
+msgid "Russian"
+msgstr "Орысша"
+
+msgid "Save"
+msgstr "Сақтау"
+
+msgid "Saved."
+msgstr "Сақталды."
+
+msgid "Say hello!"
+msgstr "Сәлем жазыңыз!"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "Search tutors, subjects, reviews"
+msgstr "Репетиторларды, пәндерді, пікірлерді іздеу"
+
+msgid "Send"
+msgstr "Жіберу"
+
+#, python-format
+msgid "Session on %(date)s is now: %(status)s"
+msgstr "%(date)s сабағының мәртебесі: %(status)s"
+
+msgid "Session requested! The tutor will confirm it."
+msgstr "Сұраныс жіберілді! Репетитор оны растайды."
+
+msgid "Session status updated"
+msgstr "Сабақ мәртебесі жаңартылды"
+
+msgid "Sessions"
+msgstr "Сабақтар"
+
+msgid "Sessions Completed"
+msgstr "Аяқталған сабақтар"
+
+msgid "Sign up"
+msgstr "Тіркелу"
+
+msgid "Status"
+msgstr "Мәртебесі"
+
+msgid "Student"
+msgstr "Студент"
+
+msgid "Subject"
+msgstr "Пән"
+
+msgid "Subjects"
+msgstr "Пәндер"
+
+msgid "Submit"
+msgstr "Жіберу"
+
+msgid "Thank you for your review!"
+msgstr "Пікіріңізге рахмет!"
+
+msgid "This account is inactive."
+msgstr "Бұл аккаунт белсенді емес."
+
+msgid "This tutor is not approved yet."
+msgstr "Бұл репетитор әлі мақұлданбаған."
+
+msgid "Total completed"
+msgstr "Барлығы аяқталды"
+
+msgid "Total study hours"
+msgstr "Жалпы оқу сағаттары"
+
+msgid "Tutor"
+msgstr "Репетитор"
+
+msgid "Tutor profile"
+msgstr "Репетитор профилі"
+
+msgid "Tutor profile resubmitted"
+msgstr "Репетитор профилі қайта жіберілді"
+
+msgid "Tutor status updated."
+msgstr "Репетитор мәртебесі жаңартылды."
+
+msgid "Tutors"
+msgstr "Репетиторлар"
+
+msgid "Type a message…"
+msgstr "Хабарлама жазыңыз…"
+
+msgid "Unban"
+msgstr "Бұғаттан шығару"
+
+msgid "User banned."
+msgstr "Пайдаланушы бұғатталды."
+
+msgid "User unbanned."
+msgstr "Пайдаланушы бұғаттан шығарылды."
+
+msgid "Username"
+msgstr "Логин"
+
+msgid "Users"
+msgstr "Пайдаланушылар"
+
+msgid "Verified"
+msgstr "Тексерілген"
+
+msgid "View certificate"
+msgstr "Сертификатты көру"
+
+msgid "Welcome to TutorFind!"
+msgstr "TutorFind-қа қош келдіңіз!"
+
+msgid "Wrong username or password."
+msgstr "Логин немесе құпиясөз қате."
+
+msgid "You already reviewed this session."
+msgstr "Сіз бұл сабаққа пікір қалдырдыңыз."
+
+msgid "You cannot ban yourself."
+msgstr "Өзіңізді бұғаттай алмайсыз."
+
+msgid "You cannot delete yourself."
+msgstr "Өзіңізді жоя алмайсыз."
+
+msgid "Your account has been banned."
+msgstr "Сіздің аккаунтыңыз бұғатталды."
+
+msgid ""
+"Your profile is waiting for admin approval. It will appear in search after "
+"approval."
+msgstr ""
+"Профиліңіз әкімшінің мақұлдауын күтуде. Мақұлданғаннан кейін іздеуде пайда "
+"болады."
+
+msgid "Your profile was rejected. Update it and save to send it again."
+msgstr "Профиліңіз қабылданбады. Оны жаңартып, қайта жіберу үшін сақтаңыз."
+
+msgid "Your tutor profile is now visible in search."
+msgstr "Репетитор профиліңіз енді іздеуде көрінеді."
+
+msgid "about"
+msgstr "туралы"
+
+msgid "e.g. Python, CS101, patient"
+msgstr "мысалы: Python, CS101, шыдамды"
+
+msgid "hour"
+msgstr "сағат"
+
+msgid "min"
+msgstr "мин"
+
+msgid "reviews"
+msgstr "пікір"

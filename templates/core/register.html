@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="card form" style="max-width:440px;margin:auto">
+  <h1>{% trans "Sign up" %}</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">{% trans "Create account" %}</button></form>
+  <p class="muted">{% trans "Already have an account?" %} <a href="{% url 'login' %}">{% trans "Log in" %}</a></p>
+</div>
+{% endblock %}

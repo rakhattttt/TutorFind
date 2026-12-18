@@ -1,0 +1,9 @@
+{% load i18n %}<div class="card tutor">
+  {% if t.avatar %}<img class="avatar" src="{{ t.avatar.url }}" alt="">{% else %}<div class="avatar">{{ t.user.full_name|first|default:t.user.username|first|upper }}</div>{% endif %}
+  <div>
+    <h3><a href="{% url 'tutor_detail' t.pk %}">{{ t.user }}</a> {% if t.approval_status == 'APPROVED' %}<span title="{% trans 'Verified' %}">✔</span>{% endif %}</h3>
+    <div class="muted">{{ t.subject.code }} · {{ t.subject.name }}</div>
+    <div><span class="stars">★</span> {{ t.avg_rating|floatformat:1 }} · <b>{{ t.hourly_rate|floatformat:0 }} ₸</b>/{% trans "hour" %}</div>
+    <div class="muted" style="font-size:13px;margin-top:4px">{{ t.bio|truncatechars:90 }}</div>
+  </div>
+</div>

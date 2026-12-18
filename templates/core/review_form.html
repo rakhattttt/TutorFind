@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<div class="card form" style="max-width:480px;margin:auto">
+  <h1>{% trans "Leave a review" %}</h1>
+  <p class="muted">{{ s.tutor }} · {{ s.subject.code }} · {{ s.scheduled_at|date:"d.m.Y" }}</p>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">{% trans "Submit" %}</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static i18n %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}TutorFind{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <a class="brand" href="{% url 'home' %}">Tutor<span>Find</span></a>
+  <div class="links">
+    <a href="{% url 'home' %}">{% trans "Search" %}</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'sessions' %}">{% trans "Sessions" %}</a>
+      <a href="{% url 'inbox' %}">{% trans "Messages" %}{% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</a>
+      <a href="{% url 'notifications' %}">{% trans "Notifications" %}{% if unread_notifications %}<span class="badge">{{ unread_notifications }}</span>{% endif %}</a>
+      <a href="{% url 'profile' %}">{% trans "Profile" %}</a>
+      {% if user.is_admin_role %}<a href="{% url 'admin_panel' %}">{% trans "Admin Panel" %}</a>{% endif %}
+    {% endif %}
+  </div>
+  <div class="langs">
+    <a href="{% url 'set_language' %}?language=en&next={{ request.get_full_path|urlencode }}" class="{% if LANG == 'en' %}on{% endif %}">EN</a>
+    <a href="{% url 'set_language' %}?language=kk&next={{ request.get_full_path|urlencode }}" class="{% if LANG == 'kk' %}on{% endif %}">KZ</a>
+    <a href="{% url 'set_language' %}?language=ru&next={{ request.get_full_path|urlencode }}" class="{% if LANG == 'ru' %}on{% endif %}">RU</a>
+  </div>
+  {% if user.is_authenticated %}
+    <span class="muted">{{ user }} · <span class="pill">{{ user.role|default:"Admin" }}</span></span>
+    <a class="btn sm ghost" href="{% url 'logout' %}">{% trans "Log out" %}</a>
+  {% else %}
+    <a href="{% url 'login' %}">{% trans "Log in" %}</a>
+    <a class="btn sm" href="{% url 'register' %}">{% trans "Sign up" %}</a>
+  {% endif %}
+</div></nav>
+<div class="wrap">
+  {% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</div>
+<footer>TutorFind © 2026 · {% trans "Find the right tutor for any subject" %}</footer>
+</body>
+</html>

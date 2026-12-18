@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% trans "Sessions" %}</h1>
+<div class="card"><h2>{% trans "Active / Upcoming sessions" %}</h2>
+<table>
+  <tr><th>{% trans "Date" %}</th><th>{% trans "Student" %}</th><th>{% trans "Tutor" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Duration" %}</th><th>{% trans "Status" %}</th><th></th></tr>
+  {% for s in active %}
+  <tr>
+    <td>{{ s.scheduled_at|date:"d.m.Y H:i" }}</td><td>{{ s.student }}</td><td>{{ s.tutor }}</td><td>{{ s.subject.code }}</td>
+    <td>{{ s.duration_minutes }} {% trans "min" %}</td><td><span class="pill {{ s.status }}">{{ s.get_status_display }}</span></td>
+    <td>
+      {% if user.is_tutor or user.is_admin_role %}
+        {% if s.status == 'PENDING' %}<form class="inline" method="post" action="{% url 'session_action' s.pk 'confirm' %}">{% csrf_token %}<button class="btn sm ok">{% trans "Confirm" %}</button></form>{% endif %}
+        {% if s.status == 'CONFIRMED' %}<form class="inline" method="post" action="{% url 'session_action' s.pk 'complete' %}">{% csrf_token %}<button class="btn sm">{% trans "Complete" %}</button></form>{% endif %}
+      {% endif %}
+      <form class="inline" method="post" action="{% url 'session_action' s.pk 'cancel' %}">{% csrf_token %}<button class="btn sm bad">{% trans "Cancel" %}</button></form>
+    </td>
+  </tr>
+  {% empty %}<tr><td colspan="7" class="muted">{% trans "No active sessions." %}</td></tr>{% endfor %}
+</table>
+</div>
+
+<div class="card"><h2>{% trans "Sessions Completed" %}</h2>
+  <div class="row" style="margin-bottom:12px">
+    <div class="stat"><span class="muted">{% trans "Total completed" %}</span><span class="metric">{{ total_completed }}</span></div>
+    <div class="stat"><span class="muted">{% trans "Total study hours" %}</span><span class="metric">{{ total_hours }}</span></div>
+  </div>
+<table>
+  <tr><th>{% trans "Date" %}</th><th>{% trans "Student" %}</th><th>{% trans "Tutor" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Duration" %}</th><th>{% trans "Review" %}</th></tr>
+  {% for s in completed %}
+  <tr>
+    <td>{{ s.scheduled_at|date:"d.m.Y H:i" }}</td><td>{{ s.student }}</td><td>{{ s.tutor }}</td><td>{{ s.subject.code }}</td><td>{{ s.duration_minutes }} {% trans "min" %}</td>
+    <td>{% if s.review %}<span class="stars">{% for i in "12345" %}{% if forloop.counter <= s.review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
+        {% elif user == s.student %}<a class="btn sm warn" href="{% url 'leave_review' s.pk %}">{% trans "Leave review" %}</a>
+        {% else %}<span class="muted">—</span>{% endif %}</td>
+  </tr>
+  {% empty %}<tr><td colspan="6" class="muted">{% trans "No completed sessions yet." %}</td></tr>{% endfor %}
+</table>
+</div>
+
+{% if cancelled %}
+<div class="card"><h2>{% trans "Cancelled" %}</h2>
+  {% for s in cancelled %}<div class="muted">{{ s.scheduled_at|date:"d.m.Y H:i" }} · {{ s.student }} → {{ s.tutor }}</div>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}
