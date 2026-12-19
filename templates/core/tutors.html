@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Find tutors" %}{% endblock %}
+{% block content %}
+{% url 'tutors' as base %}
+<div class="container">
+  <div class="page-head"><h1>{% trans "Find tutors" %}</h1><p>{% trans "Every tutor here is verified by our team. Compare up to 3, save favourites, and book a real slot." %}</p></div>
+  <div class="split-left mt-2">
+    <aside class="filter-desktop" aria-label="{% trans 'Filters' %}">
+      <div class="card">{% include "core/_filters.html" with fid="d" %}</div>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <div class="row">
+          <button class="btn btn-secondary filter-mobile-btn" data-drawer-open="filters-drawer"><i data-lucide="sliders-horizontal"></i>{% trans "Filters" %}{% if chips %} <span class="count">{{ chips|length }}</span>{% endif %}</button>
+          <span class="muted"><b style="color:var(--ink)">{{ total }}</b> {% blocktrans count n=total %}tutor{% plural %}tutors{% endblocktrans %}</span>
+        </div>
+        <div class="row">
+          <form method="get" class="row" style="gap:8px">
+            {% for k, v in request.GET.lists %}{% if k != 'sort' and k != 'page' %}{% for x in v %}<input type="hidden" name="{{ k }}" value="{{ x }}">{% endfor %}{% endif %}{% endfor %}
+            <label class="sr-only" for="sort">{% trans "Sort by" %}</label>
+            <select id="sort" name="sort" data-autosubmit style="min-width:170px">{% for k, label in sorts %}<option value="{{ k }}" {% if k == sort %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+            <noscript><button class="btn btn-secondary">{% trans "Apply" %}</button></noscript>
+          </form>
+          <div class="seg" role="group" aria-label="{% trans 'View' %}"><button data-view="grid" class="on" aria-label="{% trans 'Grid view' %}"><i data-lucide="layout-grid"></i></button><button data-view="list" aria-label="{% trans 'List view' %}"><i data-lucide="list"></i></button></div>
+        </div>
+      </div>
+      {% if chips %}
+      <div class="active-chips">
+        {% for key, val, label in chips %}<a class="chip on" href="{{ base }}?{% qs_remove key val %}" aria-label="{% trans 'Remove filter' %} {{ label }}">{{ label }}<i data-lucide="x" class="x"></i></a>{% endfor %}
+        <a class="btn btn-ghost btn-sm" href="{{ base }}{% if sort != 'match' %}?sort={{ sort }}{% endif %}">{% trans "Clear all" %}</a>
+      </div>
+      {% endif %}
+      <div class="grid g2" id="tutor-grid">
+        {% for t in page %}{% include "partials/tutor_card.html" with compare=1 %}{% empty %}
+          <div class="card" style="grid-column:1/-1">{% trans "No tutors match these filters" as e1 %}{% trans "Try removing a filter or raising your price limit." as e2 %}{% trans "Clear all filters" as e3 %}{% include "partials/empty.html" with icon="search-x" title=e1 text=e2 cta=e3 cta_url=base %}</div>
+        {% endfor %}
+      </div>
+      {% if page.paginator.num_pages > 1 %}
+      <nav class="pagination" aria-label="{% trans 'Pages' %}">
+        {% if page.has_previous %}<a href="?{% qs page=page.previous_page_number %}" aria-label="{% trans 'Previous' %}"><i data-lucide="chevron-left"></i></a>{% endif %}
+        {% for n in page.paginator.page_range %}{% if n == page.number %}<span class="on" aria-current="page">{{ n }}</span>{% else %}<a href="?{% qs page=n %}">{{ n }}</a>{% endif %}{% endfor %}
+        {% if page.has_next %}<a href="?{% qs page=page.next_page_number %}" aria-label="{% trans 'Next' %}"><i data-lucide="chevron-right"></i></a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="drawer left" id="filters-drawer" role="dialog" aria-modal="true" aria-label="{% trans 'Filters' %}">
+  <div class="scrim"></div>
+  <div class="panel"><div class="row between mb-2"><h3 class="mb-0">{% trans "Filters" %}</h3><button class="icon-btn" data-drawer-close aria-label="{% trans 'Close' %}"><i data-lucide="x"></i></button></div>
+    {% include "core/_filters.html" with fid="m" %}</div>
+</div>
+
+<div class="compare-tray" id="compare-tray" data-url="{% url 'compare' %}" aria-live="polite">
+  <i data-lucide="columns-3"></i><span>{% trans "Compare" %} <b id="compare-count">0</b>/3</span>
+  <button class="btn btn-sm btn-secondary" id="compare-clear">{% trans "Clear" %}</button>
+  <a class="btn btn-sm" id="compare-go" href="{% url 'compare' %}">{% trans "Compare now" %}<i data-lucide="arrow-right"></i></a>
+</div>
+{% endblock %}

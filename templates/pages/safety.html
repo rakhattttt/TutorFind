@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Trust & safety" %}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head"><span class="eyebrow">{% trans "Trust & safety" %}</span><h1>{% trans "How we keep TutorFind safe" %}</h1></div>
+  <div class="prose mt-2">
+    <h2>{% trans "Tutor verification" %}</h2>
+    <ol><li>{% trans "The tutor uploads a diploma, transcript or certificate (PDF or image, max 5 MB)." %}</li>
+      <li>{% trans "An admin checks the document against the profile and the subjects listed." %}</li>
+      <li>{% trans "The admin approves, requests changes with a written reason, or rejects." %}</li>
+      <li>{% trans "Only approved tutors appear in search. Documents are private and never shown publicly." %}</li></ol>
+    <h2>{% trans "Honest reviews" %}</h2>
+    <p>{% trans "Only a student who completed a lesson can review it, once. Anyone can report a review; moderators can hide it and the rating is recalculated." %}</p>
+    <h2>{% trans "Academic honesty" %}</h2>
+    <p>{% trans "Tutors explain and practise with you. They do not write graded assignments or take exams for students. Accounts that do this are suspended." %}</p>
+    <h2>{% trans "Meeting in person" %}</h2>
+    <p>{% trans "Meet in public campus spaces such as libraries or study rooms. The meetup place is shown only after a lesson is confirmed." %}</p>
+    <h2>{% trans "Disputes" %}</h2>
+    <p>{% trans "If something went wrong, open a dispute from the lesson page within 7 days. Our team reviews it within 1 business day and can mark the lesson refunded." %}</p>
+  </div>
+  <div class="row mt-3"><a class="btn" href="{% url 'contact' %}?kind=DISPUTE">{% trans "Report a problem" %}</a><a class="btn btn-secondary" href="{% url 'faq' %}">{% trans "Read the FAQ" %}</a></div>
+</div>
+{% endblock %}

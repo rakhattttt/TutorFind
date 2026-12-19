@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Become a tutor" %}{% endblock %}
+{% block content %}
+<section class="hero"><div class="container hero-grid">
+  <div><span class="eyebrow">{% trans "Become a tutor" %}</span><h1>{% trans "Teach what you're great at." %}</h1>
+    <p class="lead">{% trans "Set your own rate and hours, teach online or on campus, and get paid directly by students. Verification takes about 48 hours." %}</p>
+    <div class="row mt-3"><a class="btn btn-lg" href="{% url 'register' %}?role=tutor">{% trans "Apply now" %}</a><a class="btn btn-lg btn-secondary" href="#estimator">{% trans "Estimate earnings" %}</a></div></div>
+  <div class="card" id="estimator">
+    <h3>{% trans "Earnings estimator" %}</h3>
+    <div class="field mt-2"><label for="est-hours">{% trans "Hours per week" %}: <b id="est-hours-out">6</b></label><input type="range" id="est-hours" min="1" max="30" value="6"></div>
+    <div class="field"><label for="est-rate">{% trans "Your hourly rate" %}: <b id="est-rate-out">6 000 ₸</b></label><input type="range" id="est-rate" min="2500" max="12000" step="500" value="6000"></div>
+    <div class="grid g2"><div class="card" style="background:var(--canvas)"><div class="small muted">{% trans "Per week" %}</div><div class="price" id="est-week">—</div></div><div class="card" style="background:var(--brand-tint);border-color:var(--brand-line)"><div class="small muted">{% trans "Per month (≈4.3 weeks)" %}</div><div class="price" style="color:var(--brand)" id="est-month">—</div></div></div>
+    <p class="tiny muted mt-1 mb-0">{% trans "Estimate only. TutorFind charges no commission in this version." %}</p>
+  </div>
+</div></section>
+<div class="container section-sm">
+  <div class="grid g3">
+    <div class="card"><i data-lucide="calendar-clock" style="color:var(--brand)"></i><h3 class="mt-2">{% trans "Your schedule" %}</h3><p class="muted mb-0">{% trans "Open only the hours you want. Accept or decline every request." %}</p></div>
+    <div class="card"><i data-lucide="badge-check" style="color:var(--brand)"></i><h3 class="mt-2">{% trans "Verified badge" %}</h3><p class="muted mb-0">{% trans "Approved tutors get a badge that students trust." %}</p></div>
+    <div class="card"><i data-lucide="line-chart" style="color:var(--brand)"></i><h3 class="mt-2">{% trans "Tutor studio" %}</h3><p class="muted mb-0">{% trans "Requests, earnings charts, ratings and a profile checklist in one place." %}</p></div>
+  </div>
+</div>
+{% endblock %}

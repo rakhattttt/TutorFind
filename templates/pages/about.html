@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "About" %}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head"><span class="eyebrow">{% trans "About TutorFind" %}</span><h1>{% trans "Built by students, for students" %}</h1>
+    <p>{% trans "TutorFind started as a Basics of Information Systems project at KBTU. Finding a good tutor in Kazakhstan usually means asking in Telegram chats with no way to check qualifications, prices or reviews. We wanted one trusted place for that." %}</p></div>
+  <div class="grid g4 mt-3">
+    <div class="card kpi"><span class="lbl">{% trans "Verified tutors" %}</span><span class="val" data-count="{{ stats.tutors }}">{{ stats.tutors }}</span></div>
+    <div class="card kpi"><span class="lbl">{% trans "Lessons completed" %}</span><span class="val" data-count="{{ stats.completed }}">{{ stats.completed }}</span></div>
+    <div class="card kpi"><span class="lbl">{% trans "Average rating" %}</span><span class="val">{{ stats.rating }}</span></div>
+    <div class="card kpi"><span class="lbl">{% trans "Subjects covered" %}</span><span class="val">{{ stats.subjects }}</span></div>
+  </div>
+  <div class="grid g3 mt-3">
+    <div class="card"><i data-lucide="target" style="color:var(--brand)"></i><h3 class="mt-2">{% trans "Our mission" %}</h3><p class="muted mb-0">{% trans "Make expert help affordable and trustworthy for every university student, in the language they think in." %}</p></div>
+    <div class="card"><i data-lucide="users" style="color:var(--brand)"></i><h3 class="mt-2">{% trans "The team" %}</h3><p class="muted mb-0">{% trans "Zhenisbek Rakhat and Rakhymzhan Kuanysh, Site and Information Technologies, KBTU." %}</p></div>
+    <div class="card"><i data-lucide="code-2" style="color:var(--brand)"></i><h3 class="mt-2">{% trans "How it's built" %}</h3><p class="muted mb-0">{% trans "Django, SQLite and plain HTML/CSS/JS: fast, accessible and easy to run anywhere." %}</p></div>
+  </div>
+  <div class="row mt-3"><a class="btn" href="{% url 'tutors' %}">{% trans "Find a tutor" %}</a><a class="btn btn-secondary" href="{% url 'contact' %}">{% trans "Contact us" %}</a></div>
+</div>
+{% endblock %}

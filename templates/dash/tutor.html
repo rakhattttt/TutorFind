@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% load i18n tf static %}
+{% block title %}{% trans "Tutor studio" %}{% endblock %}
+{% block charts %}<script src="{% static 'vendor/chart.umd.min.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head row between"><div><h1 class="mb-0">{% trans "Tutor studio" %}</h1><p class="mb-0">{% blocktrans with n=user.full_name|default:user.username %}Welcome back, {{ n }}.{% endblocktrans %}</p></div>
+    <div class="row"><a class="btn btn-secondary" href="{% url 'tutor_detail' tp.pk %}"><i data-lucide="eye"></i>{% trans "Public profile" %}</a><a class="btn" href="{% url 'settings' %}?tab=availability"><i data-lucide="calendar-clock"></i>{% trans "Edit availability" %}</a></div></div>
+
+  {% if tp.approval_status != 'APPROVED' %}
+  <div class="alert {% if tp.approval_status == 'PENDING' %}alert-info{% else %}alert-warn{% endif %} mt-2"><i data-lucide="shield-alert"></i><div class="flex-1">
+    <b>{% trans "Verification:" %} {{ tp.get_approval_status_display }}</b>
+    {% if tp.approval_status == 'PENDING' %}<div class="small">{% trans "Your profile is hidden from search until an admin approves it. Make sure your certificate is uploaded." %}</div>
+    {% else %}<div class="small"><b>{% trans "Admin feedback:" %}</b> {{ tp.admin_feedback|default:"—" }}</div>{% endif %}</div>
+    <a class="btn btn-sm" href="{% url 'settings' %}?tab=teaching">{% trans "Update profile" %}</a></div>
+  {% endif %}
+
+  <div class="grid g4 mt-3">
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico" style="background:var(--warn-tint);color:var(--warn)"><i data-lucide="inbox"></i></span>{% trans "Pending requests" %}</span><span class="val">{{ kpi.pending }}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="calendar-check"></i></span>{% trans "Upcoming lessons" %}</span><span class="val">{{ kpi.upcoming }}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="wallet"></i></span>{% trans "Est. earnings this month" %}</span><span class="val" style="font-size:24px">{{ kpi.earnings|money }}</span><span class="sub">{% trans "Confirmed + completed lessons" %}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico" style="background:var(--warn-tint);color:var(--star)"><i data-lucide="star"></i></span>{% trans "Rating · acceptance" %}</span><span class="val">{{ tp.avg_rating|floatformat:1 }} <small class="muted" style="font-size:15px">· {{ stats.acceptance }}%</small></span><span class="sub">{% blocktrans count n=tp.review_count %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktrans %}</span></div>
+  </div>
+
+  <div class="grid mt-3" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+    <section class="card">
+      <div class="card-head"><h3>{% trans "Request queue" %}</h3><a class="small" href="{% url 'sessions' %}?status=PENDING">{% trans "All requests" %}</a></div>
+      {% for s in proposals %}
+        <div class="req"><span class="kpi-ico" style="background:var(--info-tint);color:var(--info)"><i data-lucide="calendar-clock"></i></span><div class="who"><b>{{ s.student }}</b> {% trans "proposed a new time" %}<div class="small muted">{{ s.proposed_at|date:"D j M, H:i" }} · {{ s.status_note|cut:"RESCHEDULE: " }}</div></div>
+          <form method="post" action="{% url 'session_action' s.pk 'accept_time' %}">{% csrf_token %}<button class="btn btn-ok btn-sm">{% trans "Accept" %}</button></form>
+          <form method="post" action="{% url 'session_action' s.pk 'decline_time' %}">{% csrf_token %}<button class="btn btn-secondary btn-sm">{% trans "Keep original" %}</button></form></div>
+      {% endfor %}
+      {% for s in pending %}
+        <div class="req">{% avatar user=s.student size="sm" %}
+          <div class="who"><b>{{ s.student }}</b> · {{ s.subject.code }}{% if s.is_trial %} <span class="badge badge-brand">{% trans "Trial" %}</span>{% endif %}
+            <div class="small muted">{{ s.scheduled_at|date:"D j M, H:i" }} · {{ s.duration_minutes }} {% trans "min" %} · {{ s.price|money }}</div>
+            {% if s.goal %}<div class="small mt-1" style="color:var(--ink-2)">“{{ s.goal|truncatechars:110 }}”</div>{% endif %}</div>
+          <div class="row gap-sm">
+            <form method="post" action="{% url 'session_action' s.pk 'accept' %}">{% csrf_token %}<button class="btn btn-ok btn-sm"><i data-lucide="check"></i>{% trans "Accept" %}</button></form>
+            <button class="btn btn-secondary btn-sm" data-modal-open="rs-{{ s.pk }}">{% trans "New time" %}</button>
+            <form method="post" action="{% url 'session_action' s.pk 'decline' %}" data-confirm="{% trans 'Decline this request? The student will see your reason.' %}" data-confirm-reason="1" data-confirm-danger="1" data-confirm-ok="{% trans 'Decline' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-sm">{% trans "Decline" %}</button></form>
+          </div>
+        </div>
+        <div class="modal-backdrop" id="rs-{{ s.pk }}" role="dialog" aria-modal="true"><form class="modal" method="post" action="{% url 'session_action' s.pk 'reschedule' %}" data-validate>{% csrf_token %}
+          <h3>{% trans "Propose a new time" %}</h3><p class="small muted">{{ s.student }} · {{ s.scheduled_at|date:"D j M, H:i" }}</p>
+          <div class="field"><label for="rst-{{ s.pk }}">{% trans "New date and time" %}</label><input type="datetime-local" id="rst-{{ s.pk }}" name="new_time" required></div>
+          <div class="field"><label for="rsr-{{ s.pk }}">{% trans "Reason" %}</label><input type="text" id="rsr-{{ s.pk }}" name="reason" maxlength="300" required></div>
+          <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>{% trans "Close" %}</button><button class="btn">{% trans "Send proposal" %}</button></div></form></div>
+      {% empty %}{% if not proposals %}{% trans "No pending requests" as e1 %}{% trans "New booking requests will appear here instantly." as e2 %}{% include "partials/empty.html" with icon="inbox" title=e1 text=e2 %}{% endif %}{% endfor %}
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h3>{% trans "Profile completion" %}</h3><b style="color:var(--brand)">{{ completion }}%</b></div>
+      <div class="progress mb-2"><span style="width:{{ completion }}%"></span></div>
+      <ul class="check-list">{% for key, label, done in checklist %}<li><i data-lucide="{% if done %}check-circle-2{% else %}circle{% endif %}" class="{% if done %}ok{% else %}no{% endif %}"></i>{% if done %}<span class="muted">{{ label }}</span>{% else %}<a href="{% url 'settings' %}?tab={% if key == 'avail' %}availability{% elif key == 'photo' %}profile{% else %}teaching{% endif %}">{{ label }}</a>{% endif %}</li>{% endfor %}</ul>
+      <hr>
+      <h3>{% trans "Pricing options" %}</h3>
+      <form method="post" action="{% url 'tutor_pricing' %}">{% csrf_token %}
+        <label class="check mb-1"><input type="checkbox" name="offers_trial" {% if tp.offers_trial %}checked{% endif %}>{% trans "Offer 30-min trial lessons" %}</label>
+        <label class="check mb-2"><input type="checkbox" name="offers_packages" {% if tp.offers_packages %}checked{% endif %}>{% trans "Offer 4- and 8-lesson packs (−10% / −15%)" %}</label>
+        <div class="row between"><span class="small muted">{% trans "Rate:" %} <b>{{ tp.hourly_rate|money }}/{% trans "hr" %}</b> · {% blocktrans count n=slot_count %}{{ n }} weekly slot{% plural %}{{ n }} weekly slots{% endblocktrans %}</span><button class="btn btn-secondary btn-sm">{% trans "Save" %}</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="grid g2 mt-3">
+    <section class="card"><div class="card-head"><h3>{% trans "Monthly earnings" %}</h3><span class="small muted">{% trans "Completed lessons, ₸" %}</span></div><div class="chart-box"><canvas data-chart="c-earn" role="img" aria-label="{% trans 'Monthly earnings' %}"></canvas></div></section>
+    <section class="card"><div class="card-head"><h3>{% trans "Top requested subjects" %}</h3></div>{% if has_top %}<div class="chart-box"><canvas data-chart="c-top" role="img" aria-label="{% trans 'Top requested subjects' %}"></canvas></div>{% else %}{% trans "No requests yet" as e1 %}{% include "partials/empty.html" with icon="bar-chart-3" title=e1 %}{% endif %}</section>
+  </div>
+  {{ chart_earn|json_script:"c-earn" }}{{ chart_top|json_script:"c-top" }}
+
+  <section class="card mt-3"><div class="card-head"><h3>{% trans "Upcoming lessons" %}</h3><a class="small" href="{% url 'sessions' %}?status=CONFIRMED">{% trans "All" %}</a></div>
+    {% for s in upcoming %}<a class="req" href="{% url 'session_detail' s.pk %}" style="color:var(--ink)">{% avatar user=s.student size="sm" %}<div class="who"><b>{{ s.student }}</b> · {{ s.subject.code }}<div class="small muted">{{ s.scheduled_at|date:"D j M, H:i" }} · {{ s.get_delivery_display }}</div></div><span class="small muted" data-countdown="{{ s.scheduled_at|date:'c' }}"></span></a>
+    {% empty %}<p class="small muted mb-0">{% trans "No confirmed lessons coming up." %}</p>{% endfor %}</section>
+</div>
+{% endblock %}

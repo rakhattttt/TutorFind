@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "How it works" %}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head"><span class="eyebrow">{% trans "How it works" %}</span><h1>{% trans "Simple for students. Fair for tutors." %}</h1></div>
+  <div class="seg mt-2" data-tabs="hiw" role="tablist"><button class="on" data-tab="s" role="tab" aria-selected="true">{% trans "For students" %}</button><button data-tab="t" role="tab" aria-selected="false">{% trans "For tutors" %}</button></div>
+  <div id="hiw" class="mt-3">
+    <div class="grid g2" data-panel="s">
+      <div class="card"><div class="step-num">1</div><h3>{% trans "Search or Smart match" %}</h3><p class="muted mb-0">{% trans "Filter by course code, price in ₸, rating, language, format and day — or answer 4 questions and get your top 3 matches." %}</p></div>
+      <div class="card"><div class="step-num">2</div><h3>{% trans "Compare and save" %}</h3><p class="muted mb-0">{% trans "Put up to three tutors side by side. Save favourites with one tap." %}</p></div>
+      <div class="card"><div class="step-num">3</div><h3>{% trans "Book a real slot" %}</h3><p class="muted mb-0">{% trans "Pick an open time, choose 60 or 90 minutes or a discounted pack, and see the exact price before sending." %}</p></div>
+      <div class="card"><div class="step-num">4</div><h3>{% trans "Learn in the lesson room" %}</h3><p class="muted mb-0">{% trans "Share an agenda and files, get the room link or meetup place, then a recap and a receipt." %}</p></div>
+    </div>
+    <div class="grid g2 hidden" data-panel="t">
+      <div class="card"><div class="step-num">1</div><h3>{% trans "Apply" %}</h3><p class="muted mb-0">{% trans "Create an account, fill in your teaching profile and upload a diploma or transcript." %}</p></div>
+      <div class="card"><div class="step-num">2</div><h3>{% trans "Get verified" %}</h3><p class="muted mb-0">{% trans "An admin approves you, or tells you exactly what to change." %}</p></div>
+      <div class="card"><div class="step-num">3</div><h3>{% trans "Publish your hours" %}</h3><p class="muted mb-0">{% trans "Open weekly slots in the visual editor. Students can only book times you've opened." %}</p></div>
+      <div class="card"><div class="step-num">4</div><h3>{% trans "Teach and grow" %}</h3><p class="muted mb-0">{% trans "Accept, decline or propose a new time. Track earnings and ratings in Tutor studio." %}</p></div>
+    </div>
+  </div>
+  <div class="row mt-3"><a class="btn" href="{% url 'match' %}"><i data-lucide="sparkles"></i>{% trans "Try Smart match" %}</a><a class="btn btn-secondary" href="{% url 'become_tutor' %}">{% trans "Become a tutor" %}</a></div>
+</div>
+{% endblock %}

@@ -1,8 +1,39 @@
 {% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Create account" %}{% endblock %}
+{% block footer %}{% endblock %}
 {% block content %}
-<div class="card form" style="max-width:440px;margin:auto">
-  <h1>{% trans "Sign up" %}</h1>
-  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">{% trans "Create account" %}</button></form>
-  <p class="muted">{% trans "Already have an account?" %} <a href="{% url 'login' %}">{% trans "Log in" %}</a></p>
+<div class="auth">
+  <div class="side">
+    <div><span class="brand" style="color:#fff"><span class="brand-mark" style="background:#fff;color:var(--brand)"><i data-lucide="graduation-cap"></i></span>TutorFind</span></div>
+    <div><h2>{% trans "Learn faster with someone who's been there." %}</h2>
+      <ul class="mt-2"><li><i data-lucide="check"></i>{% trans "Tutors checked by a real person" %}</li><li><i data-lucide="check"></i>{% trans "30-minute trial lessons" %}</li><li><i data-lucide="check"></i>{% trans "Packs save up to 15%" %}</li></ul></div>
+    <p class="small mb-0" style="color:#99F6E4">{% trans "Free to join. No card needed." %}</p>
+  </div>
+  <div class="form-side">
+    <div class="form-box">
+      <h1 style="font-size:30px">{% trans "Create your account" %}</h1>
+      <p class="muted">{% trans "Already have one?" %} <a href="{% url 'login' %}">{% trans "Sign in" %}</a></p>
+      <form method="post" data-validate>{% csrf_token %}
+        <p class="label">{% trans "I want to" %}</p>
+        <div class="role-cards">
+          {% for r in form.role %}<label><input type="radio" name="role" value="{{ r.data.value }}" {% if r.data.selected %}checked{% endif %}>
+            <i data-lucide="{% if r.data.value == 'TUTOR' %}presentation{% else %}book-open{% endif %}"></i><b>{% if r.data.value == 'TUTOR' %}{% trans "Teach" %}{% else %}{% trans "Learn" %}{% endif %}</b>
+            <small>{% if r.data.value == 'TUTOR' %}{% trans "Share what you know and earn" %}{% else %}{% trans "Find a tutor and book lessons" %}{% endif %}</small></label>{% endfor %}
+        </div>
+        {% for f in form %}{% if f.name != "role" %}
+        <div class="field{% if f.errors %} invalid{% endif %}">
+          <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+          {% if f.name == "password" %}
+            <div class="pw-wrap"><input type="password" name="password" id="id_password" minlength="6" required autocomplete="new-password" data-pw-meter="pw-bar"><button type="button" class="icon-btn" data-pw-toggle="id_password" aria-label="{% trans 'Show password' %}"><i data-lucide="eye"></i></button></div>
+            <div class="meter" aria-hidden="true"><span id="pw-bar"></span></div><span class="help" id="pw-bar-label" aria-live="polite"></span>
+          {% else %}{{ f }}{% endif %}
+          {% if f.errors %}<p class="field-error">{{ f.errors|join:" " }}</p>{% endif %}
+        </div>
+        {% endif %}{% endfor %}
+        <button class="btn btn-block btn-lg">{% trans "Create account" %}</button>
+        <p class="tiny muted mt-1 center">{% url 'terms' as t %}{% url 'privacy' as p %}{% blocktrans %}By signing up you agree to our <a href="{{ t }}">Terms</a> and <a href="{{ p }}">Privacy policy</a>.{% endblocktrans %}</p>
+      </form>
+    </div>
+  </div>
 </div>
 {% endblock %}

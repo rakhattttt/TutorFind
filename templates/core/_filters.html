@@ -1,0 +1,38 @@
+{% load i18n tf %}<form method="get" action="{% url 'tutors' %}" class="filters">
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <div class="group">
+    <label for="q-{{ fid }}">{% trans "Keyword" %}</label>
+    <div class="input-icon"><i data-lucide="search"></i><input type="search" id="q-{{ fid }}" name="q" value="{{ request.GET.q }}" placeholder="{% trans 'Name, course code, topic…' %}"></div>
+  </div>
+  <div class="group">
+    <h4>{% trans "Subject" %}</h4>
+    <select name="subject" aria-label="{% trans 'Subject' %}"><option value="">{% trans "Any subject" %}</option>{% for s in subjects %}<option value="{{ s.pk }}" {% if s.pk|stringformat:"s" in sel.subject %}selected{% endif %}>{{ s.code }} · {{ s.name }}</option>{% endfor %}</select>
+    <h4 class="mt-2">{% trans "Category" %}</h4>
+    <div class="opts">{% for k, label in categories %}<label class="chip{% if k in sel.category %} on{% endif %}"><input type="checkbox" name="category" value="{{ k }}" {% if k in sel.category %}checked{% endif %} onchange="this.parentNode.classList.toggle('on',this.checked)">{{ label }}</label>{% endfor %}</div>
+  </div>
+  <div class="group">
+    <h4>{% trans "Price per hour (₸)" %}</h4>
+    <div class="row" style="flex-wrap:nowrap"><input type="number" name="min_price" min="0" step="500" placeholder="{% trans 'Min' %}" value="{{ request.GET.min_price }}" aria-label="{% trans 'Min price' %}"><span class="muted">–</span><input type="number" name="max_price" min="0" step="500" placeholder="{% trans 'Max' %}" value="{{ request.GET.max_price }}" aria-label="{% trans 'Max price' %}"></div>
+  </div>
+  <div class="group">
+    <h4>{% trans "Minimum rating" %}</h4>
+    <div class="opts">{% for r in "3,4,4.5"|split %}<label class="chip{% if request.GET.min_rating == r %} on{% endif %}"><input type="radio" name="min_rating" value="{{ r }}" {% if request.GET.min_rating == r %}checked{% endif %} onchange="this.form.querySelectorAll('[name=min_rating]').forEach(i=>i.parentNode.classList.toggle('on',i.checked))">{{ r }}+ ★</label>{% endfor %}</div>
+  </div>
+  <div class="group">
+    <h4>{% trans "Format" %}</h4>
+    <div class="opts">{% for k, label in formats %}<label class="chip{% if k in sel.delivery %} on{% endif %}"><input type="checkbox" name="delivery" value="{{ k }}" {% if k in sel.delivery %}checked{% endif %} onchange="this.parentNode.classList.toggle('on',this.checked)">{{ label }}</label>{% endfor %}</div>
+  </div>
+  <div class="group">
+    <h4>{% trans "Teaching language" %}</h4>
+    <div class="opts">{% for k in "en:English,kk:Қазақша,ru:Русский"|split %}{% with code=k|slice:":2" name=k|slice:"3:" %}<label class="chip{% if code in sel.lang %} on{% endif %}"><input type="checkbox" name="lang" value="{{ code }}" {% if code in sel.lang %}checked{% endif %} onchange="this.parentNode.classList.toggle('on',this.checked)">{{ name }}</label>{% endwith %}{% endfor %}</div>
+  </div>
+  <div class="group">
+    <h4>{% trans "Available on" %}</h4>
+    <div class="opts">{% for d, label in days %}<label class="chip{% if d|stringformat:'s' in sel.day %} on{% endif %}"><input type="checkbox" name="day" value="{{ d }}" {% if d|stringformat:'s' in sel.day %}checked{% endif %} onchange="this.parentNode.classList.toggle('on',this.checked)">{{ label }}</label>{% endfor %}</div>
+  </div>
+  <div class="group">
+    <label class="check mb-1"><input type="checkbox" name="verified" value="1" {% if request.GET.verified %}checked{% endif %}>{% trans "Documents checked" %}</label>
+    <label class="check"><input type="checkbox" name="trial" value="1" {% if request.GET.trial %}checked{% endif %}>{% trans "Offers a trial lesson" %}</label>
+  </div>
+  <div class="group"><button class="btn btn-block"><i data-lucide="filter"></i>{% trans "Apply filters" %}</button></div>
+</form>

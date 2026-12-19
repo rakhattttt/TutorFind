@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Contact" %}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head"><span class="eyebrow">{% trans "Contact" %}</span><h1>{% trans "How can we help?" %}</h1><p>{% trans "We reply within 1 business day. For a problem with a lesson, include its session code (it starts with TF-)." %}</p></div>
+  <div class="split mt-2">
+    <form class="card" method="post" data-validate>{% csrf_token %}
+      <div class="grid g2">{% include "partials/field.html" with f=form.name %}{% include "partials/field.html" with f=form.email %}</div>
+      <div class="grid g2">{% include "partials/field.html" with f=form.kind %}{% include "partials/field.html" with f=form.session_code %}</div>
+      {% include "partials/field.html" with f=form.message %}
+      <div class="row" style="justify-content:flex-end"><button class="btn"><i data-lucide="send"></i>{% trans "Send message" %}</button></div>
+    </form>
+    <aside class="stack">
+      <div class="card"><i data-lucide="mail" style="color:var(--brand)"></i><h3 class="mt-1">{% trans "Email" %}</h3><p class="mb-0 muted">support@tutorfind.kz</p></div>
+      <div class="card"><i data-lucide="map-pin" style="color:var(--brand)"></i><h3 class="mt-1">{% trans "Office" %}</h3><p class="mb-0 muted">{% trans "KBTU, Tole Bi 59, Almaty" %}</p></div>
+      <div class="card"><i data-lucide="clock" style="color:var(--brand)"></i><h3 class="mt-1">{% trans "Hours" %}</h3><p class="mb-0 muted">{% trans "Mon–Fri, 9:00–18:00 (Almaty)" %}</p></div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

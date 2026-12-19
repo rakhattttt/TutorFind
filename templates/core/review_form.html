@@ -1,8 +1,19 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Rate your lesson" %}{% endblock %}
 {% block content %}
-<div class="card form" style="max-width:480px;margin:auto">
-  <h1>{% trans "Leave a review" %}</h1>
-  <p class="muted">{{ s.tutor }} · {{ s.subject.code }} · {{ s.scheduled_at|date:"d.m.Y" }}</p>
-  <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">{% trans "Submit" %}</button></form>
+<div class="container" style="max-width:640px">
+  <div class="page-head"><a class="small" href="{% url 'session_detail' s.pk %}"><i data-lucide="arrow-left"></i> {% trans "Back to lesson" %}</a><h1 class="mt-1">{% trans "How was your lesson?" %}</h1>
+    <div class="row">{% avatar tutor=s.tutor size="sm" %}<span>{{ s.tutor.user }} · {{ s.subject.code }} · {{ s.scheduled_at|date:"j M" }}</span></div></div>
+  <form class="card mt-2" method="post" data-validate>{% csrf_token %}
+    <p class="label">{% trans "Your rating" %}</p>
+    <div class="row" role="radiogroup" aria-label="{% trans 'Rating' %}" id="rate-stars">
+      {% for i in "54321" %}<label class="chip" style="font-size:15px"><input type="radio" name="rating" value="{{ i }}" required {% if form.rating.value|stringformat:"s" == i %}checked{% endif %} style="position:absolute;opacity:0;width:1px;height:1px" onchange="document.querySelectorAll('#rate-stars .chip').forEach(c=>c.classList.toggle('on',c.querySelector('input').checked))"><i data-lucide="star" style="color:var(--star);fill:var(--star)"></i>{{ i }}</label>{% endfor %}
+    </div>
+    {% if form.rating.errors %}<p class="field-error">{{ form.rating.errors|join:" " }}</p>{% endif %}
+    <p class="label mt-3">{% trans "What stood out?" %}</p>
+    <div class="row gap-sm">{% for k, label in tags %}<label class="chip"><input type="checkbox" name="tag_list" value="{{ k }}" style="position:absolute;opacity:0;width:1px;height:1px" onchange="this.parentNode.classList.toggle('on',this.checked)">{{ label }}</label>{% endfor %}</div>
+    <div class="field mt-3"><label for="id_comment">{% trans "Your review" %}</label><textarea name="comment" id="id_comment" rows="4" maxlength="1000" placeholder="{% trans 'What helped? What could be better?' %}">{{ form.comment.value|default:"" }}</textarea></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn">{% trans "Post review" %}</button></div>
+  </form>
 </div>
 {% endblock %}

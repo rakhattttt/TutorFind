@@ -1,26 +1,48 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Messages" %}{% endblock %}
+{% block footer %}{% endblock %}
 {% block content %}
-<h1>{% trans "Messages" %}</h1>
-<div class="chat">
-  <div class="card conv">
-    {% for p in partners %}
-      <a href="{% url 'thread' p.user.id %}" class="{% if other and other.id == p.user.id %}on{% endif %}"><b>{{ p.user }}</b>{% if p.unread %}<span class="badge">{{ p.unread }}</span>{% endif %}
-        <div class="muted" style="font-size:12px">{{ p.last.body|truncatechars:30|default:"" }}</div></a>
-    {% empty %}<p class="muted">{% trans "No conversations yet." %}</p>{% endfor %}
-  </div>
-  <div class="card">
-    {% if other %}
-      <h2>{{ other }}</h2>
-      <div class="thread" id="thread">
-        {% for m in thread %}<div class="bubble {% if m.sender == user %}me{% endif %}">{{ m.body|linebreaksbr }}<small>{{ m.sent_at|date:"d.m H:i" }}</small></div>
-        {% empty %}<p class="muted">{% trans "Say hello!" %}</p>{% endfor %}
+<div class="container" style="max-width:1320px">
+  <div class="page-head"><h1 class="mb-0">{% trans "Messages" %}</h1></div>
+  <div class="inbox mt-2{% if other %} has-active{% endif %}">
+    <div class="threads">
+      <div class="search"><div class="input-icon"><i data-lucide="search"></i><input type="search" id="thread-search" placeholder="{% trans 'Search conversations' %}" aria-label="{% trans 'Search conversations' %}"></div></div>
+      <div class="list">
+        {% for th in threads %}
+        <a class="thread{% if other and other.id == th.user.id %} on{% endif %}" href="{% url 'thread' th.user.id %}">
+          {% avatar user=th.user size="sm" %}
+          <div class="body"><div class="nm">{{ th.user }} <span class="badge" style="padding:0 7px;font-size:11px">{{ th.user.role|default:_("Admin") }}</span></div>
+            <div class="pv">{% if th.last %}{% if th.last.sender_id == user.id %}{% trans "You:" %} {% endif %}{{ th.last.body|default:th.last.attachment_name|truncatechars:40 }}{% else %}{% trans "New conversation" %}{% endif %}</div></div>
+          <div class="text-right"><div class="tiny muted">{% if th.last %}{{ th.last.sent_at|date:"H:i" }}{% endif %}</div>{% if th.unread %}<span class="count">{{ th.unread }}</span>{% endif %}</div>
+        </a>
+        {% empty %}{% trans "No conversations yet" as e1 %}{% trans "Message a tutor from their profile to start." as e2 %}{% trans "Find tutors" as e3 %}{% url 'tutors' as u %}{% include "partials/empty.html" with icon="messages-square" title=e1 text=e2 cta=e3 cta_url=u %}{% endfor %}
       </div>
-      <form method="post" class="row" style="margin-top:10px">{% csrf_token %}
-        <input name="body" placeholder="{% trans 'Type a message…' %}" style="flex:1" required autofocus>
-        <button class="btn">{% trans "Send" %}</button>
-      </form>
-      <script>var t=document.getElementById('thread');t.scrollTop=t.scrollHeight;</script>
-    {% else %}<p class="muted">{% trans "Choose a conversation." %}</p>{% endif %}
+    </div>
+    <div class="convo" id="convo" {% if other %}data-poll="{% url 'poll_messages' other.id %}"{% endif %}>
+      {% if other %}
+        <div class="head"><a class="icon-btn" href="{% url 'inbox' %}" aria-label="{% trans 'Back' %}" style="display:none" id="back-threads"><i data-lucide="arrow-left"></i></a>{% avatar user=other size="sm" %}<div><b>{{ other }}</b><div class="tiny muted">{{ other.role|default:_("Admin") }}{% if other.university %} · {{ other.university }}{% endif %}</div></div></div>
+        <div class="msgs" id="msgs" data-last="{{ last_id }}" aria-live="polite">{{ thread_html }}{% if not last_id %}<div class="empty" style="margin:auto"><div class="ico"><i data-lucide="hand"></i></div><p>{% trans "Say hello and describe what you need help with." %}</p></div>{% endif %}</div>
+        <form class="composer" id="composer" method="post" action="{% url 'send_message' other.id %}" enctype="multipart/form-data">{% csrf_token %}
+          <div class="starters">{% for st in starters %}<button type="button" class="chip" data-starter="{{ st }}">{{ st }}</button>{% endfor %}</div>
+          <div class="row">
+            <label class="icon-btn" title="{% trans 'Attach image or PDF' %}" style="margin:0"><i data-lucide="paperclip"></i><input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg" class="sr-only" onchange="document.getElementById('att-name').textContent=this.files[0]?this.files[0].name:''"><span class="sr-only">{% trans "Attach image or PDF" %}</span></label>
+            <label class="sr-only" for="msg-body">{% trans "Message" %}</label>
+            <textarea id="msg-body" name="body" rows="1" class="flex-1" style="min-height:42px;resize:none;width:auto" placeholder="{% trans 'Write a message… (Enter to send)' %}" maxlength="4000"></textarea>
+            <button class="btn" aria-label="{% trans 'Send' %}"><i data-lucide="send"></i></button>
+          </div>
+          <span class="tiny muted" id="att-name"></span>
+        </form>
+      {% else %}
+        <div class="empty" style="margin:auto"><div class="ico"><i data-lucide="message-square"></i></div><h3>{% trans "Choose a conversation" %}</h3><p>{% trans "Messages update live while this tab is open." %}</p></div>
+      {% endif %}
+    </div>
+    <aside class="rail">
+      {% if rail_tutor %}<p class="label muted">{% trans "Tutor" %}</p>{% include "partials/tutor_card.html" with t=rail_tutor %}{% endif %}
+      {% if rail_session %}<p class="label muted mt-2">{% trans "Latest lesson" %}</p>
+        <a class="card lift" style="display:block;color:var(--ink);padding:14px" href="{% url 'session_detail' rail_session.pk %}"><b>{{ rail_session.subject.code }}</b> · {{ rail_session.scheduled_at|date:"j M, H:i" }}<div class="mt-1">{% include "partials/status.html" with s=rail_session %}</div></a>{% endif %}
+      {% if not rail_tutor and not rail_session %}<p class="small muted">{% trans "Details about your lessons together appear here." %}</p>{% endif %}
+    </aside>
   </div>
 </div>
+<style>@media(max-width:720px){#back-threads{display:inline-grid!important}}</style>
 {% endblock %}

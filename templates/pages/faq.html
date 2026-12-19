@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}FAQ{% endblock %}
+{% block content %}
+<div class="container" style="max-width:860px">
+  <div class="page-head"><span class="eyebrow">FAQ</span><h1>{% trans "Frequently asked questions" %}</h1>
+    <div class="input-icon mt-2"><i data-lucide="search"></i><input type="search" id="faq-search" placeholder="{% trans 'Search questions' %}" aria-label="{% trans 'Search questions' %}"></div></div>
+  <div class="acc mt-2" id="faq">
+    <details><summary>{% trans "How much does a lesson cost?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Tutors set their own hourly rate, usually 2 500–12 000 ₸. 4-lesson packs save 10% and 8-lesson packs save 15%. The price is always shown before you book." %}</div></details>
+    <details><summary>{% trans "What is a trial lesson?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Many tutors offer a 30-minute trial at half of their 30-minute price, so you can check if their style fits you." %}</div></details>
+    <details><summary>{% trans "How do I pay?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "You pay the tutor directly (for example by Kaspi transfer) after the lesson is confirmed. Every lesson has a printable receipt in tenge." %}</div></details>
+    <details><summary>{% trans "How are tutors verified?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Tutors upload a diploma, transcript or certificate. An admin checks it and either approves, asks for changes, or rejects the application." %}</div></details>
+    <details><summary>{% trans "Can I reschedule or cancel?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Yes. From the lesson page you can propose a new time or cancel with a reason. The other person is notified instantly." %}</div></details>
+    <details><summary>{% trans "Can lessons be in Kazakh or Russian?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Yes. Each tutor lists their teaching languages and you can filter by them. The whole site also works in English, Kazakh and Russian." %}</div></details>
+    <details><summary>{% trans "What if the tutor doesn't show up?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Open a dispute from the lesson page. Our team will contact both sides and can mark the lesson refunded." %}</div></details>
+    <details><summary>{% trans "How do I become a tutor?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Sign up, choose “Teach”, complete your profile and upload a document. You'll get a notification when you're approved." %}</div></details>
+  </div>
+  <p class="muted mt-2 hidden" id="faq-empty">{% trans "No questions match. Try another word or contact us." %}</p>
+  <div class="card mt-3 row between"><span>{% trans "Still have a question?" %}</span><a class="btn" href="{% url 'contact' %}">{% trans "Contact us" %}</a></div>
+</div>
+{% endblock %}

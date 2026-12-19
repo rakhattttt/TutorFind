@@ -1,0 +1,111 @@
+{% extends "base.html" %}{% load i18n tf static %}
+{% block title %}{% trans "Admin ops" %}{% endblock %}
+{% block charts %}{% if tab == 'overview' %}<script src="{% static 'vendor/chart.umd.min.js' %}"></script>{% endif %}{% endblock %}
+{% block content %}
+<div class="container" style="max-width:1320px">
+  <div class="page-head row between"><div><h1 class="mb-0">{% trans "Admin ops" %}</h1><p class="mb-0">{% trans "Verification, moderation, support and analytics." %}</p></div>
+    <div class="dd"><button class="btn btn-secondary" data-dd-toggle><i data-lucide="download"></i>{% trans "Export CSV" %}<i data-lucide="chevron-down"></i></button>
+      <div class="dd-menu"><a href="{% url 'admin_export' 'sessions' %}"><i data-lucide="calendar-days"></i>{% trans "Sessions" %}</a><a href="{% url 'admin_export' 'tutors' %}"><i data-lucide="users"></i>{% trans "Tutors" %}</a><a href="{% url 'admin_export' 'earnings' %}"><i data-lucide="wallet"></i>{% trans "Earnings summary" %}</a></div></div></div>
+  <nav class="tabs mt-2">
+    <a href="{% url 'admin_panel' %}" class="{% if tab == 'overview' %}on{% endif %}"><i data-lucide="layout-dashboard"></i>{% trans "Overview" %}</a>
+    <a href="{% url 'admin_tab' 'verification' %}" class="{% if tab == 'verification' %}on{% endif %}"><i data-lucide="shield-check"></i>{% trans "Verification" %}{% if counts.verification %} <span class="count">{{ counts.verification }}</span>{% endif %}</a>
+    <a href="{% url 'admin_tab' 'inquiries' %}" class="{% if tab == 'inquiries' %}on{% endif %}"><i data-lucide="life-buoy"></i>{% trans "Inquiries & disputes" %}{% if counts.inquiries %} <span class="count">{{ counts.inquiries }}</span>{% endif %}</a>
+    <a href="{% url 'admin_tab' 'reviews' %}" class="{% if tab == 'reviews' %}on{% endif %}"><i data-lucide="flag"></i>{% trans "Reported reviews" %}{% if counts.reviews %} <span class="count">{{ counts.reviews }}</span>{% endif %}</a>
+    <a href="{% url 'admin_tab' 'users' %}" class="{% if tab == 'users' %}on{% endif %}"><i data-lucide="users"></i>{% trans "Users" %}</a>
+    <a href="{% url 'admin_tab' 'subjects' %}" class="{% if tab == 'subjects' %}on{% endif %}"><i data-lucide="book-open"></i>{% trans "Subjects" %}</a>
+    <a href="{% url 'admin_tab' 'sessions' %}" class="{% if tab == 'sessions' %}on{% endif %}"><i data-lucide="calendar-days"></i>{% trans "Sessions" %}</a>
+  </nav>
+
+{% if tab == 'overview' %}
+  <div class="grid g4">
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="users"></i></span>{% trans "Users" %}</span><span class="val">{{ kpi.users }}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="badge-check"></i></span>{% trans "Active tutors" %}</span><span class="val">{{ kpi.tutors }}</span></div>
+    <a class="card kpi lift" style="color:inherit" href="{% url 'admin_tab' 'verification' %}"><span class="lbl"><span class="kpi-ico" style="background:var(--warn-tint);color:var(--warn)"><i data-lucide="hourglass"></i></span>{% trans "Pending verifications" %}</span><span class="val">{{ kpi.pending }}</span></a>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="check-circle-2"></i></span>{% trans "Completed lessons" %}</span><span class="val">{{ kpi.completed }}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="wallet"></i></span>{% trans "Platform GMV" %}</span><span class="val" style="font-size:24px">{{ kpi.gmv|money }}</span><span class="sub">{% trans "Value of completed lessons" %}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico" style="background:var(--warn-tint);color:var(--star)"><i data-lucide="star"></i></span>{% trans "Average rating" %}</span><span class="val">{{ kpi.rating }}</span></div>
+    <a class="card kpi lift" style="color:inherit" href="{% url 'admin_tab' 'inquiries' %}"><span class="lbl"><span class="kpi-ico" style="background:var(--bad-tint);color:var(--bad)"><i data-lucide="life-buoy"></i></span>{% trans "Open inquiries" %}</span><span class="val">{{ kpi.open }}</span><span class="sub">{% blocktrans count n=counts.disputes %}{{ n }} dispute{% plural %}{{ n }} disputes{% endblocktrans %}</span></a>
+    <a class="card kpi lift" style="color:inherit" href="{% url 'admin_tab' 'reviews' %}"><span class="lbl"><span class="kpi-ico" style="background:var(--bad-tint);color:var(--bad)"><i data-lucide="flag"></i></span>{% trans "Reported reviews" %}</span><span class="val">{{ counts.reviews }}</span></a>
+  </div>
+  <div class="grid g2 mt-3">
+    <section class="card"><h3>{% trans "Bookings per week" %}</h3><div class="chart-box"><canvas data-chart="ch-weekly" role="img" aria-label="{% trans 'Bookings per week' %}"></canvas></div></section>
+    <section class="card"><h3>{% trans "Session status" %}</h3><div class="chart-box"><canvas data-chart="ch-status" role="img" aria-label="{% trans 'Session status' %}"></canvas></div></section>
+    <section class="card"><h3>{% trans "Top subjects" %}</h3><div class="chart-box"><canvas data-chart="ch-subjects" role="img" aria-label="{% trans 'Top subjects' %}"></canvas></div></section>
+    <section class="card"><h3>{% trans "Interface language" %}</h3><div class="chart-box"><canvas data-chart="ch-langs" role="img" aria-label="{% trans 'Interface language' %}"></canvas></div></section>
+  </div>
+  {{ charts.weekly|json_script:"ch-weekly" }}{{ charts.status|json_script:"ch-status" }}{{ charts.subjects|json_script:"ch-subjects" }}{{ charts.langs|json_script:"ch-langs" }}
+  <section class="card mt-3"><h3>{% trans "Latest bookings" %}</h3>
+    <div class="table-wrap"><table class="table"><thead><tr><th>{% trans "Code" %}</th><th>{% trans "Student → Tutor" %}</th><th>{% trans "Subject" %}</th><th>{% trans "When" %}</th><th>{% trans "Status" %}</th><th class="text-right">{% trans "Price" %}</th></tr></thead>
+    <tbody>{% for s in recent %}<tr><td><a href="{% url 'session_detail' s.pk %}"><code>{{ s.code }}</code></a></td><td>{{ s.student }} → {{ s.tutor.user }}</td><td>{{ s.subject.code }}</td><td>{{ s.scheduled_at|date:"d.m H:i" }}</td><td>{% include "partials/status.html" %}</td><td class="text-right nowrap">{{ s.price|money }}</td></tr>{% endfor %}</tbody></table></div></section>
+
+{% elif tab == 'verification' %}
+  <div class="row mb-2">{% for k, label in statuses %}<a class="chip{% if status == k %} on{% endif %}" href="?status={{ k }}">{{ label }}</a>{% endfor %}<a class="chip{% if status == 'all' %} on{% endif %}" href="?status=all">{% trans "All" %}</a></div>
+  {% for t in items %}
+  <article class="card mb-2">
+    <div class="row" style="align-items:flex-start;gap:16px">
+      {% avatar tutor=t size="md" %}
+      <div class="flex-1" style="min-width:240px">
+        <div class="row"><h3 class="mb-0">{{ t.user }}</h3><span class="badge st-{{ t.approval_status }}">{{ t.get_approval_status_display }}</span></div>
+        <div class="small muted">{{ t.user.email }} · {{ t.user.university|default:"—" }} · {% trans "applied" %} {{ t.created_at|date:"j M Y" }}</div>
+        <div class="facts small"><span><i data-lucide="book-open"></i>{{ t.subject.name|default:"—" }}</span><span><i data-lucide="wallet"></i>{{ t.hourly_rate|money }}/{% trans "hr" %}</span><span><i data-lucide="graduation-cap"></i>{{ t.major|default:"—" }}</span><span><i data-lucide="languages"></i>{{ t.languages }}</span></div>
+        <p class="small mt-1 mb-1" style="color:var(--ink-2)">{{ t.bio|truncatechars:260|default:_("No bio yet.") }}</p>
+        {% if t.admin_feedback %}<div class="alert alert-warn small"><i data-lucide="message-square-warning"></i>{{ t.admin_feedback }}</div>{% endif %}
+      </div>
+      <div class="stack" style="min-width:220px">
+        {% if t.certificate %}<a class="btn btn-secondary btn-block" href="{% url 'admin_certificate' t.pk %}" target="_blank" rel="noopener"><i data-lucide="file-search"></i>{% trans "Preview document" %}</a>{% else %}<span class="badge badge-bad" style="justify-content:center"><i data-lucide="file-x"></i>{% trans "No document" %}</span>{% endif %}
+        {% if t.approval_status != 'APPROVED' %}<form method="post" action="{% url 'admin_verify' t.pk 'approve' %}">{% csrf_token %}<button class="btn btn-ok btn-block"><i data-lucide="check"></i>{% trans "Approve" %}</button></form>{% endif %}
+        <form method="post" action="{% url 'admin_verify' t.pk 'changes' %}" data-confirm="{% trans 'Tell the tutor exactly what to change. They will see this message.' %}" data-confirm-title="{% trans 'Request changes' %}" data-confirm-reason="1" data-confirm-ok="{% trans 'Send request' %}">{% csrf_token %}<button class="btn btn-secondary btn-block">{% trans "Request changes" %}</button></form>
+        {% if t.approval_status != 'REJECTED' %}<form method="post" action="{% url 'admin_verify' t.pk 'reject' %}" data-confirm="{% trans 'Reject this tutor? Give a reason; they will see it.' %}" data-confirm-title="{% trans 'Reject application' %}" data-confirm-reason="1" data-confirm-danger="1" data-confirm-ok="{% trans 'Reject' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-block">{% trans "Reject" %}</button></form>{% endif %}
+      </div>
+    </div>
+  </article>
+  {% empty %}<div class="card">{% trans "Queue is empty" as e1 %}{% trans "No tutors with this status." as e2 %}{% include "partials/empty.html" with icon="shield-check" title=e1 text=e2 %}</div>{% endfor %}
+
+{% elif tab == 'inquiries' %}
+  <h3>{% trans "Open disputes" %}</h3>
+  {% for s in disputes %}
+  <div class="card mb-2 row between"><div><b><code>{{ s.code }}</code></b> · {{ s.student }} → {{ s.tutor.user }} · {{ s.scheduled_at|date:"j M" }}<div class="small muted">{{ s.status_note|cut:"DISPUTE: " }}</div></div>
+    <div class="row gap-sm"><a class="btn btn-secondary btn-sm" href="{% url 'session_detail' s.pk %}">{% trans "Open lesson" %}</a>
+      <form method="post" action="{% url 'admin_dispute' s.pk 'uphold' %}" data-confirm="{% trans 'Keep the lesson as completed and close the dispute?' %}">{% csrf_token %}<button class="btn btn-secondary btn-sm">{% trans "Close: lesson valid" %}</button></form>
+      <form method="post" action="{% url 'admin_dispute' s.pk 'refund' %}" data-confirm="{% trans 'Cancel the lesson and mark it refunded?' %}" data-confirm-danger="1">{% csrf_token %}<button class="btn btn-danger-soft btn-sm">{% trans "Refund student" %}</button></form></div></div>
+  {% empty %}<p class="small muted">{% trans "No open disputes." %}</p>{% endfor %}
+  <h3 class="mt-3">{% trans "Contact inquiries" %}</h3>
+  {% if items %}
+  <div class="table-wrap"><table class="table"><thead><tr><th>{% trans "Received" %}</th><th>{% trans "From" %}</th><th>{% trans "Topic" %}</th><th>{% trans "Message" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+  {% for i in items %}<tr><td class="nowrap small">{{ i.created_at|date:"j M, H:i" }}</td><td><b>{{ i.name }}</b><div class="tiny muted">{{ i.email }}</div></td><td><span class="badge">{{ i.get_kind_display }}</span>{% if i.session_code %}<div class="tiny mt-1"><code>{{ i.session_code }}</code></div>{% endif %}</td><td class="small" style="max-width:380px">{{ i.message|truncatechars:220 }}</td>
+    <td><form method="post" action="{% url 'admin_inquiry' i.pk %}" data-no-loading="1">{% csrf_token %}<select name="status" data-autosubmit aria-label="{% trans 'Status' %}" class="st-{{ i.status }}" style="min-width:130px">{% for k, l in i.STATUSES %}<option value="{{ k }}" {% if k == i.status %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="card">{% trans "No inquiries" as e1 %}{% include "partials/empty.html" with icon="life-buoy" title=e1 %}</div>{% endif %}
+
+{% elif tab == 'reviews' %}
+  {% for r in items %}
+  <div class="card mb-2"><div class="row between"><div>{% stars r.rating %} <b>{{ r.session.student }}</b> → {{ r.session.tutor.user }} <span class="tiny muted">{{ r.created_at|date:"j M Y" }}</span>{% if r.is_hidden %} <span class="badge badge-bad">{% trans "Hidden" %}</span>{% endif %}</div>
+    <div class="row gap-sm">{% if not r.is_hidden %}<form method="post" action="{% url 'admin_review' r.pk 'hide' %}" data-confirm="{% trans 'Hide this review from the public profile? The rating will be recalculated.' %}" data-confirm-danger="1">{% csrf_token %}<button class="btn btn-danger-soft btn-sm"><i data-lucide="eye-off"></i>{% trans "Hide" %}</button></form>{% endif %}
+      <form method="post" action="{% url 'admin_review' r.pk 'keep' %}">{% csrf_token %}<button class="btn btn-secondary btn-sm">{% if r.is_hidden %}{% trans "Restore" %}{% else %}{% trans "Keep" %}{% endif %}</button></form></div></div>
+    <p class="mt-1 mb-1">{{ r.comment }}</p>{% if r.report_reason %}<p class="small mb-0" style="color:var(--bad)"><i data-lucide="flag"></i> {{ r.report_reason }}</p>{% endif %}</div>
+  {% empty %}<div class="card">{% trans "Nothing to moderate" as e1 %}{% include "partials/empty.html" with icon="flag" title=e1 %}</div>{% endfor %}
+
+{% elif tab == 'users' or tab == 'subjects' or tab == 'sessions' %}
+  <div class="row between mb-2"><form class="row" method="get"><div class="input-icon"><i data-lucide="search"></i><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search' %}…" aria-label="{% trans 'Search' %}" style="width:260px"></div><button class="btn btn-secondary">{% trans "Search" %}</button></form>
+    {% if tab != 'sessions' %}<a class="btn" href="{% url 'admin_new' tab %}"><i data-lucide="plus"></i>{% trans "Add new" %}</a>{% endif %}</div>
+  <div class="table-wrap"><table class="table">
+  {% if tab == 'users' %}
+    <thead><tr><th>{% trans "User" %}</th><th>{% trans "Email" %}</th><th>{% trans "Role" %}</th><th>{% trans "Language" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead><tbody>
+    {% for u in items %}<tr><td><div class="row" style="flex-wrap:nowrap">{% avatar user=u size="xs" %}<span><b>{{ u }}</b><div class="tiny muted">@{{ u.username }}</div></span></div></td><td class="small">{{ u.email }}</td><td>{{ u.role|default:_("Admin") }}</td><td>{{ u.preferred_lang|lang_label }}</td>
+      <td>{% if u.is_banned %}<span class="badge badge-bad">{% trans "Suspended" %}</span>{% else %}<span class="badge badge-ok">{% trans "Active" %}</span>{% endif %}</td>
+      <td class="text-right nowrap"><a class="btn btn-ghost btn-sm" href="{% url 'admin_edit' 'users' u.pk %}">{% trans "Edit" %}</a>
+        {% if u != user %}<form class="row" style="display:inline-flex" method="post" action="{% url 'admin_toggle_ban' u.pk %}" {% if not u.is_banned %}data-confirm="{% trans 'Suspend this user? They will be signed out immediately.' %}" data-confirm-danger="1" data-confirm-ok="{% trans 'Suspend' %}"{% endif %}>{% csrf_token %}<button class="btn btn-sm {% if u.is_banned %}btn-ok{% else %}btn-danger-soft{% endif %}">{% if u.is_banned %}{% trans "Reactivate" %}{% else %}{% trans "Suspend" %}{% endif %}</button></form>
+        <form style="display:inline-flex" method="post" action="{% url 'admin_delete' 'users' u.pk %}" data-confirm="{% trans 'Delete this user and all their data? This cannot be undone.' %}" data-confirm-danger="1" data-confirm-ok="{% trans 'Delete' %}">{% csrf_token %}<button class="icon-btn" aria-label="{% trans 'Delete' %}"><i data-lucide="trash-2"></i></button></form>{% endif %}</td></tr>{% endfor %}
+  {% elif tab == 'subjects' %}
+    <thead><tr><th>{% trans "Code" %}</th><th>EN</th><th>KZ</th><th>RU</th><th>{% trans "Category" %}</th><th>{% trans "Tutors" %}</th><th></th></tr></thead><tbody>
+    {% for s in items %}<tr><td><span class="row" style="flex-wrap:nowrap"><span class="cat-ico" style="width:32px;height:32px"><i data-lucide="{{ s.icon }}"></i></span><b>{{ s.code }}</b></span></td><td>{{ s.name_en }}</td><td>{{ s.name_kk }}</td><td>{{ s.name_ru }}</td><td>{{ s.get_category_display }}</td><td>{{ s.n }}</td>
+      <td class="text-right nowrap"><a class="btn btn-ghost btn-sm" href="{% url 'admin_edit' 'subjects' s.pk %}">{% trans "Edit" %}</a><form style="display:inline-flex" method="post" action="{% url 'admin_delete' 'subjects' s.pk %}" data-confirm="{% trans 'Delete this subject? Tutors keep their profiles but lose this subject.' %}" data-confirm-danger="1" data-confirm-ok="{% trans 'Delete' %}">{% csrf_token %}<button class="icon-btn" aria-label="{% trans 'Delete' %}"><i data-lucide="trash-2"></i></button></form></td></tr>{% endfor %}
+  {% else %}
+    <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Student → Tutor" %}</th><th>{% trans "Subject" %}</th><th>{% trans "When" %}</th><th>{% trans "Status" %}</th><th class="text-right">{% trans "Price" %}</th></tr></thead><tbody>
+    {% for s in items %}<tr><td><a href="{% url 'session_detail' s.pk %}"><code>{{ s.code }}</code></a></td><td>{{ s.student }} → {{ s.tutor.user }}</td><td>{{ s.subject.code }}</td><td class="nowrap">{{ s.scheduled_at|date:"d.m.Y H:i" }}</td><td>{% include "partials/status.html" %}</td><td class="text-right nowrap">{{ s.price|money }}</td></tr>{% endfor %}
+  {% endif %}
+  </tbody></table></div>
+  {% if not items %}<div class="card mt-2">{% trans "Nothing found" as e1 %}{% include "partials/empty.html" with icon="search-x" title=e1 %}</div>{% endif %}
+{% endif %}
+</div>
+{% endblock %}

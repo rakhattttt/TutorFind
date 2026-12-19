@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Compare tutors" %}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head row between"><div><h1>{% trans "Compare tutors" %}</h1><p>{% trans "Leaders in each row are highlighted." %}</p></div><a class="btn btn-secondary" href="{% url 'tutors' %}"><i data-lucide="arrow-left"></i>{% trans "Back to tutors" %}</a></div>
+  {% if rows|length < 2 %}
+    <div class="card">{% trans "Pick at least 2 tutors" as e1 %}{% trans "Tick “Compare” on 2 or 3 tutor cards, then press Compare now." as e2 %}{% trans "Browse tutors" as e3 %}{% url 'tutors' as u %}{% include "partials/empty.html" with icon="columns-3" title=e1 text=e2 cta=e3 cta_url=u %}</div>
+  {% else %}
+  <div class="table-wrap mt-2">
+    <table class="table compare-table">
+      <thead><tr><th></th>{% for t, st in rows %}<th style="text-transform:none;letter-spacing:0"><div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0">{% avatar tutor=t size="md" %}<a href="{% url 'tutor_detail' t.pk %}" style="color:var(--ink);font-size:15px">{{ t.user }}</a></div></th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><td>{% trans "Subject" %}</td>{% for t, st in rows %}<td>{{ t.subject.name }}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Price per hour" %}</td>{% for t, st in rows %}<td class="{% if leaders.price == t.pk %}lead-cell{% endif %}">{{ t.hourly_rate|money }}{% if leaders.price == t.pk %}<br><span class="tiny">{% trans "Best price" %}</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Rating" %}</td>{% for t, st in rows %}<td class="{% if leaders.rating == t.pk %}lead-cell{% endif %}">{% stars t.avg_rating %} {{ t.avg_rating|floatformat:1 }} ({{ t.review_count }}){% if leaders.rating == t.pk %}<br><span class="tiny">{% trans "Highest rated" %}</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Completed lessons" %}</td>{% for t, st in rows %}<td class="{% if leaders.sessions == t.pk %}lead-cell{% endif %}">{{ t.done }}{% if leaders.sessions == t.pk %}<br><span class="tiny">{% trans "Most sessions" %}</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Acceptance rate" %}</td>{% for t, st in rows %}<td>{{ st.acceptance }}%</td>{% endfor %}</tr>
+        <tr><td>{% trans "Typical response" %}</td>{% for t, st in rows %}<td>{% if st.response_hours %}{% blocktrans with h=st.response_hours %}~{{ h }} h{% endblocktrans %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Languages" %}</td>{% for t, st in rows %}<td>{% for l in t.lang_list %}{{ l|lang_label }}{% if not forloop.last %} · {% endif %}{% endfor %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Format" %}</td>{% for t, st in rows %}<td>{{ t.get_delivery_display }}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Trial lesson" %}</td>{% for t, st in rows %}<td>{% if t.offers_trial %}<i data-lucide="check" class="verified" aria-label="{% trans 'Yes' %}"></i>{% else %}<span class="muted">{% trans "No" %}</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Lesson packs" %}</td>{% for t, st in rows %}<td>{% if t.offers_packages %}<i data-lucide="check" class="verified" aria-label="{% trans 'Yes' %}"></i>{% else %}<span class="muted">{% trans "No" %}</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><td>{% trans "Experience" %}</td>{% for t, st in rows %}<td>{% blocktrans count n=t.experience_years %}{{ n }} year{% plural %}{{ n }} years{% endblocktrans %}</td>{% endfor %}</tr>
+        <tr><td></td>{% for t, st in rows %}<td><a class="btn btn-sm" href="{% url 'tutor_detail' t.pk %}">{% trans "View profile" %}</a></td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

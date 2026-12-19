@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Book a lesson" %}{% endblock %}
+{% block content %}
+<div class="container" style="max-width:1080px">
+  <div class="page-head"><a href="{% url 'tutor_detail' tutor.pk %}" class="small"><i data-lucide="arrow-left"></i> {{ tutor.user }}</a><h1 class="mt-1">{% trans "Book a lesson" %}</h1></div>
+  {% if form.non_field_errors %}<div class="alert alert-bad mb-2"><i data-lucide="alert-circle"></i>{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  <form method="post" id="booking-form" data-quote="{% url 'tutor_quote' tutor.pk %}" class="split" data-validate>
+    {% csrf_token %}
+    <div class="stack">
+      <section class="card">
+        <div class="card-head"><h3><span class="step-num" style="display:inline-grid;width:26px;height:26px;margin:0 8px 0 0;font-size:13px">1</span>{% trans "Choose a time" %}</h3><span class="small muted">{% trans "Next 14 days · Almaty time" %}</span></div>
+        {% if slots %}
+        <div class="slot-grid" role="radiogroup" aria-label="{% trans 'Available times' %}">
+          {% for d in slots %}{% with v=d|date:"Y-m-d\TH:i" %}<label><input type="radio" name="slot" value="{{ v }}" required {% if v == pre %}checked{% elif forloop.first and not pre %}checked{% endif %}>{{ d|date:"D, j M" }}<small>{{ d|time:"H:i" }}</small></label>{% endwith %}{% endfor %}
+        </div>
+        {% if form.slot.errors %}<p class="field-error">{{ form.slot.errors|join:" " }}</p>{% endif %}
+        {% else %}{% trans "No open times in the next 2 weeks" as e1 %}{% trans "Send the tutor a message to agree on a time." as e2 %}{% trans "Message tutor" as e3 %}{% url 'thread' tutor.user.id as u %}{% include "partials/empty.html" with icon="calendar-x" title=e1 text=e2 cta=e3 cta_url=u %}{% endif %}
+      </section>
+
+      <section class="card">
+        <h3><span class="step-num" style="display:inline-grid;width:26px;height:26px;margin:0 8px 0 0;font-size:13px">2</span>{% trans "Lesson type" %}</h3>
+        {% if tutor.offers_trial %}<label class="check mt-2 mb-2"><input type="checkbox" name="trial" value="1" {% if trial %}checked{% endif %}>{% trans "Make it a 30-minute trial lesson (half price)" %}</label>{% endif %}
+        <p class="label">{% trans "Duration" %}</p>
+        <div class="seg mb-2" role="radiogroup">
+          <label class="check" style="padding:6px 12px"><input type="radio" name="duration" value="60" checked> 60 {% trans "min" %}</label>
+          <label class="check" style="padding:6px 12px"><input type="radio" name="duration" value="90"> 90 {% trans "min" %}</label>
+        </div>
+        {% if tutor.offers_packages %}
+        <p class="label">{% trans "Package" %}</p>
+        <div class="pkg">
+          <label><span><input type="radio" name="package" value="SINGLE" checked>{% trans "Single session" %}</span></label>
+          <label><span><input type="radio" name="package" value="PACK4">{% trans "4-lesson pack" %}</span><span class="badge badge-ok">−10%</span></label>
+          <label><span><input type="radio" name="package" value="PACK8">{% trans "8-lesson pack" %}</span><span class="badge badge-ok">−15%</span></label>
+        </div>
+        {% else %}<input type="hidden" name="package" value="SINGLE">{% endif %}
+      </section>
+
+      <section class="card">
+        <h3><span class="step-num" style="display:inline-grid;width:26px;height:26px;margin:0 8px 0 0;font-size:13px">3</span>{% trans "Details" %}</h3>
+        <div class="grid g2 mt-2">
+          <div class="field"><label for="id_delivery">{% trans "Format" %}</label>
+            <select name="delivery" id="id_delivery">
+              {% if tutor.delivery != 'INPERSON' %}<option value="ONLINE">{% trans "Online" %}</option>{% endif %}
+              {% if tutor.delivery != 'ONLINE' %}<option value="INPERSON">{% trans "In-person campus meetup" %}</option>{% endif %}
+            </select>{% if form.delivery.errors %}<p class="field-error">{{ form.delivery.errors|join:" " }}</p>{% endif %}</div>
+          {% if tutor_subjects|length > 1 %}<div class="field"><label for="id_subject">{% trans "Subject" %}</label><select name="subject" id="id_subject">{% for s in tutor_subjects %}<option value="{{ s.pk }}">{{ s.code }} · {{ s.name }}</option>{% endfor %}</select></div>{% endif %}
+        </div>
+        <div class="field mb-0"><label for="id_goal">{% trans "What do you want to work on?" %}</label><textarea name="goal" id="id_goal" rows="3" maxlength="600" placeholder="{% trans 'e.g. Integration by parts before Friday’s midterm, problems 4–9 from the homework' %}">{{ form.goal.value|default:"" }}</textarea></div>
+      </section>
+    </div>
+
+    <aside class="sticky-side">
+      <div class="card">
+        <div class="row">{% avatar tutor=tutor size="sm" %}<div><b>{{ tutor.user }}</b><div class="small muted">{{ tutor.subject.name }}</div></div></div>
+        <hr>
+        <h3>{% trans "Price summary" %}</h3>
+        <table class="w-100 small" style="border-collapse:collapse">
+          <tr><td class="muted" style="padding:4px 0">{% trans "Per lesson" %} (<span data-q="duration">60</span> {% trans "min" %})</td><td class="text-right" data-q="per_lesson">—</td></tr>
+          <tr><td class="muted" style="padding:4px 0">{% trans "Lessons" %}</td><td class="text-right">× <span data-q="lessons">1</span></td></tr>
+          <tr><td class="muted" style="padding:4px 0">{% trans "Subtotal" %}</td><td class="text-right" data-q="subtotal">—</td></tr>
+          <tr data-q-discount-row class="hidden"><td style="padding:4px 0;color:var(--ok)">{% trans "Package discount" %} (<span data-q="discount_pct">0</span>%)</td><td class="text-right" style="color:var(--ok)" data-q="discount">—</td></tr>
+          <tr><td style="padding:10px 0 0;font-weight:700;border-top:1px solid var(--line)">{% trans "Total" %}</td><td class="text-right price" style="padding-top:10px;border-top:1px solid var(--line)" data-q="total">—</td></tr>
+        </table>
+        <p class="tiny muted mt-1">{% trans "Calculated on our server. You pay the tutor directly after the lesson is confirmed." %}</p>
+        <button class="btn btn-block btn-lg mt-2" {% if not slots %}disabled{% endif %}><i data-lucide="send"></i>{% trans "Send booking request" %}</button>
+        <p class="tiny muted mt-1 mb-0 center">{% trans "Free cancellation with a reason, any time before the lesson." %}</p>
+      </div>
+    </aside>
+  </form>
+</div>
+{% endblock %}

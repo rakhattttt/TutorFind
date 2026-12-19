@@ -1,0 +1,121 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Lesson" %} {{ s.code }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head row between">
+    <div><a class="small" href="{% url 'sessions' %}"><i data-lucide="arrow-left"></i> {% trans "All sessions" %}</a>
+      <h1 class="mt-1 mb-0">{{ s.subject.name|default:_("Lesson") }}</h1>
+      <div class="row mt-1 small muted"><code>{{ s.code }}</code>{% include "partials/status.html" %}{% if s.is_trial %}<span class="badge badge-brand">{% trans "Trial" %}</span>{% endif %}</div></div>
+    <div class="row">
+      <a class="btn btn-secondary" href="{% url 'thread' other.id %}"><i data-lucide="message-square"></i>{% trans "Message" %}</a>
+      <a class="btn btn-secondary" href="{% url 'receipt' s.pk %}"><i data-lucide="receipt"></i>{% trans "Receipt" %}</a>
+    </div>
+  </div>
+
+  {% if s.status == 'CANCELLED' %}
+    <div class="alert alert-bad mt-2"><i data-lucide="x-circle"></i><div><b>{% trans "This lesson was cancelled." %}</b> {{ s.status_note|cut:"CANCELLED: "|cut:"DECLINED: " }}</div></div>
+  {% elif s.status == 'DISPUTED' %}
+    <div class="alert alert-warn mt-2"><i data-lucide="scale"></i><div><b>{% trans "Dispute open." %}</b> {% trans "Our team is reviewing this lesson and will contact both of you." %}</div></div>
+  {% else %}
+  <div class="card mt-2"><div class="stepper" aria-label="{% trans 'Lesson progress' %}">{% for label, state in steps %}<div class="s {{ state }}"><span class="dot">{% if state == 'done' %}<i data-lucide="check" style="width:16px;height:16px"></i>{% else %}{{ forloop.counter }}{% endif %}</span>{{ label }}</div>{% endfor %}</div></div>
+  {% endif %}
+
+  {% if s.status == 'RESCHEDULED' %}
+  <div class="alert alert-info mt-2"><i data-lucide="calendar-clock"></i><div class="flex-1">
+    <b>{% blocktrans with who=s.proposed_by d=s.proposed_at|date:"D j M, H:i" %}{{ who }} proposed a new time: {{ d }}{% endblocktrans %}</b>
+    <div class="small">{{ s.status_note|cut:"RESCHEDULE: " }}</div>
+    {% if awaiting_me %}<div class="row mt-1">
+      <form method="post" action="{% url 'session_action' s.pk 'accept_time' %}">{% csrf_token %}<button class="btn btn-ok btn-sm"><i data-lucide="check"></i>{% trans "Accept new time" %}</button></form>
+      <form method="post" action="{% url 'session_action' s.pk 'decline_time' %}">{% csrf_token %}<button class="btn btn-secondary btn-sm">{% trans "Keep original time" %}</button></form></div>
+    {% else %}<div class="small mt-1">{% trans "Waiting for the other person to respond." %}</div>{% endif %}
+  </div></div>
+  {% endif %}
+
+  {% if request.GET.reviewed %}<div class="alert alert-ok mt-2"><i data-lucide="party-popper"></i><div class="flex-1">{% trans "Review posted. Want to keep the momentum?" %}</div><a class="btn btn-sm" href="{% url 'book' s.tutor.pk %}">{% trans "Book again" %}</a></div>{% endif %}
+
+  <div class="split mt-2">
+    <div class="stack">
+      <section class="card">
+        <div class="grid g2">
+          <div><p class="label muted">{% trans "When" %}</p><h3 class="mb-0">{{ s.scheduled_at|date:"l, j F" }}</h3><p class="mb-0">{{ s.scheduled_at|time:"H:i" }}–{{ s.ends_at|time:"H:i" }} · {{ s.duration_minutes }} {% trans "min" %}</p>
+            {% if s.is_upcoming %}<p class="small muted mt-1 mb-0">{% trans "Starts in" %} <b data-countdown="{{ s.scheduled_at|date:'c' }}" style="color:var(--ink)"></b></p>{% endif %}</div>
+          <div><p class="label muted">{% if s.delivery == 'ONLINE' %}{% trans "Online room" %}{% else %}{% trans "Campus meetup" %}{% endif %}</p>
+            {% if show_location %}
+              {% if s.delivery == 'ONLINE' %}{% if s.tutor.meeting_link %}<a class="btn btn-sm" href="{{ s.tutor.meeting_link }}" target="_blank" rel="noopener noreferrer"><i data-lucide="video"></i>{% trans "Open room" %}</a><div class="tiny muted mt-1 wrap-anywhere">{{ s.tutor.meeting_link }}</div>{% else %}<p class="small mb-0">{% trans "The tutor will send the link in Messages." %}</p>{% endif %}
+              {% else %}<p class="mb-0"><i data-lucide="map-pin"></i> {{ s.tutor.meeting_location|default:_("Location will be shared in Messages.") }}</p>{% endif %}
+            {% else %}<p class="small muted mb-0"><i data-lucide="lock"></i> {% trans "Shown once the lesson is confirmed." %}</p>{% endif %}
+          </div>
+        </div>
+        {% if s.goal %}<hr><p class="label muted">{% trans "Student's goal" %}</p><p class="mb-0" style="white-space:pre-line">{{ s.goal }}</p>{% endif %}
+      </section>
+
+      <section class="card agenda" id="agenda">
+        <div class="card-head"><h3>{% trans "Agenda & checklist" %}</h3><span class="small muted">{% trans "Student adds what they're stuck on; tutor ticks items off." %}</span></div>
+        <ul>{% for a in agenda %}<li class="{% if a.done %}done{% endif %}">
+          {% if is_tutor or a.author_id == user.id %}<form method="post" action="{% url 'agenda_toggle' s.pk a.pk %}" data-no-loading="1">{% csrf_token %}<button class="icon-btn" style="width:28px;height:28px" aria-label="{% trans 'Toggle done' %}"><i data-lucide="{% if a.done %}check-square{% else %}square{% endif %}"></i></button></form>{% else %}<i data-lucide="{% if a.done %}check-square{% else %}square{% endif %}"></i>{% endif %}
+          <span class="flex-1">{{ a.text }}</span><span class="tiny muted">{{ a.author.full_name|default:a.author.username }}</span></li>
+        {% empty %}<li class="muted small">{% trans "No agenda items yet." %}</li>{% endfor %}</ul>
+        {% if s.status != 'CANCELLED' %}{% if is_student or is_tutor %}
+        <form method="post" action="{% url 'agenda_add' s.pk %}" class="row mt-2" style="flex-wrap:nowrap">{% csrf_token %}<label class="sr-only" for="agenda-text">{% trans "New item" %}</label><input type="text" id="agenda-text" name="text" maxlength="300" required placeholder="{% trans 'e.g. Problem 7: why does the integral diverge?' %}"><button class="btn btn-secondary">{% trans "Add" %}</button></form>
+        {% endif %}{% endif %}
+        <hr>
+        <h3>{% trans "Lesson recap" %}</h3>
+        {% if is_tutor %}
+          <form method="post" action="{% url 'recap_save' s.pk %}">{% csrf_token %}<textarea name="recap" rows="4" placeholder="{% trans 'What you covered, homework, and what to practise next.' %}" aria-label="{% trans 'Lesson recap' %}">{{ s.recap }}</textarea><div class="row mt-1" style="justify-content:flex-end"><button class="btn btn-secondary btn-sm">{% trans "Save recap" %}</button></div></form>
+        {% elif s.recap %}<p style="white-space:pre-line" class="mb-0">{{ s.recap }}</p>{% else %}<p class="small muted mb-0">{% trans "Your tutor will add notes after the lesson." %}</p>{% endif %}
+      </section>
+
+      <section class="card" id="files">
+        <div class="card-head"><h3>{% trans "Homework & resources" %}</h3><span class="tiny muted">PDF, PNG, JPG, DOCX, ZIP · {% trans "max 5 MB" %}</span></div>
+        {% for r in resources %}<div class="file-row"><span class="file-ico"><i data-lucide="file"></i></span><div class="flex-1" style="min-width:0"><a href="{% url 'resource_download' s.pk r.pk %}" class="wrap-anywhere"><b>{{ r.name }}</b></a><div class="tiny muted">{{ r.uploader }} · {{ r.created_at|date:"j M, H:i" }}</div></div>
+          <a class="icon-btn" href="{% url 'resource_download' s.pk r.pk %}" aria-label="{% trans 'Download' %}"><i data-lucide="download"></i></a>
+          {% if r.uploader_id == user.id %}<form method="post" action="{% url 'resource_delete' s.pk r.pk %}" data-confirm="{% trans 'Delete this file for both of you?' %}" data-confirm-danger="1" data-confirm-ok="{% trans 'Delete' %}">{% csrf_token %}<button class="icon-btn" aria-label="{% trans 'Delete' %}"><i data-lucide="trash-2"></i></button></form>{% endif %}</div>
+        {% empty %}<p class="small muted">{% trans "No files yet." %}</p>{% endfor %}
+        {% if s.status != 'CANCELLED' %}{% if is_student or is_tutor %}
+        <form method="post" action="{% url 'resource_upload' s.pk %}" enctype="multipart/form-data" class="row mt-2">{% csrf_token %}<label class="sr-only" for="res-file">{% trans "File" %}</label><input type="file" id="res-file" name="file" required accept=".pdf,.png,.jpg,.jpeg,.docx,.zip"><button class="btn btn-secondary"><i data-lucide="upload"></i>{% trans "Upload" %}</button></form>
+        {% endif %}{% endif %}
+      </section>
+
+      {% if reviewed %}
+      <section class="card"><h3>{% trans "Review" %}</h3>{% stars s.review.rating %}{% if s.review.tag_list %}<div class="row gap-sm mt-1">{% for k, l in s.review.tag_list %}<span class="badge badge-brand">{{ l }}</span>{% endfor %}</div>{% endif %}<p class="mt-1 mb-0">{{ s.review.comment }}</p></section>
+      {% endif %}
+    </div>
+
+    <aside class="sticky-side stack">
+      <div class="card">
+        <div class="row">{% avatar user=other size="md" %}<div><b>{{ other }}</b><div class="small muted">{% if is_student %}{% trans "Your tutor" %}{% else %}{% trans "Student" %}{% endif %}</div></div></div>
+        <hr>
+        <table class="w-100 small"><tr><td class="muted">{% trans "Format" %}</td><td class="text-right">{{ s.get_delivery_display }}</td></tr>
+          <tr><td class="muted">{% trans "Package" %}</td><td class="text-right">{% if s.is_trial %}{% trans "Trial" %}{% else %}{{ s.get_package_display }}{% endif %}</td></tr>
+          <tr><td class="muted">{% trans "Total" %}</td><td class="text-right price">{{ s.price|money }}</td></tr></table>
+      </div>
+      <div class="card stack">
+        <h3 class="mb-0">{% trans "Actions" %}</h3>
+        {% if is_tutor and s.status == 'PENDING' %}
+          <form method="post" action="{% url 'session_action' s.pk 'accept' %}">{% csrf_token %}<button class="btn btn-ok btn-block"><i data-lucide="check"></i>{% trans "Accept request" %}</button></form>
+          <form method="post" action="{% url 'session_action' s.pk 'decline' %}" data-confirm="{% trans 'Decline this request? The student will see your reason.' %}" data-confirm-reason="1" data-confirm-danger="1" data-confirm-ok="{% trans 'Decline' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-block">{% trans "Decline" %}</button></form>
+        {% endif %}
+        {% if can_complete %}<form method="post" action="{% url 'session_action' s.pk 'complete' %}">{% csrf_token %}<button class="btn btn-block"><i data-lucide="check-circle-2"></i>{% trans "Mark as completed" %}</button></form>{% endif %}
+        {% if is_tutor and s.status == 'CONFIRMED' and not can_complete %}<p class="tiny muted mb-0">{% trans "You can mark the lesson completed once it starts." %}</p>{% endif %}
+        {% if can_review %}<a class="btn btn-block" href="{% url 'leave_review' s.pk %}"><i data-lucide="star"></i>{% trans "Rate this lesson" %}</a>{% endif %}
+        {% if is_student and s.status == 'COMPLETED' %}<a class="btn btn-secondary btn-block" href="{% url 'book' s.tutor.pk %}"><i data-lucide="repeat"></i>{% trans "Book again" %}</a>{% endif %}
+        {% if s.status == 'PENDING' or s.status == 'CONFIRMED' %}{% if is_student or is_tutor %}<button class="btn btn-secondary btn-block" data-modal-open="reschedule-modal"><i data-lucide="calendar-clock"></i>{% trans "Propose new time" %}</button>{% endif %}{% endif %}
+        {% if s.status == 'PENDING' or s.status == 'CONFIRMED' or s.status == 'RESCHEDULED' %}
+          <form method="post" action="{% url 'session_action' s.pk 'cancel' %}" data-confirm="{% trans 'Cancel this lesson? The other person will be notified.' %}" data-confirm-title="{% trans 'Cancel lesson' %}" data-confirm-reason="1" data-confirm-danger="1" data-confirm-ok="{% trans 'Cancel lesson' %}">{% csrf_token %}<button class="btn btn-ghost btn-block" style="color:var(--bad)"><i data-lucide="x"></i>{% trans "Cancel lesson" %}</button></form>
+        {% endif %}
+        {% if is_student and s.status == 'COMPLETED' %}<form method="post" action="{% url 'session_action' s.pk 'dispute' %}" data-confirm="{% trans 'Report a problem with this lesson? Our team will review it within 1 business day.' %}" data-confirm-title="{% trans 'Open a dispute' %}" data-confirm-reason="1" data-confirm-ok="{% trans 'Open dispute' %}">{% csrf_token %}<button class="btn btn-ghost btn-block btn-sm"><i data-lucide="flag"></i>{% trans "Report a problem" %}</button></form>{% endif %}
+        {% if s.status == 'CANCELLED' or s.status == 'DISPUTED' %}<p class="small muted mb-0">{% trans "No actions available." %}</p>{% endif %}
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reschedule-modal" role="dialog" aria-modal="true" aria-labelledby="rs-title">
+  <form class="modal" method="post" action="{% url 'session_action' s.pk 'reschedule' %}" data-validate>{% csrf_token %}
+    <h3 id="rs-title">{% trans "Propose a new time" %}</h3><p class="muted small">{% trans "The other person can accept or keep the original time." %}</p>
+    <div class="field"><label for="rs-time">{% trans "New date and time" %}</label><input type="datetime-local" id="rs-time" name="new_time" required></div>
+    <div class="field"><label for="rs-reason">{% trans "Reason" %}</label><input type="text" id="rs-reason" name="reason" maxlength="300" required placeholder="{% trans 'e.g. My midterm moved to Thursday' %}"></div>
+    <div class="modal-actions"><button type="button" class="btn btn-secondary" data-modal-close>{% trans "Close" %}</button><button class="btn">{% trans "Send proposal" %}</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Receipt" %} {{ s.code }}{% endblock %}
+{% block content %}
+<div class="container" style="max-width:720px">
+  <div class="page-head row between no-print"><a class="small" href="{% url 'session_detail' s.pk %}"><i data-lucide="arrow-left"></i> {% trans "Back to lesson" %}</a><button class="btn" onclick="window.print()"><i data-lucide="printer"></i>{% trans "Print / Save PDF" %}</button></div>
+  <div class="card mt-2" style="padding:36px">
+    <div class="row between"><span class="brand"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span>TutorFind</span><div class="text-right"><h2 class="mb-0">{% trans "Receipt" %}</h2><code>{{ s.code }}</code></div></div>
+    <hr>
+    <div class="grid g2">
+      <div><p class="label muted">{% trans "Student" %}</p><p class="mb-0">{{ s.student }}<br><span class="small muted">{{ s.student.email }}</span></p></div>
+      <div><p class="label muted">{% trans "Tutor" %}</p><p class="mb-0">{{ s.tutor.user }}<br><span class="small muted">{{ s.subject.code }} · {{ s.subject.name }}</span></p></div>
+      <div><p class="label muted">{% trans "Lesson date" %}</p><p class="mb-0">{{ s.scheduled_at|date:"j F Y, H:i" }}</p></div>
+      <div><p class="label muted">{% trans "Status" %}</p>{% include "partials/status.html" %}</div>
+    </div>
+    <table class="table mt-3" style="border:1px solid var(--line);border-radius:12px">
+      <thead><tr><th>{% trans "Item" %}</th><th class="text-right">{% trans "Qty" %}</th><th class="text-right">{% trans "Amount" %}</th></tr></thead>
+      <tbody>
+        <tr><td>{% if s.is_trial %}{% trans "Trial lesson" %}{% else %}{% trans "Lesson" %}{% endif %} · {{ s.duration_minutes }} {% trans "min" %} · {% trans "rate" %} {{ s.rate|money }}/{% trans "hr" %}</td><td class="text-right">{{ lessons }}</td><td class="text-right nowrap">{{ subtotal|money }}</td></tr>
+        {% if s.discount_pct %}<tr><td style="color:var(--ok)">{{ s.get_package_display }} · {% trans "discount" %} {{ s.discount_pct }}%</td><td></td><td class="text-right nowrap" style="color:var(--ok)">−{{ discount|money }}</td></tr>{% endif %}
+        <tr><td><b>{% trans "Total" %}</b></td><td></td><td class="text-right price nowrap">{{ s.price|money }}</td></tr>
+      </tbody>
+    </table>
+    <p class="tiny muted mt-2 mb-0">{% blocktrans with d=s.created_at|date:"j.m.Y H:i" %}Issued {{ d }} (Almaty time). Paid directly to the tutor; TutorFind does not hold payments. Questions? Contact support with the session code.{% endblocktrans %}</p>
+  </div>
+</div>
+{% endblock %}

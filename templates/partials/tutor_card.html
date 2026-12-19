@@ -1,0 +1,29 @@
+{% load i18n tf %}<article class="card tcard lift">
+  <div class="top">
+    <a href="{% url 'tutor_detail' t.pk %}" tabindex="-1">{% avatar tutor=t size="md" %}</a>
+    <div style="min-width:0;flex:1">
+      <h3><a href="{% url 'tutor_detail' t.pk %}">{{ t.user }}</a>{% if t.is_verified %}<i data-lucide="badge-check" class="verified" aria-label="{% trans 'Verified' %}"></i>{% endif %}</h3>
+      <div class="meta"><span>{{ t.subject.code }} · {{ t.subject.name }}</span></div>
+      <div class="meta mt-1">
+        <span class="rating"><i data-lucide="star"></i>{% if t.review_count %}{{ t.avg_rating|floatformat:1 }} <span class="muted small">({{ t.review_count }})</span>{% else %}<span class="muted small">{% trans "New" %}</span>{% endif %}</span>
+        <span><i data-lucide="languages"></i> {% for l in t.lang_list %}{{ l|lang_label }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
+        <span><i data-lucide="{% if t.delivery == 'ONLINE' %}monitor{% elif t.delivery == 'INPERSON' %}map-pin{% else %}repeat{% endif %}"></i> {{ t.get_delivery_display }}</span>
+      </div>
+    </div>
+    {% if not user.is_authenticated or user.is_student %}
+    <button class="icon-btn fav-btn{% if t.pk in fav_ids %} on{% endif %}" data-fav="{% url 'favorite' t.pk %}" aria-pressed="{% if t.pk in fav_ids %}true{% else %}false{% endif %}" aria-label="{% trans 'Save tutor' %}" {% if not user.is_authenticated %}data-login="{% url 'login' %}?next={{ request.get_full_path|urlencode }}"{% endif %}><i data-lucide="heart"></i></button>
+    {% endif %}
+  </div>
+  <p class="bio">{{ t.bio }}</p>
+  <div class="row gap-sm">
+    {% if t.offers_trial %}<span class="badge badge-brand"><i data-lucide="timer"></i>{% trans "Trial 30 min" %}</span>{% endif %}
+    {% if t.done %}<span class="badge"><i data-lucide="check-circle-2"></i>{% blocktrans count n=t.done %}{{ n }} lesson{% plural %}{{ n }} lessons{% endblocktrans %}</span>{% endif %}
+  </div>
+  <div class="foot">
+    <div><span class="price">{{ t.hourly_rate|money }}</span> <small class="muted">/ {% trans "hr" %}</small></div>
+    <div class="row gap-sm">
+      {% if compare %}<label class="cmp-check"><input type="checkbox" value="{{ t.pk }}" data-compare> {% trans "Compare" %}</label>{% endif %}
+      <a class="btn btn-sm" href="{% url 'tutor_detail' t.pk %}">{% trans "View profile" %}</a>
+    </div>
+  </div>
+</article>

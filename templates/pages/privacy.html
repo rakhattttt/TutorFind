@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Privacy policy" %}{% endblock %}
+{% block content %}
+<div class="container"><div class="page-head"><h1>{% trans "Privacy policy" %}</h1><p class="small muted">{% trans "Last updated: 20 December 2026" %}</p></div>
+<div class="prose">
+  <h2>{% trans "What we collect" %}</h2><p>{% trans "Your name, email, university, language, lessons, messages and files you upload." %}</p>
+  <h2>{% trans "How we use it" %}</h2><p>{% trans "To run bookings, show your profile (tutors), send in-app notifications and keep the platform safe." %}</p>
+  <h2>{% trans "Who can see it" %}</h2><p>{% trans "Tutor profiles are public. Certificates, lesson files and message attachments are private: only the people in the lesson (and admins for moderation) can open them." %}</p>
+  <h2>{% trans "Your choices" %}</h2><p>{% trans "You can edit your profile, change notification settings, or ask us to delete your account through the contact form." %}</p>
+  <h2>{% trans "Cookies" %}</h2><p>{% trans "We use only essential cookies: your session, security token and language choice." %}</p>
+</div></div>
+{% endblock %}

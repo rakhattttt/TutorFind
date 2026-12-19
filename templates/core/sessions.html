@@ -1,46 +1,36 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Sessions" %}{% endblock %}
 {% block content %}
-<h1>{% trans "Sessions" %}</h1>
-<div class="card"><h2>{% trans "Active / Upcoming sessions" %}</h2>
-<table>
-  <tr><th>{% trans "Date" %}</th><th>{% trans "Student" %}</th><th>{% trans "Tutor" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Duration" %}</th><th>{% trans "Status" %}</th><th></th></tr>
-  {% for s in active %}
-  <tr>
-    <td>{{ s.scheduled_at|date:"d.m.Y H:i" }}</td><td>{{ s.student }}</td><td>{{ s.tutor }}</td><td>{{ s.subject.code }}</td>
-    <td>{{ s.duration_minutes }} {% trans "min" %}</td><td><span class="pill {{ s.status }}">{{ s.get_status_display }}</span></td>
-    <td>
-      {% if user.is_tutor or user.is_admin_role %}
-        {% if s.status == 'PENDING' %}<form class="inline" method="post" action="{% url 'session_action' s.pk 'confirm' %}">{% csrf_token %}<button class="btn sm ok">{% trans "Confirm" %}</button></form>{% endif %}
-        {% if s.status == 'CONFIRMED' %}<form class="inline" method="post" action="{% url 'session_action' s.pk 'complete' %}">{% csrf_token %}<button class="btn sm">{% trans "Complete" %}</button></form>{% endif %}
-      {% endif %}
-      <form class="inline" method="post" action="{% url 'session_action' s.pk 'cancel' %}">{% csrf_token %}<button class="btn sm bad">{% trans "Cancel" %}</button></form>
-    </td>
-  </tr>
-  {% empty %}<tr><td colspan="7" class="muted">{% trans "No active sessions." %}</td></tr>{% endfor %}
-</table>
-</div>
-
-<div class="card"><h2>{% trans "Sessions Completed" %}</h2>
-  <div class="row" style="margin-bottom:12px">
-    <div class="stat"><span class="muted">{% trans "Total completed" %}</span><span class="metric">{{ total_completed }}</span></div>
-    <div class="stat"><span class="muted">{% trans "Total study hours" %}</span><span class="metric">{{ total_hours }}</span></div>
+<div class="container">
+  <div class="page-head row between"><div><h1>{% trans "Sessions" %}</h1><p>{% trans "Every booking, its status and the next step." %}</p></div>
+    {% if user.is_student %}<a class="btn" href="{% url 'tutors' %}"><i data-lucide="plus"></i>{% trans "Book a lesson" %}</a>{% endif %}</div>
+  <nav class="tabs mt-2" aria-label="{% trans 'Status' %}">
+    {% for k, label in tabs %}<a href="?status={{ k }}{% if q %}&q={{ q|urlencode }}{% endif %}" class="{% if tab == k %}on{% endif %}">{{ label }} <span class="badge" style="padding:0 7px">{{ counts|get_item:k|default:0 }}</span></a>{% endfor %}
+  </nav>
+  <form class="row mb-2" method="get" role="search"><input type="hidden" name="status" value="{{ tab }}">
+    <div class="input-icon flex-1" style="max-width:420px"><i data-lucide="search"></i><input type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search by code, name or subject' %}" aria-label="{% trans 'Search sessions' %}"></div>
+    <button class="btn btn-secondary">{% trans "Search" %}</button></form>
+  {% if items %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>{% trans "When" %}</th><th>{% if user.is_tutor %}{% trans "Student" %}{% elif user.is_student %}{% trans "Tutor" %}{% else %}{% trans "Student → Tutor" %}{% endif %}</th><th>{% trans "Subject" %}</th><th>{% trans "Type" %}</th><th>{% trans "Status" %}</th><th class="text-right">{% trans "Price" %}</th><th></th></tr></thead>
+      <tbody>
+      {% for s in items %}
+        <tr>
+          <td class="nowrap"><b>{{ s.scheduled_at|date:"D, j M" }}</b><div class="small muted">{{ s.scheduled_at|time:"H:i" }} · {{ s.duration_minutes }} {% trans "min" %}</div></td>
+          <td><div class="row" style="flex-wrap:nowrap">{% if user.is_tutor %}{% avatar user=s.student size="sm" %}<span>{{ s.student }}</span>{% elif user.is_student %}{% avatar tutor=s.tutor size="sm" %}<span>{{ s.tutor.user }}</span>{% else %}<span>{{ s.student }} → {{ s.tutor.user }}</span>{% endif %}</div></td>
+          <td>{{ s.subject.code }}</td>
+          <td class="small">{% if s.is_trial %}{% trans "Trial" %}{% else %}{{ s.get_package_display }}{% endif %}<div class="muted">{{ s.get_delivery_display }}</div></td>
+          <td>{% include "partials/status.html" %}{% if s.status == 'COMPLETED' and user.id == s.student_id and not s.review %}<div class="mt-1"><a class="badge badge-warn" href="{% url 'leave_review' s.pk %}"><i data-lucide="star"></i>{% trans "Rate" %}</a></div>{% endif %}</td>
+          <td class="text-right nowrap">{{ s.price|money }}</td>
+          <td class="text-right"><a class="btn btn-secondary btn-sm" href="{% url 'session_detail' s.pk %}">{% trans "Open" %}<i data-lucide="arrow-right"></i></a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
   </div>
-<table>
-  <tr><th>{% trans "Date" %}</th><th>{% trans "Student" %}</th><th>{% trans "Tutor" %}</th><th>{% trans "Subject" %}</th><th>{% trans "Duration" %}</th><th>{% trans "Review" %}</th></tr>
-  {% for s in completed %}
-  <tr>
-    <td>{{ s.scheduled_at|date:"d.m.Y H:i" }}</td><td>{{ s.student }}</td><td>{{ s.tutor }}</td><td>{{ s.subject.code }}</td><td>{{ s.duration_minutes }} {% trans "min" %}</td>
-    <td>{% if s.review %}<span class="stars">{% for i in "12345" %}{% if forloop.counter <= s.review.rating %}★{% else %}☆{% endif %}{% endfor %}</span>
-        {% elif user == s.student %}<a class="btn sm warn" href="{% url 'leave_review' s.pk %}">{% trans "Leave review" %}</a>
-        {% else %}<span class="muted">—</span>{% endif %}</td>
-  </tr>
-  {% empty %}<tr><td colspan="6" class="muted">{% trans "No completed sessions yet." %}</td></tr>{% endfor %}
-</table>
+  {% else %}
+  <div class="card">{% if q or tab != 'all' %}{% trans "Nothing here" as e1 %}{% trans "No sessions match this filter." as e2 %}{% trans "Show all sessions" as e3 %}{% url 'sessions' as u %}{% include "partials/empty.html" with icon="calendar-search" title=e1 text=e2 cta=e3 cta_url=u %}{% elif user.is_student %}{% trans "No lessons yet" as e1 %}{% trans "Find a tutor and book your first lesson — trials take just 30 minutes." as e2 %}{% trans "Find tutors" as e3 %}{% url 'tutors' as u %}{% include "partials/empty.html" with icon="calendar-plus" title=e1 text=e2 cta=e3 cta_url=u %}{% else %}{% trans "No lessons yet" as e1 %}{% trans "Open more weekly slots and complete your profile to get your first request." as e2 %}{% trans "Edit availability" as e3 %}{% url 'settings' as u %}{% include "partials/empty.html" with icon="calendar-plus" title=e1 text=e2 cta=e3 cta_url=u %}{% endif %}</div>
+  {% endif %}
 </div>
-
-{% if cancelled %}
-<div class="card"><h2>{% trans "Cancelled" %}</h2>
-  {% for s in cancelled %}<div class="muted">{{ s.scheduled_at|date:"d.m.Y H:i" }} · {{ s.student }} → {{ s.tutor }}</div>{% endfor %}
-</div>
-{% endif %}
 {% endblock %}

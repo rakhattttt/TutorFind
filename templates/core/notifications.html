@@ -1,13 +1,17 @@
 {% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
 {% block content %}
-<div class="row" style="justify-content:space-between"><h1>{% trans "Notifications" %}</h1>
-  <form method="post">{% csrf_token %}<button class="btn sm ghost">{% trans "Mark all as read" %}</button></form></div>
-<div class="card">
-  {% for n in items %}
-  <div class="notif {% if not n.is_read %}unread{% endif %}">
-    <div><b>{{ n.title }}</b><div>{{ n.message }}</div><div class="muted" style="font-size:12px">{{ n.created_at|date:"d.m.Y H:i" }}</div></div>
-    {% if not n.is_read %}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ n.id }}"><button class="btn sm ghost">{% trans "Mark as read" %}</button></form>{% endif %}
+<div class="container" style="max-width:860px">
+  <div class="page-head row between"><div><h1 class="mb-0">{% trans "Notifications" %}</h1></div>
+    <div class="row"><a class="btn btn-ghost" href="{% url 'settings' %}?tab=notifications"><i data-lucide="settings-2"></i>{% trans "Preferences" %}</a>
+      <form method="post">{% csrf_token %}<input type="hidden" name="all" value="1"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-secondary"><i data-lucide="check-check"></i>{% trans "Mark all read" %}</button></form></div></div>
+  <nav class="tabs mt-2">
+    <a href="?{% if only_unread %}unread=1{% endif %}" class="{% if not cat %}on{% endif %}">{% trans "All" %}</a>
+    {% for k, label in cats %}<a href="?cat={{ k }}{% if only_unread %}&unread=1{% endif %}" class="{% if cat == k %}on{% endif %}">{{ label }}{% for ck, n in counts.items %}{% if ck == k %} <span class="count">{{ n }}</span>{% endif %}{% endfor %}</a>{% endfor %}
+  </nav>
+  <div class="row mb-2"><a class="chip{% if only_unread %} on{% endif %}" href="?{% if cat %}cat={{ cat }}&{% endif %}{% if not only_unread %}unread=1{% endif %}"><i data-lucide="filter"></i>{% trans "Unread only" %}</a></div>
+  <div class="card card-flush">
+    {% include "partials/notif_items.html" %}
   </div>
-  {% empty %}<p class="muted">{% trans "No notifications." %}</p>{% endfor %}
 </div>
 {% endblock %}

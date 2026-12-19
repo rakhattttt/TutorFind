@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Page not found" %}{% endblock %}
+{% block content %}<div class="container err-page"><div class="code">404</div><h1 class="mt-2">{% trans "This page doesn't exist" %}</h1><p class="muted">{% trans "The link may be broken, or the page was moved." %}</p><div class="row" style="justify-content:center"><a class="btn" href="{% url 'home' %}">{% trans "Go home" %}</a><a class="btn btn-secondary" href="{% url 'tutors' %}">{% trans "Find tutors" %}</a></div></div>{% endblock %}

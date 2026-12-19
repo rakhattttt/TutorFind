@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Smart match" %}{% endblock %}
+{% block content %}
+<div class="container" style="max-width:920px">
+  <div class="page-head center"><span class="eyebrow"><i data-lucide="sparkles"></i>{% trans "Smart match" %}</span><h1>{% trans "Find my tutor" %}</h1>
+    <p style="margin:0 auto">{% trans "Four quick questions. We score every verified tutor on subject, budget, language, format, goal and rating, then show the best three." %}</p></div>
+
+  {% if results is not None %}
+    <div class="row between mt-3 mb-2"><h2 class="mb-0">{% trans "Your top matches" %}</h2><a class="btn btn-secondary" href="{% url 'match' %}"><i data-lucide="rotate-ccw"></i>{% trans "Start over" %}</a></div>
+    {% for t, score, why in results %}
+      <div class="card mb-2 fade-up" style="animation-delay:{{ forloop.counter0 }}00ms">
+        <div class="row" style="align-items:flex-start;gap:18px">
+          {% avatar tutor=t size="lg" %}
+          <div class="flex-1" style="min-width:220px">
+            <div class="row between"><h3 class="mb-0"><a href="{% url 'tutor_detail' t.pk %}" style="color:var(--ink)">{{ t.user }}</a> <i data-lucide="badge-check" class="verified"></i></h3><div class="center"><div class="match-score">{{ score }}%</div><div class="tiny muted">{% trans "match" %}</div></div></div>
+            <div class="small muted">{{ t.subject.name }} · {{ t.hourly_rate|money }} / {% trans "hr" %} · <span class="rating"><i data-lucide="star"></i>{{ t.avg_rating|floatformat:1 }}</span></div>
+            <div class="progress mt-1" style="max-width:280px"><span style="width:{{ score }}%"></span></div>
+            <ul class="why">{% for w in why %}<li><i data-lucide="check"></i>{{ w }}</li>{% empty %}<li><i data-lucide="check"></i>{% trans "Highly rated in your subject area" %}</li>{% endfor %}</ul>
+          </div>
+        </div>
+        <div class="row mt-2" style="justify-content:flex-end"><a class="btn btn-secondary" href="{% url 'tutor_detail' t.pk %}">{% trans "View profile" %}</a>{% if not user.is_authenticated or user.is_student %}<a class="btn" href="{% url 'book' t.pk %}">{% trans "Book a lesson" %}</a>{% endif %}</div>
+      </div>
+    {% empty %}
+      <div class="card">{% trans "No exact matches" as e1 %}{% trans "Try a higher budget or another format. You can also browse all tutors." as e2 %}{% trans "Browse all tutors" as e3 %}{% url 'tutors' as u %}{% include "partials/empty.html" with icon="search-x" title=e1 text=e2 cta=e3 cta_url=u %}</div>
+    {% endfor %}
+  {% else %}
+  <form class="card mt-3" id="quiz" method="get" action="{% url 'match' %}" style="padding:28px">
+    <input type="hidden" name="go" value="1">
+    <div class="quiz-steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="quiz-panel" data-step="1">
+      <h3>{% trans "1. Which subject do you need help with?" %}</h3>
+      <div class="option-grid mt-2" data-required>
+        {% for s in subjects %}<label><input type="radio" name="subject" value="{{ s.pk }}" {% if forloop.first %}required{% endif %}><i data-lucide="{{ s.icon }}"></i>{{ s.name }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="quiz-panel" data-step="2">
+      <h3>{% trans "2. What's your goal?" %}</h3>
+      <div class="option-grid mt-2" data-required>
+        {% for k, label in goals %}<label><input type="radio" name="goal" value="{{ k }}"><i data-lucide="{% if k == 'EXAM' %}alarm-clock{% elif k == 'HOMEWORK' %}notebook-pen{% elif k == 'MASTERY' %}mountain{% else %}message-circle{% endif %}"></i>{{ label }}</label>{% endfor %}
+      </div>
+    </div>
+    <div class="quiz-panel" data-step="3">
+      <h3>{% trans "3. Format and language" %}</h3>
+      <p class="label mt-2">{% trans "Format" %}</p>
+      <div class="option-grid">
+        <label><input type="radio" name="delivery" value="ONLINE" checked><i data-lucide="monitor"></i>{% trans "Online" %}</label>
+        <label><input type="radio" name="delivery" value="INPERSON"><i data-lucide="map-pin"></i>{% trans "In-person" %}</label>
+      </div>
+      <p class="label mt-2">{% trans "Language" %}</p>
+      <div class="option-grid" style="grid-template-columns:repeat(3,1fr)">
+        <label><input type="radio" name="language" value="en" {% if LANGUAGE_CODE == 'en' %}checked{% endif %}>English</label>
+        <label><input type="radio" name="language" value="kk" {% if LANGUAGE_CODE == 'kk' %}checked{% endif %}>Қазақша</label>
+        <label><input type="radio" name="language" value="ru" {% if LANGUAGE_CODE == 'ru' %}checked{% endif %}>Русский</label>
+      </div>
+    </div>
+    <div class="quiz-panel" data-step="4">
+      <h3>{% trans "4. Your maximum price per hour" %}</h3>
+      <div class="center mt-3"><div class="match-score" id="quiz-rate-out">6 000 ₸</div></div>
+      <label class="sr-only" for="quiz-rate">{% trans "Max price per hour" %}</label>
+      <input type="range" id="quiz-rate" name="max_rate" min="2000" max="15000" step="500" value="6000" class="mt-2">
+      <div class="row between small muted"><span>2 000 ₸</span><span>15 000 ₸</span></div>
+    </div>
+    <div class="row between mt-3">
+      <button type="button" class="btn btn-secondary hidden" id="quiz-back"><i data-lucide="arrow-left"></i>{% trans "Back" %}</button><span></span>
+      <button type="button" class="btn" id="quiz-next">{% trans "Next" %}<i data-lucide="arrow-right"></i></button>
+      <button class="btn hidden" id="quiz-submit"><i data-lucide="sparkles"></i>{% trans "Show my matches" %}</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

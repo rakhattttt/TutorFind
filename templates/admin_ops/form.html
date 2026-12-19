@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Admin ops" %}{% endblock %}
+{% block content %}
+<div class="container" style="max-width:640px">
+  <div class="page-head"><a class="small" href="{% url 'admin_tab' tab %}"><i data-lucide="arrow-left"></i> {% trans "Back to Admin ops" %}</a>
+    <h1 class="mt-1">{% if obj %}{% trans "Edit" %} · {{ obj }}{% else %}{% trans "Add new" %}{% endif %}</h1></div>
+  <form class="card" method="post" data-validate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-bad mb-2">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% for f in form %}{% include "partials/field.html" %}{% endfor %}
+    {% if tab == 'subjects' %}<p class="tiny muted">{% blocktrans %}Icon names come from <a href="https://lucide.dev/icons" target="_blank" rel="noopener">lucide.dev/icons</a>, e.g. sigma, code-2, database, flask-conical.{% endblocktrans %}</p>{% endif %}
+    <div class="row" style="justify-content:flex-end"><a class="btn btn-secondary" href="{% url 'admin_tab' tab %}">{% trans "Cancel" %}</a><button class="btn">{% trans "Save" %}</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,40 +1,139 @@
-{% load static i18n %}{% get_current_language as LANG %}<!DOCTYPE html>
+{% load static i18n tf %}{% get_current_language as LANG %}<!DOCTYPE html>
 <html lang="{{ LANG }}">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}TutorFind{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'style.css' %}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}TutorFind{% endblock %} · TutorFind</title>
+<meta name="description" content="{% trans 'Verified tutors for university students in Kazakhstan. Book online or on campus, in English, Kazakh or Russian.' %}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230F766E'/%3E%3Cpath d='M9 12l7-4 7 4-7 4-7-4zm3 3v4c0 1.5 2 3 4 3s4-1.5 4-3v-4' stroke='white' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block head %}{% endblock %}
 </head>
-<body>
-<nav class="nav"><div class="in">
-  <a class="brand" href="{% url 'home' %}">Tutor<span>Find</span></a>
-  <div class="links">
-    <a href="{% url 'home' %}">{% trans "Search" %}</a>
-    {% if user.is_authenticated %}
-      <a href="{% url 'sessions' %}">{% trans "Sessions" %}</a>
-      <a href="{% url 'inbox' %}">{% trans "Messages" %}{% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</a>
-      <a href="{% url 'notifications' %}">{% trans "Notifications" %}{% if unread_notifications %}<span class="badge">{{ unread_notifications }}</span>{% endif %}</a>
-      <a href="{% url 'profile' %}">{% trans "Profile" %}</a>
-      {% if user.is_admin_role %}<a href="{% url 'admin_panel' %}">{% trans "Admin Panel" %}</a>{% endif %}
-    {% endif %}
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">{% trans "Skip to content" %}</a>
+{% url 'tutors' as tutors_url %}
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="{% url 'home' %}" aria-label="TutorFind"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span>TutorFind</a>
+    <nav class="nav-links" aria-label="{% trans 'Main' %}">
+      <a href="{{ tutors_url }}" class="{% if request.path == tutors_url %}on{% endif %}">{% trans "Find tutors" %}</a>
+      <a href="{% url 'home' %}#subjects">{% trans "Subjects" %}</a>
+      <a href="{% url 'how_it_works' %}" class="{% if request.resolver_match.url_name == 'how_it_works' %}on{% endif %}">{% trans "How it works" %}</a>
+      <a href="{% url 'match' %}" class="{% if request.resolver_match.url_name == 'match' %}on{% endif %}">{% trans "Smart match" %}</a>
+      {% if not user.is_authenticated or user.is_student %}<a href="{% url 'become_tutor' %}">{% trans "Become a tutor" %}</a>{% endif %}
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch hide-sm" role="group" aria-label="{% trans 'Language' %}">
+        {% for code, lbl in lang_links %}<a href="{% url 'set_language' %}?language={{ code }}&amp;next={{ request.get_full_path|urlencode }}" class="{% if LANG == code %}on{% endif %}" lang="{{ code }}">{{ lbl }}</a>{% endfor %}
+      </div>
+      {% if user.is_authenticated %}
+        <a class="icon-btn" href="{% url 'inbox' %}" aria-label="{% trans 'Messages' %}"><i data-lucide="message-square"></i>{% if unread_messages %}<span class="count">{{ unread_messages }}</span>{% endif %}</a>
+        <div class="dd" data-feed="{% url 'notifications_feed' %}">
+          <button class="icon-btn" data-dd-toggle aria-expanded="false" aria-label="{% trans 'Notifications' %}"><i data-lucide="bell"></i>{% if unread_notifications %}<span class="count">{{ unread_notifications }}</span>{% endif %}</button>
+          <div class="dd-menu notif-menu">
+            <div class="head"><b>{% trans "Notifications" %}</b>
+              <form method="post" action="{% url 'notifications' %}" data-no-loading="1">{% csrf_token %}<input type="hidden" name="all" value="1"><button class="btn btn-ghost btn-sm">{% trans "Mark all read" %}</button></form></div>
+            <div class="feed-list"><div class="skel" style="height:56px;margin:12px"></div><div class="skel" style="height:56px;margin:12px"></div></div>
+            <a href="{% url 'notifications' %}" style="justify-content:center;font-weight:600">{% trans "View all notifications" %}</a>
+          </div>
+        </div>
+        <div class="dd">
+          <button class="user-btn" data-dd-toggle aria-expanded="false">{% avatar user=user size="xs" %}<span class="hide-sm">{{ user.full_name|default:user.username|truncatechars:18 }}</span><i data-lucide="chevron-down" style="width:14px;height:14px"></i></button>
+          <div class="dd-menu">
+            <div class="small muted" style="padding:6px 10px">{{ user.email }}</div>
+            <a href="{% url 'dashboard' %}"><i data-lucide="layout-dashboard"></i>{% if user.is_tutor %}{% trans "Tutor studio" %}{% elif user.is_admin_role %}{% trans "Admin ops" %}{% else %}{% trans "Dashboard" %}{% endif %}</a>
+            <a href="{% url 'sessions' %}"><i data-lucide="calendar-days"></i>{% trans "My sessions" %}</a>
+            {% if user.is_student %}<a href="{% url 'settings' %}?tab=saved"><i data-lucide="heart"></i>{% trans "Saved tutors" %}</a>{% endif %}
+            {% if user.is_tutor and user.tutor_profile %}<a href="{% url 'tutor_detail' user.tutor_profile.pk %}"><i data-lucide="eye"></i>{% trans "Public profile" %}</a>{% endif %}
+            <a href="{% url 'settings' %}"><i data-lucide="settings"></i>{% trans "Settings" %}</a>
+            <hr>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button><i data-lucide="log-out"></i>{% trans "Log out" %}</button></form>
+          </div>
+        </div>
+      {% else %}
+        <a class="btn btn-ghost hide-sm" href="{% url 'login' %}">{% trans "Sign in" %}</a>
+        <a class="btn" href="{% url 'register' %}">{% trans "Get started" %}</a>
+      {% endif %}
+      <button class="icon-btn menu-btn" data-drawer-open="mobile-nav" aria-label="{% trans 'Open menu' %}"><i data-lucide="menu"></i></button>
+    </div>
   </div>
-  <div class="langs">
-    <a href="{% url 'set_language' %}?language=en&next={{ request.get_full_path|urlencode }}" class="{% if LANG == 'en' %}on{% endif %}">EN</a>
-    <a href="{% url 'set_language' %}?language=kk&next={{ request.get_full_path|urlencode }}" class="{% if LANG == 'kk' %}on{% endif %}">KZ</a>
-    <a href="{% url 'set_language' %}?language=ru&next={{ request.get_full_path|urlencode }}" class="{% if LANG == 'ru' %}on{% endif %}">RU</a>
+</header>
+
+<div class="drawer" id="mobile-nav" role="dialog" aria-modal="true" aria-label="{% trans 'Menu' %}">
+  <div class="scrim"></div>
+  <div class="panel">
+    <div class="row between mb-2"><span class="brand"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span>TutorFind</span><button class="icon-btn" data-drawer-close aria-label="{% trans 'Close' %}"><i data-lucide="x"></i></button></div>
+    <nav class="mobile-nav">
+      <a href="{{ tutors_url }}"><i data-lucide="search"></i>{% trans "Find tutors" %}</a>
+      <a href="{% url 'match' %}"><i data-lucide="sparkles"></i>{% trans "Smart match" %}</a>
+      <a href="{% url 'home' %}#subjects"><i data-lucide="layout-grid"></i>{% trans "Subjects" %}</a>
+      <a href="{% url 'how_it_works' %}"><i data-lucide="route"></i>{% trans "How it works" %}</a>
+      <a href="{% url 'become_tutor' %}"><i data-lucide="briefcase"></i>{% trans "Become a tutor" %}</a>
+      {% if user.is_authenticated %}
+      <hr>
+      <a href="{% url 'dashboard' %}"><i data-lucide="layout-dashboard"></i>{% trans "Dashboard" %}</a>
+      <a href="{% url 'sessions' %}"><i data-lucide="calendar-days"></i>{% trans "My sessions" %}</a>
+      <a href="{% url 'inbox' %}"><i data-lucide="message-square"></i>{% trans "Messages" %}{% if unread_messages %} <span class="count">{{ unread_messages }}</span>{% endif %}</a>
+      <a href="{% url 'notifications' %}"><i data-lucide="bell"></i>{% trans "Notifications" %}{% if unread_notifications %} <span class="count">{{ unread_notifications }}</span>{% endif %}</a>
+      <a href="{% url 'settings' %}"><i data-lucide="settings"></i>{% trans "Settings" %}</a>
+      {% else %}
+      <hr>
+      <a href="{% url 'login' %}"><i data-lucide="log-in"></i>{% trans "Sign in" %}</a>
+      <a href="{% url 'register' %}"><i data-lucide="user-plus"></i>{% trans "Get started" %}</a>
+      {% endif %}
+    </nav>
+    <div class="mt-3 lang-switch">{% for code, lbl in lang_links %}<a href="{% url 'set_language' %}?language={{ code }}&amp;next={{ request.get_full_path|urlencode }}" class="{% if LANG == code %}on{% endif %}" lang="{{ code }}">{{ lbl }}</a>{% endfor %}</div>
   </div>
-  {% if user.is_authenticated %}
-    <span class="muted">{{ user }} · <span class="pill">{{ user.role|default:"Admin" }}</span></span>
-    <a class="btn sm ghost" href="{% url 'logout' %}">{% trans "Log out" %}</a>
-  {% else %}
-    <a href="{% url 'login' %}">{% trans "Log in" %}</a>
-    <a class="btn sm" href="{% url 'register' %}">{% trans "Sign up" %}</a>
-  {% endif %}
-</div></nav>
-<div class="wrap">
-  {% if messages %}<ul class="msgs">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
-  {% block content %}{% endblock %}
 </div>
-<footer>TutorFind © 2026 · {% trans "Find the right tutor for any subject" %}</footer>
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+{% block footer %}
+<footer class="footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="{% url 'home' %}"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span>TutorFind</a>
+        <p class="mt-2" style="max-width:300px">{% trans "Verified tutors for university students in Kazakhstan — online or on campus, in English, Kazakh and Russian." %}</p>
+        <div class="lang-switch mt-2">{% for code, lbl in lang_links %}<a href="{% url 'set_language' %}?language={{ code }}&amp;next={{ request.get_full_path|urlencode }}" class="{% if LANG == code %}on{% endif %}" lang="{{ code }}">{{ lbl }}</a>{% endfor %}</div>
+      </div>
+      <div><h4>{% trans "Students" %}</h4><ul>
+        <li><a href="{{ tutors_url }}">{% trans "Find tutors" %}</a></li>
+        <li><a href="{% url 'match' %}">{% trans "Smart match" %}</a></li>
+        <li><a href="{% url 'how_it_works' %}">{% trans "How it works" %}</a></li>
+        <li><a href="{% url 'faq' %}">{% trans "FAQ" %}</a></li></ul></div>
+      <div><h4>{% trans "Tutors" %}</h4><ul>
+        <li><a href="{% url 'become_tutor' %}">{% trans "Become a tutor" %}</a></li>
+        <li><a href="{% url 'become_tutor' %}#estimator">{% trans "Earnings estimator" %}</a></li>
+        <li><a href="{% url 'safety' %}">{% trans "Verification process" %}</a></li></ul></div>
+      <div><h4>{% trans "Company" %}</h4><ul>
+        <li><a href="{% url 'about' %}">{% trans "About" %}</a></li>
+        <li><a href="{% url 'safety' %}">{% trans "Trust & safety" %}</a></li>
+        <li><a href="{% url 'contact' %}">{% trans "Contact" %}</a></li></ul></div>
+      <div><h4>{% trans "Legal" %}</h4><ul>
+        <li><a href="{% url 'terms' %}">{% trans "Terms of use" %}</a></li>
+        <li><a href="{% url 'privacy' %}">{% trans "Privacy policy" %}</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 TutorFind · {% trans "Basics of Information Systems final project, KBTU" %}</span><span>{% trans "Prices in tenge (₸)" %}</span></div>
+  </div>
+</footer>
+{% endblock %}
+
+<div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal">
+    <h3 id="confirm-title">{% trans "Are you sure?" %}</h3>
+    <p class="muted" id="confirm-text"></p>
+    <div class="field hidden" id="confirm-reason-wrap"><label for="confirm-reason">{% trans "Reason" %}</label><textarea id="confirm-reason" rows="3" maxlength="500"></textarea></div>
+    <div class="modal-actions"><button class="btn btn-secondary" data-modal-close type="button">{% trans "Go back" %}</button><button class="btn" id="confirm-ok" type="button">{% trans "Confirm" %}</button></div>
+  </div>
+</div>
+{% if messages %}<ul id="django-messages" hidden>{% for m in messages %}<li data-level="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+<div class="toasts" role="status" aria-live="polite"></div>
+<script>window.TF_I18N={"confirm":"{% trans 'Are you sure?' as s %}{{ s|escapejs }}","confirm_ok":"{% trans 'Confirm' as s %}{{ s|escapejs }}","required":"{% trans 'This field is required.' as s %}{{ s|escapejs }}","email":"{% trans 'Enter a valid email address.' as s %}{{ s|escapejs }}","too_short":"{% trans 'Must be at least %s characters.' as s %}{{ s|escapejs }}","range":"{% trans 'Value is out of range.' as s %}{{ s|escapejs }}","pw_weak":"{% trans 'Weak' as s %}{{ s|escapejs }}","pw_ok":"{% trans 'Okay' as s %}{{ s|escapejs }}","pw_good":"{% trans 'Good' as s %}{{ s|escapejs }}","pw_strong":"{% trans 'Strong' as s %}{{ s|escapejs }}","show":"{% trans 'Show password' as s %}{{ s|escapejs }}","hide":"{% trans 'Hide password' as s %}{{ s|escapejs }}","error":"{% trans 'Something went wrong. Please try again.' as s %}{{ s|escapejs }}","cmp_max":"{% trans 'You can compare up to 3 tutors.' as s %}{{ s|escapejs }}","cmp_min":"{% trans 'Pick at least 2 tutors to compare.' as s %}{{ s|escapejs }}","now":"{% trans 'Starting now' as s %}{{ s|escapejs }}","d":"{% trans 'd' context 'days short' as s %}{{ s|escapejs }}","copied":"{% trans 'Link copied' as s %}{{ s|escapejs }}","copied_days":"{% trans 'Copied to Mon–Fri. Remember to save.' as s %}{{ s|escapejs }}","pick_one":"{% trans 'Please choose an option.' as s %}{{ s|escapejs }}","load_error":"{% trans 'Could not load.' as s %}{{ s|escapejs }}"};</script>
+<script src="{% static 'vendor/lucide.min.js' %}"></script>
+{% block charts %}{% endblock %}
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

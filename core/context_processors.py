@@ -1,7 +1,10 @@
+LANG_LINKS = [("en", "EN"), ("kk", "KZ"), ("ru", "RU")]
+
+
 def nav_counts(request):
-    if not request.user.is_authenticated:
-        return {}
-    return {
-        "unread_notifications": request.user.notifications.filter(is_read=False).count(),
-        "unread_messages": request.user.received_messages.filter(is_read=False).count(),
-    }
+    ctx = {"lang_links": LANG_LINKS}
+    user = getattr(request, "user", None)
+    if user is not None and user.is_authenticated:
+        ctx["unread_notifications"] = user.notifications.filter(is_read=False).count()
+        ctx["unread_messages"] = user.received_messages.filter(is_read=False).count()
+    return ctx

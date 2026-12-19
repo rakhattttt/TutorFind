@@ -1,0 +1,148 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Find a verified tutor" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="fade-up">
+      <span class="eyebrow"><i data-lucide="badge-check"></i>{% blocktrans with n=stats.tutors %}{{ n }} verified tutors · EN / KZ / RU{% endblocktrans %}</span>
+      <h1>{% trans "The right tutor for your" %} <em>{% trans "next exam" %}</em>.</h1>
+      <p class="lead">{% trans "Verified tutors from Kazakhstan's universities. Book a 30-minute trial, meet online or on campus, and track your progress in one place." %}</p>
+      <form class="quick-search" action="{% url 'tutors' %}" method="get" role="search" aria-label="{% trans 'Quick search' %}">
+        <label class="sr-only" for="qs-subject">{% trans "Subject" %}</label>
+        <select id="qs-subject" name="subject"><option value="">{% trans "Any subject" %}</option>{% for s in subjects %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select>
+        <label class="sr-only" for="qs-format">{% trans "Format" %}</label>
+        <select id="qs-format" name="delivery"><option value="">{% trans "Any format" %}</option><option value="ONLINE">{% trans "Online" %}</option><option value="INPERSON">{% trans "In-person" %}</option></select>
+        <label class="sr-only" for="qs-lang">{% trans "Language" %}</label>
+        <select id="qs-lang" name="lang"><option value="">{% trans "Any language" %}</option><option value="en">English</option><option value="kk">Қазақша</option><option value="ru">Русский</option></select>
+        <label class="sr-only" for="qs-max">{% trans "Max price per hour" %}</label>
+        <select id="qs-max" name="max_price"><option value="">{% trans "Any price" %}</option><option value="4000">≤ 4 000 ₸</option><option value="6000">≤ 6 000 ₸</option><option value="8000">≤ 8 000 ₸</option><option value="12000">≤ 12 000 ₸</option></select>
+        <button class="btn btn-lg"><i data-lucide="search"></i>{% trans "Search" %}</button>
+      </form>
+      {% if trending %}<div class="trend"><span class="small muted">{% trans "Trending:" %}</span>{% for s in trending %}<a class="chip" href="{% url 'tutors' %}?subject={{ s.pk }}"><i data-lucide="{{ s.icon }}" style="width:14px;height:14px"></i>{{ s.name }}</a>{% endfor %}</div>{% endif %}
+    </div>
+    <div class="hero-card fade-up" style="animation-delay:.1s">
+      {% if hero_tutor %}{% with t=hero_tutor %}
+      <div class="card">
+        <div class="row" style="align-items:flex-start;gap:14px">
+          {% avatar tutor=t size="lg" %}
+          <div class="flex-1">
+            <span class="badge badge-ok"><i data-lucide="badge-check"></i>{% trans "Verified tutor" %}</span>
+            <h3 class="mt-1 mb-0">{{ t.user }}</h3>
+            <div class="small muted">{{ t.major|default:t.subject.name }}</div>
+            <div class="rating mt-1"><i data-lucide="star"></i>{{ t.avg_rating|floatformat:1 }} <span class="muted small">· {% blocktrans count n=t.review_count %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktrans %}</span></div>
+          </div>
+        </div>
+        <p class="small mt-2" style="color:var(--ink-2)">{{ t.bio|truncatechars:150 }}</p>
+        <div class="row between mt-2"><span class="price">{{ t.hourly_rate|money }} <small>/ {% trans "hr" %}</small></span><a class="btn" href="{% url 'tutor_detail' t.pk %}">{% trans "See profile" %}</a></div>
+      </div>
+      <div class="float" style="left:-18px;bottom:-18px"><i data-lucide="calendar-check" style="color:var(--brand)"></i>{% trans "Trial lesson: 30 min" %}</div>
+      <div class="float" style="right:-10px;top:-16px"><i data-lucide="shield-check" style="color:var(--ok)"></i>{% trans "Diploma checked" %}</div>
+      {% endwith %}{% else %}
+      <div class="card">{% trans "No tutors yet" as e1 %}{% include "partials/empty.html" with icon="users" title=e1 %}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="stats-strip">
+      <div><div class="val" data-count="{{ stats.tutors }}">{{ stats.tutors }}</div><div class="small muted">{% trans "Verified tutors" %}</div></div>
+      <div><div class="val" data-count="{{ stats.completed }}">{{ stats.completed }}</div><div class="small muted">{% trans "Lessons completed" %}</div></div>
+      <div><div class="val"><span data-count="{{ stats.rating }}">{{ stats.rating }}</span><span style="color:var(--star)">★</span></div><div class="small muted">{% trans "Average rating" %}</div></div>
+      <div><div class="val" data-count="{{ stats.subjects }}">{{ stats.subjects }}</div><div class="small muted">{% trans "Subjects covered" %}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="banner" style="background:var(--brand-tint);color:var(--ink);border:1px solid var(--brand-line)">
+      <div><span class="eyebrow"><i data-lucide="sparkles"></i>{% trans "Smart match" %}</span><h2 style="color:var(--ink)">{% trans "Not sure who to pick? Answer 4 questions." %}</h2>
+        <p class="mb-0" style="color:var(--ink-2)">{% trans "Tell us your subject, goal, format and budget. We score every verified tutor and show your top 3 with the reasons why." %}</p></div>
+      <div class="text-right"><a class="btn btn-lg" href="{% url 'match' %}"><i data-lucide="wand-sparkles"></i>{% trans "Find my tutor" %}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="subjects" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">{% trans "Subjects" %}</span><h2>{% trans "Browse by subject" %}</h2></div><a class="btn btn-secondary" href="{% url 'tutors' %}">{% trans "All tutors" %}<i data-lucide="arrow-right"></i></a></div>
+    <div class="grid g4">
+      {% for s in subjects %}<a class="card cat-card lift" href="{% url 'tutors' %}?subject={{ s.pk }}"><span class="cat-ico"><i data-lucide="{{ s.icon }}"></i></span><span><b>{{ s.name }}</b><br><span class="small muted">{% blocktrans count n=s.n %}{{ n }} tutor{% plural %}{{ n }} tutors{% endblocktrans %}</span></span></a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">{% trans "How it works" %}</span><h2>{% trans "From search to progress in three steps" %}</h2></div>
+      <div class="seg" data-tabs="how" role="tablist"><button class="on" data-tab="students" role="tab" aria-selected="true">{% trans "For students" %}</button><button data-tab="tutors" role="tab" aria-selected="false">{% trans "For tutors" %}</button></div></div>
+    <div id="how">
+      <div class="grid g3" data-panel="students">
+        <div class="card step-card"><div class="step-num">1</div><h3>{% trans "Find your tutor" %}</h3><p class="muted mb-0">{% trans "Filter by course, price, language and format, or let Smart match pick for you." %}</p></div>
+        <div class="card step-card"><div class="step-num">2</div><h3>{% trans "Book a real slot" %}</h3><p class="muted mb-0">{% trans "Choose an open time from the tutor's calendar, a single lesson or a discounted pack." %}</p></div>
+        <div class="card step-card"><div class="step-num">3</div><h3>{% trans "Learn and track" %}</h3><p class="muted mb-0">{% trans "Share your agenda and files, get a recap after each lesson, and see your study hours grow." %}</p></div>
+      </div>
+      <div class="grid g3 hidden" data-panel="tutors">
+        <div class="card step-card"><div class="step-num">1</div><h3>{% trans "Apply and get verified" %}</h3><p class="muted mb-0">{% trans "Upload your diploma or transcript. Our team reviews it within 48 hours." %}</p></div>
+        <div class="card step-card"><div class="step-num">2</div><h3>{% trans "Set your schedule" %}</h3><p class="muted mb-0">{% trans "Pick weekly time slots, your rate in tenge, and whether you offer trials and packs." %}</p></div>
+        <div class="card step-card"><div class="step-num">3</div><h3>{% trans "Teach and earn" %}</h3><p class="muted mb-0">{% trans "Accept requests, run lessons, and follow your earnings in Tutor studio." %}</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">{% trans "Featured" %}</span><h2>{% trans "Top-rated verified tutors" %}</h2></div><a class="btn btn-secondary" href="{% url 'tutors' %}?sort=rating">{% trans "See all" %}<i data-lucide="arrow-right"></i></a></div>
+    <div class="grid g3">{% for t in featured %}{% include "partials/tutor_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">{% trans "Trust & safety" %}</span><h2>{% trans "Why students trust TutorFind" %}</h2></div><a class="btn btn-ghost" href="{% url 'safety' %}">{% trans "How we verify" %}<i data-lucide="arrow-right"></i></a></div>
+    <div class="grid g4">
+      <div class="card trust-card"><i data-lucide="file-check-2"></i><h3 class="mt-2">{% trans "Credential checks" %}</h3><p class="small muted mb-0">{% trans "Every tutor's diploma or transcript is reviewed by a person before they appear." %}</p></div>
+      <div class="card trust-card"><i data-lucide="message-square-quote"></i><h3 class="mt-2">{% trans "Verified reviews" %}</h3><p class="small muted mb-0">{% trans "Only students who completed a lesson can leave a review." %}</p></div>
+      <div class="card trust-card"><i data-lucide="shield"></i><h3 class="mt-2">{% trans "Safe meetups" %}</h3><p class="small muted mb-0">{% trans "In-person lessons happen in public campus spaces; disputes are handled within 1 business day." %}</p></div>
+      <div class="card trust-card"><i data-lucide="languages"></i><h3 class="mt-2">{% trans "Three languages" %}</h3><p class="small muted mb-0">{% trans "Learn and get support in English, Kazakh or Russian." %}</p></div>
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">{% trans "Testimonials" %}</span><h2>{% trans "What students say" %}</h2></div></div>
+    <div class="grid g3">
+      {% for r in testimonials %}<figure class="card" style="margin:0">{% stars r.rating %}<blockquote class="quote mt-2" style="margin:0">“{{ r.comment|truncatechars:220 }}”</blockquote>
+        <figcaption class="row mt-2">{% avatar user=r.session.student size="sm" %}<span><b class="small">{{ r.session.student }}</b><br><span class="tiny muted">{% blocktrans with t=r.session.tutor.user s=r.session.subject.code %}{{ s }} with {{ t }}{% endblocktrans %}</span></span></figcaption></figure>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="banner">
+      <div><span class="eyebrow" style="color:#5EEAD4">{% trans "Become a tutor" %}</span><h2>{% trans "Turn what you know into income" %}</h2>
+        <p class="mb-0">{% trans "Senior students and graduates earn between 2 500 and 12 000 ₸ per hour on TutorFind. 6 hours a week at 6 000 ₸ is about 155 000 ₸ a month." %}</p></div>
+      <div class="row" style="justify-content:flex-end"><a class="btn btn-lg" href="{% url 'become_tutor' %}">{% trans "Estimate my earnings" %}</a><a class="btn btn-lg btn-secondary" href="{% url 'register' %}?role=tutor">{% trans "Apply now" %}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container" style="max-width:860px">
+    <div class="section-head"><div><span class="eyebrow">FAQ</span><h2>{% trans "Common questions" %}</h2></div><a class="btn btn-ghost" href="{% url 'faq' %}">{% trans "All questions" %}<i data-lucide="arrow-right"></i></a></div>
+    <div class="acc">
+      <details><summary>{% trans "How much does a lesson cost?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Tutors set their own hourly rate, usually 2 500–12 000 ₸. 4-lesson packs save 10% and 8-lesson packs save 15%. The price is always shown before you book." %}</div></details>
+      <details><summary>{% trans "What is a trial lesson?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Many tutors offer a 30-minute trial at half of their 30-minute price, so you can check if their style fits you." %}</div></details>
+      <details><summary>{% trans "How are tutors verified?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Tutors upload a diploma, transcript or certificate. An admin checks it and either approves, asks for changes, or rejects the application." %}</div></details>
+      <details><summary>{% trans "Can I reschedule or cancel?" %}<i data-lucide="plus"></i></summary><div class="body">{% trans "Yes. From the lesson page you can propose a new time or cancel with a reason. The other person is notified instantly." %}</div></details>
+    </div>
+  </div>
+</section>
+{% endblock %}

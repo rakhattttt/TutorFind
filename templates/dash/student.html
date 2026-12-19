@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% load i18n tf static %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block charts %}<script src="{% static 'vendor/chart.umd.min.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head row between"><div><h1 class="mb-0">{% blocktrans with n=user.full_name|default:user.username %}Hi, {{ n }}{% endblocktrans %}</h1><p class="mb-0">{% trans "Here's your learning at a glance." %}</p></div>
+    <div class="row"><a class="btn btn-secondary" href="{% url 'match' %}"><i data-lucide="sparkles"></i>{% trans "Smart match" %}</a><a class="btn" href="{% url 'tutors' %}"><i data-lucide="plus"></i>{% trans "Book a lesson" %}</a></div></div>
+
+  <div class="grid mt-3" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    {% if next %}
+    <section class="card hero-session">
+      <div class="row between"><span class="badge" style="background:rgba(255,255,255,.15);color:#fff;border-color:transparent">{% trans "Next lesson" %}</span>{% include "partials/status.html" with s=next %}</div>
+      <h2 class="mt-2 mb-0">{{ next.subject.name }}</h2>
+      <p class="muted mb-0">{% blocktrans with t=next.tutor.user %}with {{ t }}{% endblocktrans %} · {{ next.scheduled_at|date:"l, j M · H:i" }}</p>
+      <div class="row between mt-3"><div><div class="tiny muted">{% trans "Starts in" %}</div><div class="countdown" data-countdown="{{ next.scheduled_at|date:'c' }}"></div></div>
+        <a class="btn" style="--bg:#fff;--fg:var(--brand);--bd:#fff" href="{% url 'session_detail' next.pk %}"><i data-lucide="door-open"></i>{% trans "Open room" %}</a></div>
+    </section>
+    {% else %}
+    <section class="card">{% trans "No upcoming lessons" as e1 %}{% trans "Book a 30-minute trial to get started." as e2 %}{% trans "Find a tutor" as e3 %}{% url 'tutors' as u %}{% include "partials/empty.html" with icon="calendar-plus" title=e1 text=e2 cta=e3 cta_url=u %}</section>
+    {% endif %}
+    <section class="card">
+      <div class="card-head"><h3>{% trans "Monthly goal" %}</h3><a class="small" href="{% url 'settings' %}">{% trans "Change" %}</a></div>
+      <div class="row between"><span class="kpi"><span class="val">{{ goal_done }} <small class="muted" style="font-size:16px">/ {{ goal }} {% trans "h" %}</small></span></span><b style="color:var(--brand)">{{ goal_pct }}%</b></div>
+      <div class="progress mt-1" style="height:10px"><span style="width:{{ goal_pct }}%"></span></div>
+      <p class="small muted mt-1 mb-0">{% if goal_pct >= 100 %}{% trans "Goal reached this month — great work!" %}{% else %}{% trans "Hours from completed lessons this month." %}{% endif %}</p>
+    </section>
+  </div>
+
+  <div class="grid g4 mt-2">
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="calendar-days"></i></span>{% trans "Upcoming" %}</span><span class="val">{{ kpi.upcoming }}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="hourglass"></i></span>{% trans "Hours learned" %}</span><span class="val">{{ kpi.hours }}</span></div>
+    <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="heart"></i></span>{% trans "Saved tutors" %}</span><span class="val">{{ kpi.saved }}</span></div>
+    <a class="card kpi lift" href="{% url 'inbox' %}" style="color:inherit"><span class="lbl"><span class="kpi-ico"><i data-lucide="message-square"></i></span>{% trans "Unread messages" %}</span><span class="val">{{ kpi.unread }}</span></a>
+  </div>
+
+  {% if to_review %}
+  <section class="mt-3"><h3>{% trans "Rate your recent lessons" %}</h3><div class="grid g3">
+    {% for s in to_review %}<div class="card row between"><div class="row">{% avatar tutor=s.tutor size="sm" %}<div><b class="small">{{ s.tutor.user }}</b><div class="tiny muted">{{ s.subject.code }} · {{ s.scheduled_at|date:"j M" }}</div></div></div><a class="btn btn-sm" href="{% url 'leave_review' s.pk %}"><i data-lucide="star"></i>{% trans "Rate" %}</a></div>{% endfor %}
+  </div></section>
+  {% endif %}
+
+  <div class="grid g2 mt-3">
+    <section class="card"><div class="card-head"><h3>{% trans "Study hours by month" %}</h3></div>
+      {% if has_hours %}<div class="chart-box"><canvas data-chart="c-month" aria-label="{% trans 'Study hours by month' %}" role="img"></canvas></div>{% else %}{% trans "No completed lessons yet" as e1 %}{% include "partials/empty.html" with icon="bar-chart-3" title=e1 %}{% endif %}</section>
+    <section class="card"><div class="card-head"><h3>{% trans "Hours by subject" %}</h3></div>
+      {% if has_hours %}<div class="chart-box"><canvas data-chart="c-subject" aria-label="{% trans 'Hours by subject' %}" role="img"></canvas></div>{% else %}{% trans "Your subjects will appear here" as e1 %}{% include "partials/empty.html" with icon="pie-chart" title=e1 %}{% endif %}</section>
+  </div>
+  {{ chart_month|json_script:"c-month" }}{{ chart_subject|json_script:"c-subject" }}
+
+  <div class="grid g2 mt-3">
+    <section class="card"><div class="card-head"><h3>{% trans "Upcoming lessons" %}</h3><a class="small" href="{% url 'sessions' %}">{% trans "All sessions" %}</a></div>
+      {% for s in upcoming %}<a class="req" href="{% url 'session_detail' s.pk %}" style="color:var(--ink)">{% avatar tutor=s.tutor size="sm" %}<div class="who"><b>{{ s.subject.code }}</b> · {{ s.tutor.user }}<div class="small muted">{{ s.scheduled_at|date:"D j M, H:i" }}</div></div>{% include "partials/status.html" %}</a>
+      {% empty %}<p class="small muted mb-0">{% trans "Nothing scheduled." %}</p>{% endfor %}</section>
+    <section class="card"><div class="card-head"><h3>{% trans "Book again" %}</h3></div>
+      {% for t in book_again %}<div class="req">{% avatar tutor=t size="sm" %}<div class="who"><b>{{ t.user }}</b><div class="small muted">{{ t.subject.name }} · {{ t.hourly_rate|money }}/{% trans "hr" %}</div></div><a class="btn btn-sm btn-soft" href="{% url 'book' t.pk %}"><i data-lucide="repeat"></i>{% trans "Book again" %}</a></div>
+      {% empty %}<p class="small muted mb-0">{% trans "Tutors you've learned with will appear here." %}</p>{% endfor %}</section>
+  </div>
+
+  <section class="mt-3"><div class="section-head mb-1"><h3 class="mb-0">{% trans "Saved tutors" %}</h3><a class="small" href="{% url 'settings' %}?tab=saved">{% trans "See all" %}</a></div>
+    {% if saved %}<div class="grid g3">{% for t in saved|slice:":3" %}{% include "partials/tutor_card.html" with fav_ids=saved_ids %}{% endfor %}</div>
+    {% else %}<div class="card">{% trans "No saved tutors yet" as e1 %}{% trans "Tap the heart on any tutor to save them." as e2 %}{% include "partials/empty.html" with icon="heart" title=e1 text=e2 %}</div>{% endif %}</section>
+</div>
+{% endblock %}

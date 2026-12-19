@@ -5,7 +5,7 @@ from django.utils.translation import gettext as _
 
 
 class BanMiddleware:
-    """Logs out a banned user on their next request (blocks active sessions immediately)."""
+    """Logs out a suspended user on their next request (blocks active sessions immediately)."""
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -14,6 +14,6 @@ class BanMiddleware:
         user = getattr(request, "user", None)
         if user and user.is_authenticated and user.is_banned:
             logout(request)
-            messages.error(request, _("Your account has been banned."))
+            messages.error(request, _("Your account has been suspended. Contact support."))
             return redirect("login")
         return self.get_response(request)

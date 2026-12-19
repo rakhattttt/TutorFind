@@ -1,14 +1,37 @@
 {% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Sign in" %}{% endblock %}
+{% block footer %}{% endblock %}
 {% block content %}
-<div class="card form" style="max-width:400px;margin:auto">
-  <h1>{% trans "Log in" %}</h1>
-  <form method="post">{% csrf_token %}
-    {{ form.non_field_errors }}
-    <p><label>{% trans "Username" %}</label>{{ form.username }}</p>
-    <p><label>{% trans "Password" %}</label>{{ form.password }}</p>
-    <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn">{% trans "Log in" %}</button>
-  </form>
-  <p class="muted">{% trans "No account?" %} <a href="{% url 'register' %}">{% trans "Sign up" %}</a></p>
+<div class="auth">
+  <div class="side">
+    <div><span class="brand" style="color:#fff"><span class="brand-mark" style="background:#fff;color:var(--brand)"><i data-lucide="graduation-cap"></i></span>TutorFind</span></div>
+    <div><h2>{% trans "Welcome back." %}</h2>
+      <ul class="mt-2"><li><i data-lucide="check"></i>{% trans "Your upcoming lessons and countdown" %}</li><li><i data-lucide="check"></i>{% trans "Messages and files from your tutors" %}</li><li><i data-lucide="check"></i>{% trans "Study hours and goals" %}</li></ul></div>
+    <p class="small mb-0" style="color:#99F6E4">{% trans "Verified tutors · EN / KZ / RU · Prices in ₸" %}</p>
+  </div>
+  <div class="form-side">
+    <div class="form-box">
+      <h1 style="font-size:30px">{% trans "Sign in" %}</h1>
+      <p class="muted">{% trans "No account?" %} <a href="{% url 'register' %}">{% trans "Create one in a minute" %}</a></p>
+      {% if form.non_field_errors %}<div class="alert alert-bad mb-2"><i data-lucide="alert-circle"></i><div>{{ form.non_field_errors|join:" " }}</div></div>{% endif %}
+      <form method="post" id="login-form" data-validate>{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="field"><label for="id_username">{% trans "Username" %}</label><input type="text" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"></div>
+        <div class="field"><label for="id_password">{% trans "Password" %}</label><div class="pw-wrap"><input type="password" name="password" id="id_password" autocomplete="current-password" required><button type="button" class="icon-btn" data-pw-toggle="id_password" aria-label="{% trans 'Show password' %}"><i data-lucide="eye"></i></button></div></div>
+        <button class="btn btn-block btn-lg">{% trans "Sign in" %}</button>
+      </form>
+      {% if demo %}
+      <div class="demo-box">
+        <div class="row between mb-1"><b class="small"><i data-lucide="presentation"></i> {% trans "Quick demo sign-in" %}</b><span class="badge badge-warn">DEBUG</span></div>
+        <div class="grid g3" style="gap:8px">
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-user="alikhan" data-demo-pass="demo1234"><i data-lucide="user"></i>{% trans "Student" %}</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-user="aigerim" data-demo-pass="demo1234"><i data-lucide="presentation"></i>{% trans "Tutor" %}</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo-user="admin" data-demo-pass="demo1234"><i data-lucide="shield"></i>{% trans "Admin" %}</button>
+        </div>
+        <p class="tiny muted mt-1 mb-0">{% trans "Only visible while DEBUG is on. Run seed_demo first." %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
 </div>
 {% endblock %}

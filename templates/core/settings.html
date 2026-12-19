@@ -1,0 +1,83 @@
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{% trans "Settings" %}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-head row between"><div><h1>{% trans "Settings" %}</h1><p>{% trans "Manage your profile, teaching details, security and notifications." %}</p></div>
+    {% if tp %}<a class="btn btn-secondary" href="{% url 'tutor_detail' tp.pk %}"><i data-lucide="eye"></i>{% trans "Preview public profile" %}</a>{% endif %}</div>
+  <div class="split-left mt-2" style="grid-template-columns:240px minmax(0,1fr)">
+    <nav class="side-nav" aria-label="{% trans 'Settings sections' %}">
+      <a href="?tab=profile" class="{% if tab == 'profile' %}on{% endif %}"><i data-lucide="user"></i>{% trans "Profile" %}</a>
+      {% if tp %}<a href="?tab=teaching" class="{% if tab == 'teaching' %}on{% endif %}"><i data-lucide="presentation"></i>{% trans "Teaching profile" %}</a>
+      <a href="?tab=availability" class="{% if tab == 'availability' %}on{% endif %}"><i data-lucide="calendar-clock"></i>{% trans "Availability" %}</a>{% endif %}
+      <a href="?tab=security" class="{% if tab == 'security' %}on{% endif %}"><i data-lucide="lock"></i>{% trans "Password" %}</a>
+      <a href="?tab=notifications" class="{% if tab == 'notifications' %}on{% endif %}"><i data-lucide="bell"></i>{% trans "Notifications" %}</a>
+      {% if user.is_student %}<a href="?tab=saved" class="{% if tab == 'saved' %}on{% endif %}"><i data-lucide="heart"></i>{% trans "Saved tutors" %}</a>{% endif %}
+      <a href="?tab=receipts" class="{% if tab == 'receipts' %}on{% endif %}"><i data-lucide="receipt"></i>{% trans "Receipts" %}</a>
+    </nav>
+    <div>
+    {% if tab == "profile" %}
+      <form class="card" method="post" enctype="multipart/form-data" data-validate>{% csrf_token %}<input type="hidden" name="tab" value="profile">
+        <h2>{% trans "Profile" %}</h2>
+        <div class="row mb-2">{% avatar user=user size="lg" %}<div class="small muted">{% trans "JPG, PNG or WebP, up to 5 MB. Without a photo we show your initials." %}</div></div>
+        <div class="grid g2">{% for f in profile_form %}{% include "partials/field.html" %}{% endfor %}</div>
+        <div class="row" style="justify-content:flex-end"><button class="btn">{% trans "Save changes" %}</button></div>
+      </form>
+    {% elif tab == "teaching" %}
+      {% if tp.approval_status != 'APPROVED' %}<div class="alert {% if tp.approval_status == 'PENDING' %}alert-info{% else %}alert-warn{% endif %} mb-2"><i data-lucide="shield-alert"></i><div><b>{{ tp.get_approval_status_display }}</b> — {% if tp.approval_status == 'PENDING' %}{% trans "Complete your profile and upload a certificate. Our team reviews applications within 48 hours." %}{% else %}{% trans "Admin feedback:" %} {{ tp.admin_feedback }}{% endif %}</div></div>{% endif %}
+      <form class="card" method="post" enctype="multipart/form-data" data-validate>{% csrf_token %}<input type="hidden" name="tab" value="teaching">
+        <div class="card-head"><h2 class="mb-0">{% trans "Teaching profile" %}</h2><span class="badge badge-brand">{% blocktrans with p=completion %}{{ p }}% complete{% endblocktrans %}</span></div>
+        <div class="progress mb-2"><span style="width:{{ completion }}%"></span></div>
+        <div class="grid g2">
+          {% include "partials/field.html" with f=tutor_form.subject %}{% include "partials/field.html" with f=tutor_form.hourly_rate %}
+          {% include "partials/field.html" with f=tutor_form.major %}{% include "partials/field.html" with f=tutor_form.experience_years %}
+        </div>
+        {% include "partials/field.html" with f=tutor_form.extra_subjects %}
+        {% include "partials/field.html" with f=tutor_form.bio %}{% include "partials/field.html" with f=tutor_form.teaching_style %}
+        <div class="grid g2">{% include "partials/field.html" with f=tutor_form.languages_list %}{% include "partials/field.html" with f=tutor_form.levels_list %}</div>
+        <div class="grid g2">{% include "partials/field.html" with f=tutor_form.delivery %}{% include "partials/field.html" with f=tutor_form.meeting_location %}</div>
+        {% include "partials/field.html" with f=tutor_form.meeting_link %}
+        <div class="grid g2">{% include "partials/field.html" with f=tutor_form.offers_trial %}{% include "partials/field.html" with f=tutor_form.offers_packages %}</div>
+        <hr><h3>{% trans "Credentials" %}</h3>
+        {% if tp.certificate %}<p class="small"><i data-lucide="file-check-2" class="verified"></i> {% trans "A document is on file." %} <a href="{% url 'certificate' tp.pk %}" target="_blank" rel="noopener">{% trans "Open" %}</a></p>{% endif %}
+        {% include "partials/field.html" with f=tutor_form.certificate %}
+        <p class="tiny muted">{% trans "PDF, JPG or PNG up to 5 MB. Only you and TutorFind admins can open it." %}</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn">{% trans "Save teaching profile" %}</button></div>
+      </form>
+    {% elif tab == "availability" %}
+      <form class="card" method="post">{% csrf_token %}<input type="hidden" name="tab" value="availability">
+        <div class="card-head"><div><h2 class="mb-0">{% trans "Weekly availability" %}</h2><p class="small muted mb-0">{% trans "Click cells to open or close 1-hour slots. Students can book only open slots." %}</p></div>
+          <div class="row gap-sm"><button class="btn btn-secondary btn-sm" data-copy-day="0" type="button"><i data-lucide="copy"></i>{% trans "Copy Monday to weekdays" %}</button><button class="btn btn-ghost btn-sm" data-clear-slots type="button">{% trans "Clear all" %}</button></div></div>
+        <div style="overflow-x:auto"><div class="week" style="min-width:560px">
+          <span></span>{% for d, label in days %}<span class="d">{{ label }}</span>{% endfor %}
+          {% for h, row in avail_grid %}<span class="h">{{ h }}:00</span>{% for d, on in row %}<button type="button" class="c{% if on %} on{% endif %}" data-slot data-day="{{ d }}" data-hour="{{ h }}" aria-label="{{ h }}:00" aria-pressed="{{ on|yesno:'true,false' }}"><input type="hidden" name="slot" value="{{ d }}-{{ h }}" {% if not on %}disabled{% endif %}></button>{% endfor %}{% endfor %}
+        </div></div>
+        <div class="row mt-2" style="justify-content:flex-end"><button class="btn">{% trans "Save availability" %}</button></div>
+      </form>
+    {% elif tab == "security" %}
+      <form class="card" method="post" data-validate style="max-width:560px">{% csrf_token %}<input type="hidden" name="tab" value="security">
+        <h2>{% trans "Change password" %}</h2>
+        {% for f in pw_form %}{% include "partials/field.html" %}{% endfor %}
+        <div class="row" style="justify-content:flex-end"><button class="btn">{% trans "Update password" %}</button></div>
+      </form>
+    {% elif tab == "notifications" %}
+      <form class="card" method="post" style="max-width:560px">{% csrf_token %}<input type="hidden" name="tab" value="notifications">
+        <h2>{% trans "Notifications" %}</h2><p class="muted">{% trans "Choose which in-app alerts you receive." %}</p>
+        {% for f in prefs_form %}{% include "partials/field.html" %}{% endfor %}
+        <div class="row" style="justify-content:flex-end"><button class="btn">{% trans "Save preferences" %}</button></div>
+      </form>
+    {% elif tab == "saved" %}
+      <h2>{% trans "Saved tutors" %}</h2>
+      <div class="grid g2">{% for t in saved %}{% include "partials/tutor_card.html" with fav_ids=saved_ids %}{% empty %}<div class="card" style="grid-column:1/-1">{% trans "No saved tutors yet" as e1 %}{% trans "Tap the heart on any tutor to keep them here." as e2 %}{% trans "Find tutors" as e3 %}{% url 'tutors' as u %}{% include "partials/empty.html" with icon="heart" title=e1 text=e2 cta=e3 cta_url=u %}</div>{% endfor %}</div>
+    {% elif tab == "receipts" %}
+      <div class="card-head"><h2 class="mb-0">{% trans "Receipts" %}</h2>{% if receipts %}<span class="muted">{% trans "Total" %}: <b style="color:var(--ink)">{{ receipts_total|money }}</b></span>{% endif %}</div>
+      {% if receipts %}
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>{% trans "Code" %}</th><th>{% trans "Date" %}</th><th>{% if user.is_tutor %}{% trans "Student" %}{% else %}{% trans "Tutor" %}{% endif %}</th><th>{% trans "Status" %}</th><th class="text-right">{% trans "Amount" %}</th><th></th></tr></thead>
+        <tbody>{% for s in receipts %}<tr><td><code>{{ s.code }}</code></td><td>{{ s.scheduled_at|date:"d.m.Y" }}</td><td>{% if user.is_tutor %}{{ s.student }}{% else %}{{ s.tutor.user }}{% endif %}</td><td>{% include "partials/status.html" %}</td><td class="text-right nowrap">{{ s.price|money }}</td><td><a class="btn btn-ghost btn-sm" href="{% url 'receipt' s.pk %}"><i data-lucide="file-text"></i>{% trans "Receipt" %}</a></td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="card">{% trans "No receipts yet" as e1 %}{% trans "Receipts appear after you book a lesson." as e2 %}{% include "partials/empty.html" with icon="receipt" title=e1 text=e2 %}</div>{% endif %}
+    {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

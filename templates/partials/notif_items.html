@@ -1,0 +1,4 @@
+{% load i18n %}{% for n in items %}<a class="notif-item{% if not n.is_read %} unread{% endif %}" href="{% url 'notification_go' n.pk %}">
+  <span class="nico {{ n.category }}"><i data-lucide="{% if n.category == 'BOOKING' %}calendar-check{% elif n.category == 'MESSAGE' %}message-square{% elif n.category == 'REVIEW' %}star{% elif n.category == 'VERIFY' %}shield-check{% else %}bell{% endif %}"></i></span>
+  <span style="min-width:0"><span class="t">{{ n.title }}</span><span class="m">{{ n.message }}</span><span class="tiny muted">{{ n.created_at|timesince }}</span></span>
+</a>{% empty %}<div class="empty" style="padding:28px"><div class="ico"><i data-lucide="bell-off"></i></div><p class="mb-0">{% trans "You're all caught up." %}</p></div>{% endfor %}

@@ -1,34 +1,124 @@
-{% extends "base.html" %}{% load i18n %}
+{% extends "base.html" %}{% load i18n tf %}
+{% block title %}{{ tutor.user }}{% endblock %}
+{% block body_class %}has-mobile-book{% endblock %}
 {% block content %}
-<div class="split">
-<div>
-  <div class="card row">
-    {% if tutor.avatar %}<img class="avatar lg" src="{{ tutor.avatar.url }}" alt="">{% else %}<div class="avatar lg">{{ tutor.user.username|first|upper }}</div>{% endif %}
-    <div>
-      <h1>{{ tutor.user }} {% if tutor.approval_status == 'APPROVED' %}<span class="pill APPROVED">✔ {% trans "Verified" %}</span>{% else %}<span class="pill {{ tutor.approval_status }}">{{ tutor.get_approval_status_display }}</span>{% endif %}</h1>
-      <div class="muted">{{ tutor.subject.code }} · {{ tutor.subject.name }}</div>
-      <div style="margin-top:6px"><span class="stars">★</span> {{ tutor.avg_rating|floatformat:1 }} ({{ reviews|length }} {% trans "reviews" %}) · <b>{{ tutor.hourly_rate|floatformat:0 }} ₸</b>/{% trans "hour" %}</div>
-      {% if tutor.certificate %}<div style="margin-top:8px"><a class="btn sm ghost" href="{{ tutor.certificate.url }}" target="_blank">📄 {% trans "View certificate" %}</a></div>{% endif %}
+{% url 'login' as login_url %}
+<div class="container">
+  {% if tutor.approval_status != 'APPROVED' %}<div class="alert alert-warn mt-3"><i data-lucide="eye-off"></i><div>{% trans "This profile is not public yet. Only you and admins can see it." %} <span class="badge st-{{ tutor.approval_status }}">{{ tutor.get_approval_status_display }}</span></div></div>{% endif %}
+  <div class="split mt-3">
+    <div class="stack">
+      <section class="card">
+        <div class="profile-head">
+          {% avatar tutor=tutor size="xl" %}
+          <div class="info">
+            <div class="row between">
+              <h1 class="mb-0" style="font-size:30px">{{ tutor.user }}</h1>
+              <div class="row gap-sm">
+                {% if not user.is_authenticated or user.is_student %}<button class="btn btn-secondary btn-sm fav-btn{% if is_fav %} on{% endif %}" data-fav="{% url 'favorite' tutor.pk %}" aria-pressed="{{ is_fav|yesno:'true,false' }}" {% if not user.is_authenticated %}data-login="{{ login_url }}?next={{ request.path }}"{% endif %}><i data-lucide="heart"></i>{% trans "Save" %}</button>{% endif %}
+                <button class="btn btn-secondary btn-sm" data-copy="{{ request.build_absolute_uri }}"><i data-lucide="share-2"></i>{% trans "Share" %}</button>
+              </div>
+            </div>
+            <div class="row mt-1">
+              {% if tutor.is_verified %}<span class="pop"><button class="badge badge-ok" data-pop style="cursor:pointer"><i data-lucide="badge-check"></i>{% trans "Verified" %}<i data-lucide="info"></i></button>
+                <span class="pop-panel" role="tooltip"><b>{% trans "What we checked" %}</b><ul><li>{% trans "Identity matches university records" %}</li>{% if tutor.certificate %}<li>{% trans "Diploma, transcript or certificate reviewed by an admin" %}</li>{% endif %}<li>{% trans "Profile and rate approved" %}</li></ul></span></span>{% endif %}
+              <span class="rating"><i data-lucide="star"></i>{% if total %}{{ tutor.avg_rating|floatformat:1 }} <span class="muted small">({% blocktrans count n=total %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktrans %})</span>{% else %}<span class="muted small">{% trans "No reviews yet" %}</span>{% endif %}</span>
+            </div>
+            <div class="facts">
+              {% if tutor.user.university or tutor.major %}<span><i data-lucide="school"></i>{{ tutor.user.university }}{% if tutor.user.university and tutor.major %} · {% endif %}{{ tutor.major }}</span>{% endif %}
+              <span><i data-lucide="briefcase"></i>{% blocktrans count n=tutor.experience_years %}{{ n }} year teaching{% plural %}{{ n }} years teaching{% endblocktrans %}</span>
+              <span><i data-lucide="languages"></i>{% for l in tutor.lang_list %}{{ l|lang_label }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
+              <span><i data-lucide="{% if tutor.delivery == 'ONLINE' %}monitor{% elif tutor.delivery == 'INPERSON' %}map-pin{% else %}repeat{% endif %}"></i>{{ tutor.get_delivery_display }}</span>
+            </div>
+            <div class="facts">
+              <span><i data-lucide="check-circle-2"></i>{% blocktrans count n=stats.completed %}{{ n }} lesson completed{% plural %}{{ n }} lessons completed{% endblocktrans %}</span>
+              <span><i data-lucide="thumbs-up"></i>{% blocktrans with a=stats.acceptance %}{{ a }}% acceptance{% endblocktrans %}</span>
+              {% if stats.response_hours %}<span><i data-lucide="clock"></i>{% blocktrans with h=stats.response_hours %}Responds in ~{{ h }} h{% endblocktrans %}</span>{% endif %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="tabs" style="position:sticky;top:var(--nav-h);background:var(--canvas);z-index:5">
+        <a href="#about">{% trans "About" %}</a><a href="#subjects">{% trans "Subjects" %}</a><a href="#credentials">{% trans "Credentials" %}</a><a href="#availability">{% trans "Availability" %}</a><a href="#reviews">{% trans "Reviews" %}</a>
+      </nav>
+
+      <section class="card" id="about"><h2>{% trans "About me" %}</h2><p style="white-space:pre-line">{{ tutor.bio|default:_("This tutor hasn't written a bio yet.") }}</p>
+        {% if tutor.teaching_style %}<h3 class="mt-2">{% trans "Teaching style" %}</h3><p class="mb-0" style="white-space:pre-line">{{ tutor.teaching_style }}</p>{% endif %}</section>
+
+      <section class="card" id="subjects"><h2>{% trans "Subjects & levels" %}</h2>
+        <div class="row">{% if tutor.subject %}<span class="badge badge-brand"><i data-lucide="{{ tutor.subject.icon }}"></i>{{ tutor.subject.name }}</span>{% endif %}{% for s in tutor.extra_subjects.all %}{% if s.pk != tutor.subject_id %}<span class="badge"><i data-lucide="{{ s.icon }}"></i>{{ s.name }}</span>{% endif %}{% endfor %}</div>
+        {% if tutor.level_list %}<div class="row mt-2">{% for k, label in tutor.level_list %}<span class="badge badge-info">{{ label }}</span>{% endfor %}</div>{% endif %}
+      </section>
+
+      <section class="card" id="credentials"><h2>{% trans "Credentials & verification" %}</h2>
+        <ul class="check-list">
+          <li><i data-lucide="{% if tutor.is_verified %}check-circle-2{% else %}circle-dashed{% endif %}" class="{% if tutor.is_verified %}ok{% else %}no{% endif %}"></i>{% trans "Profile reviewed and approved by TutorFind" %}</li>
+          <li><i data-lucide="{% if tutor.certificate %}check-circle-2{% else %}circle-dashed{% endif %}" class="{% if tutor.certificate %}ok{% else %}no{% endif %}"></i>{% if tutor.certificate %}{% trans "Qualification document on file" %}{% else %}{% trans "No qualification document uploaded" %}{% endif %}{% if tutor.certificate %}{% if user == tutor.user or user.is_admin_role %} · <a href="{% url 'certificate' tutor.pk %}" target="_blank" rel="noopener">{% trans "Open (private)" %}</a>{% endif %}{% endif %}</li>
+          <li><i data-lucide="check-circle-2" class="ok"></i>{% trans "Reviews only from completed lessons" %}</li>
+        </ul>
+      </section>
+
+      <section class="card" id="availability"><div class="card-head"><h2 class="mb-0">{% trans "Weekly availability" %}</h2><span class="small muted">{% trans "Times in Almaty (UTC+5)" %}</span></div>
+        {% if slots %}
+        <div style="overflow-x:auto"><div class="week" style="min-width:460px" role="table" aria-label="{% trans 'Weekly availability' %}">
+          <span></span>{% for d, label in days %}<span class="d">{{ label }}</span>{% endfor %}
+          {% for h, row in grid %}<span class="h">{{ h }}:00</span>{% for on in row %}<span class="c{% if on %} on{% endif %}"></span>{% endfor %}{% endfor %}
+        </div></div>
+        <p class="small muted mt-2 mb-0"><span class="badge" style="background:var(--brand);color:#fff;border-color:var(--brand)">&nbsp;</span> {% trans "Open for booking" %}</p>
+        {% else %}<p class="muted mb-0">{% trans "This tutor hasn't published their weekly hours yet. Send a message to ask." %}</p>{% endif %}
+      </section>
+
+      <section class="card" id="reviews"><h2>{% trans "Reviews" %}</h2>
+        {% if total %}
+        <div class="grid" style="grid-template-columns:minmax(140px,200px) 1fr;gap:28px;align-items:center">
+          <div class="center"><div style="font-size:48px;font-weight:800;letter-spacing:-.03em">{{ tutor.avg_rating|floatformat:1 }}</div>{% stars tutor.avg_rating 18 %}<div class="small muted mt-1">{% blocktrans count n=total %}{{ n }} review{% plural %}{{ n }} reviews{% endblocktrans %}</div></div>
+          <div class="histo">{% for star, n in histo.items %}<button type="button" data-rfilter="{{ star }}" aria-label="{% blocktrans %}Show {{ star }}-star reviews{% endblocktrans %}"><span>{{ star }} ★</span><span class="bar"><span style="width:{% widthratio n total 100 %}%"></span></span><span class="muted">{{ n }}</span></button>{% endfor %}</div>
+        </div>
+        <hr>
+        {% for r in reviews %}
+        <article class="review" data-rating="{{ r.rating }}">
+          <div class="row between"><div class="row">{% avatar user=r.session.student size="sm" %}<div><b class="small">{{ r.session.student.full_name|default:r.session.student.username }}</b><div class="tiny muted">{{ r.created_at|date:"j E Y" }} · {{ r.session.subject.code }}</div></div></div>{% stars r.rating %}</div>
+          {% if r.tag_list %}<div class="row gap-sm mt-1">{% for k, label in r.tag_list %}<span class="badge badge-brand">{{ label }}</span>{% endfor %}</div>{% endif %}
+          {% if r.comment %}<p class="mt-1 mb-1">{{ r.comment }}</p>{% endif %}
+          <div class="row gap-sm">
+            <button class="btn btn-ghost btn-sm{% if r.id in helpful_mine %} on{% endif %}" data-helpful="{% url 'review_helpful' r.id %}" {% if not user.is_authenticated %}data-login="{{ login_url }}?next={{ request.path }}"{% endif %}><i data-lucide="thumbs-up"></i>{% trans "Helpful" %} (<span class="n">{{ r.helpful }}</span>)</button>
+            {% if user.is_authenticated and user != r.session.student %}<form method="post" action="{% url 'review_report' r.id %}" data-confirm="{% trans 'Report this review to our moderators?' %}" data-confirm-reason="1" data-confirm-ok="{% trans 'Report' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm"><i data-lucide="flag"></i>{% trans "Report" %}</button></form>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+        <p class="muted hidden" id="reviews-empty">{% trans "No reviews with this rating." %}</p>
+        {% else %}{% trans "No reviews yet" as e1 %}{% trans "Reviews appear here after students complete a lesson." as e2 %}{% include "partials/empty.html" with icon="message-square-quote" title=e1 text=e2 %}{% endif %}
+      </section>
+
+      {% if similar %}<section><h2>{% trans "Similar tutors" %}</h2><div class="grid g3">{% for t in similar %}{% include "partials/tutor_card.html" %}{% endfor %}</div></section>{% endif %}
     </div>
-  </div>
-  <div class="card"><h2>{% trans "About" %}</h2><p>{{ tutor.bio|linebreaksbr }}</p></div>
-  <div class="card"><h2>{% trans "Reviews" %}</h2>
-    {% for r in reviews %}
-      <div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="stars">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</span> <b>{{ r.session.student }}</b> <span class="muted">{{ r.created_at|date:"d.m.Y" }}</span><div>{{ r.comment }}</div></div>
-    {% empty %}<p class="muted">{% trans "No reviews yet." %}</p>{% endfor %}
+
+    <aside class="sticky-side">
+      <div class="card">
+        <div class="row between"><div><span class="price" style="font-size:26px">{{ tutor.hourly_rate|money }}</span> <small class="muted">/ {% trans "hour" %}</small></div>{% if tutor.offers_trial %}<span class="badge badge-brand"><i data-lucide="timer"></i>{% trans "Trial" %}</span>{% endif %}</div>
+        <div class="pkg mt-2">
+          <label><span><input type="radio" name="pkgv" checked>{% trans "Single lesson" %}</span><b>{{ q1.total|money }}</b></label>
+          {% if tutor.offers_packages %}
+          <label><span><input type="radio" name="pkgv">{% trans "4-lesson pack" %} <span class="badge badge-ok">−10%</span></span><b>{{ q4.total|money }}</b></label>
+          <label><span><input type="radio" name="pkgv">{% trans "8-lesson pack" %} <span class="badge badge-ok">−15%</span></span><b>{{ q8.total|money }}</b></label>
+          {% endif %}
+          {% if tutor.offers_trial %}<label><span><input type="radio" name="pkgv">{% trans "30-min trial" %}</span><b>{{ qt.total|money }}</b></label>{% endif %}
+        </div>
+        <p class="tiny muted mt-1">{% trans "60-minute lessons. Final price is calculated when you book." %}</p>
+        {% if user.is_authenticated and not user.is_student %}
+          <p class="small muted mt-2 mb-0">{% trans "Sign in with a student account to book." %}</p>
+        {% else %}
+          <a class="btn btn-block btn-lg mt-2" href="{% if user.is_authenticated %}{% url 'book' tutor.pk %}{% else %}{{ login_url }}?next={% url 'book' tutor.pk %}{% endif %}"><i data-lucide="calendar-plus"></i>{% trans "Book a lesson" %}</a>
+          {% if tutor.offers_trial %}<a class="btn btn-block btn-soft mt-1" href="{% if user.is_authenticated %}{% url 'book' tutor.pk %}?trial=1{% else %}{{ login_url }}?next={% url 'book' tutor.pk %}%3Ftrial%3D1{% endif %}">{% trans "Book a 30-min trial" %}</a>{% endif %}
+        {% endif %}
+        {% if user != tutor.user %}<a class="btn btn-block btn-secondary mt-1" href="{% if user.is_authenticated %}{% url 'thread' tutor.user.id %}{% else %}{{ login_url }}?next={% url 'thread' tutor.user.id %}{% endif %}"><i data-lucide="message-square"></i>{% trans "Message tutor" %}</a>{% endif %}
+        {% if next_slots %}<hr><p class="label">{% trans "Next open times" %}</p><div class="row gap-sm">{% for d in next_slots %}<a class="chip" href="{% if user.is_authenticated %}{% url 'book' tutor.pk %}?slot={{ d|date:'Y-m-d\TH:i' }}{% else %}{{ login_url }}?next={% url 'book' tutor.pk %}{% endif %}">{{ d|date:"D j.m, H:i" }}</a>{% endfor %}</div>{% endif %}
+      </div>
+    </aside>
   </div>
 </div>
-<div>
-  {% if user.is_authenticated and user.is_student %}
-  <div class="card form"><h2>{% trans "Book a session" %}</h2>
-    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">{% trans "Book" %}</button></form>
-  </div>
-  {% elif not user.is_authenticated %}
-  <div class="card"><p>{% trans "Log in as a student to book a session." %}</p><a class="btn" href="{% url 'login' %}?next={{ request.path }}">{% trans "Log in" %}</a></div>
-  {% endif %}
-  {% if user.is_authenticated and user != tutor.user %}
-  <div class="card"><a class="btn ghost" href="{% url 'thread' tutor.user.id %}">✉ {% trans "Message tutor" %}</a></div>
-  {% endif %}
-</div>
+<div class="mobile-book">
+  <div><span class="price">{{ tutor.hourly_rate|money }}</span> <small class="muted">/ {% trans "hr" %}</small></div>
+  {% if not user.is_authenticated or user.is_student %}<a class="btn" href="{% if user.is_authenticated %}{% url 'book' tutor.pk %}{% else %}{{ login_url }}?next={% url 'book' tutor.pk %}{% endif %}">{% trans "Book a lesson" %}</a>{% endif %}
 </div>
 {% endblock %}
