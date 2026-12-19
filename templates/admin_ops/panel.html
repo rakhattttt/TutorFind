@@ -47,7 +47,7 @@
       <div class="flex-1" style="min-width:240px">
         <div class="row"><h3 class="mb-0">{{ t.user }}</h3><span class="badge st-{{ t.approval_status }}">{{ t.get_approval_status_display }}</span></div>
         <div class="small muted">{{ t.user.email }} · {{ t.user.university|default:"—" }} · {% trans "applied" %} {{ t.created_at|date:"j M Y" }}</div>
-        <div class="facts small"><span><i data-lucide="book-open"></i>{{ t.subject.name|default:"—" }}</span><span><i data-lucide="wallet"></i>{{ t.hourly_rate|money }}/{% trans "hr" %}</span><span><i data-lucide="graduation-cap"></i>{{ t.major|default:"—" }}</span><span><i data-lucide="languages"></i>{{ t.languages }}</span></div>
+        <div class="facts small"><span><i data-lucide="book-open"></i>{{ t.subject.name|default:"—" }}</span><span><i data-lucide="wallet"></i>{{ t.hourly_rate|money }}/{% trans "hr" %}</span><span><i data-lucide="graduation-cap"></i>{{ t.major|default:"—" }}</span><span><i data-lucide="languages"></i>{% for l in t.lang_list %}{{ l|lang_label }}{% if not forloop.last %} · {% endif %}{% endfor %}</span></div>
         <p class="small mt-1 mb-1" style="color:var(--ink-2)">{{ t.bio|truncatechars:260|default:_("No bio yet.") }}</p>
         {% if t.admin_feedback %}<div class="alert alert-warn small"><i data-lucide="message-square-warning"></i>{{ t.admin_feedback }}</div>{% endif %}
       </div>

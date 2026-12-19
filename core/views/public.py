@@ -45,13 +45,19 @@ def home(request):
     tutors = approved_tutors()
     featured = list(tutors.order_by("-avg_rating", "-review_count")[:6])
     subjects = list(subjects_with_counts())
-    testimonials = (Review.objects.filter(rating__gte=5, is_hidden=False).exclude(comment="")
-                    .select_related("session__student", "session__tutor__user", "session__subject")
-                    .order_by("-created_at")[:3])
+    testimonials, seen = [], set()
+    for r in (Review.objects.filter(rating__gte=5, is_hidden=False).exclude(comment="")
+              .select_related("session__student", "session__tutor__user", "session__subject").order_by("-created_at")[:40]):
+        if r.comment not in seen and r.session.student_id not in seen:
+            seen.update([r.comment, r.session.student_id])
+            testimonials.append(r)
+        if len(testimonials) == 3:
+            break
     return render(request, "pages/home.html", {
         "featured": featured, "hero_tutor": featured[0] if featured else None,
         "subjects": subjects, "trending": [s for s in subjects if s.n][:6],
         "stats": platform_stats(), "testimonials": testimonials, "goals": GOALS,
+        "fav_ids": set(request.user.favorites.values_list("tutor_id", flat=True)) if request.user.is_authenticated else set(),
     })
 
 

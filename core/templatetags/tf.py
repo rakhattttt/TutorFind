@@ -1,5 +1,6 @@
 from django import template
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
 from core.services import money as _money
@@ -54,7 +55,7 @@ def stars(rating, size=16):
         out.append(f'<i data-lucide="star" class="{cls}" style="width:{size}px;height:{size}px"></i>')
     label = _("%(r)s out of 5") % {"r": f"{r:.1f}"}
     return format_html('<span class="stars" role="img" aria-label="{}">{}</span>', label,
-                       format_html("".join(out)))
+                       mark_safe("".join(out)))
 
 
 @register.simple_tag

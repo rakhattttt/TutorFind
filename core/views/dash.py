@@ -97,6 +97,7 @@ def tutor_studio(request):
     pending = qs.filter(status=Session.PENDING).order_by("scheduled_at")
     proposals = qs.filter(status=Session.RESCHEDULED).exclude(proposed_by=me)
     upcoming = qs.filter(status=Session.CONFIRMED, scheduled_at__gte=now).order_by("scheduled_at")
+    in_progress = qs.filter(status=Session.CONFIRMED, scheduled_at__lt=now).order_by("scheduled_at")
     month_start = timezone.localtime().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     earnings = qs.filter(status__in=[Session.CONFIRMED, Session.COMPLETED], scheduled_at__gte=month_start,
                          scheduled_at__lt=(month_start + timedelta(days=32)).replace(day=1)).aggregate(s=Sum("price"))["s"] or 0
@@ -113,7 +114,7 @@ def tutor_studio(request):
         "options": {"indexAxis": "y", "plugins": {"legend": {"display": False}}, "scales": {"x": {"beginAtZero": True, "ticks": {"precision": 0}}, "y": {"grid": {"display": False}}}}}
     checklist, completion = tp.completion()
     return render(request, "dash/tutor.html", {
-        "tp": tp, "pending": pending, "proposals": proposals, "upcoming": upcoming[:5], "stats": tutor_stats(tp),
+        "tp": tp, "pending": pending, "proposals": proposals, "in_progress": in_progress, "upcoming": upcoming[:5], "stats": tutor_stats(tp),
         "kpi": {"pending": pending.count(), "upcoming": upcoming.count(), "earnings": earnings},
         "chart_earn": chart_earn, "chart_top": chart_top, "has_top": bool(top),
         "checklist": checklist, "completion": completion, "slot_count": tp.slots.count(),
@@ -166,7 +167,7 @@ def admin_panel(request, tab="overview"):
         status = dict(Session.objects.values("status").annotate(n=Count("id")).values_list("status", "n"))
         top = list(Session.objects.exclude(status=Session.CANCELLED).values("subject__code").annotate(n=Count("id")).order_by("-n")[:6])
         langs = dict(User.objects.values("preferred_lang").annotate(n=Count("id")).values_list("preferred_lang", "n"))
-        st_colors = {"PENDING": "#D97706", "CONFIRMED": "#0F766E", "RESCHEDULED": "#2563EB", "COMPLETED": "#059669",
+        st_colors = {"PENDING": "#D97706", "CONFIRMED": "#0F766E", "RESCHEDULED": "#2563EB", "COMPLETED": "#34D399",
                      "CANCELLED": "#E11D48", "DISPUTED": "#7C3AED"}
         ctx["charts"] = {
             "weekly": ({"type": "line", "data": {"labels": [w.strftime("%d.%m") for w in weeks], "datasets": [{

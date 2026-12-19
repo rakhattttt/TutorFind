@@ -7,18 +7,6 @@
       <span class="eyebrow"><i data-lucide="badge-check"></i>{% blocktrans with n=stats.tutors %}{{ n }} verified tutors · EN / KZ / RU{% endblocktrans %}</span>
       <h1>{% trans "The right tutor for your" %} <em>{% trans "next exam" %}</em>.</h1>
       <p class="lead">{% trans "Verified tutors from Kazakhstan's universities. Book a 30-minute trial, meet online or on campus, and track your progress in one place." %}</p>
-      <form class="quick-search" action="{% url 'tutors' %}" method="get" role="search" aria-label="{% trans 'Quick search' %}">
-        <label class="sr-only" for="qs-subject">{% trans "Subject" %}</label>
-        <select id="qs-subject" name="subject"><option value="">{% trans "Any subject" %}</option>{% for s in subjects %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select>
-        <label class="sr-only" for="qs-format">{% trans "Format" %}</label>
-        <select id="qs-format" name="delivery"><option value="">{% trans "Any format" %}</option><option value="ONLINE">{% trans "Online" %}</option><option value="INPERSON">{% trans "In-person" %}</option></select>
-        <label class="sr-only" for="qs-lang">{% trans "Language" %}</label>
-        <select id="qs-lang" name="lang"><option value="">{% trans "Any language" %}</option><option value="en">English</option><option value="kk">Қазақша</option><option value="ru">Русский</option></select>
-        <label class="sr-only" for="qs-max">{% trans "Max price per hour" %}</label>
-        <select id="qs-max" name="max_price"><option value="">{% trans "Any price" %}</option><option value="4000">≤ 4 000 ₸</option><option value="6000">≤ 6 000 ₸</option><option value="8000">≤ 8 000 ₸</option><option value="12000">≤ 12 000 ₸</option></select>
-        <button class="btn btn-lg"><i data-lucide="search"></i>{% trans "Search" %}</button>
-      </form>
-      {% if trending %}<div class="trend"><span class="small muted">{% trans "Trending:" %}</span>{% for s in trending %}<a class="chip" href="{% url 'tutors' %}?subject={{ s.pk }}"><i data-lucide="{{ s.icon }}" style="width:14px;height:14px"></i>{{ s.name }}</a>{% endfor %}</div>{% endif %}
     </div>
     <div class="hero-card fade-up" style="animation-delay:.1s">
       {% if hero_tutor %}{% with t=hero_tutor %}
@@ -41,6 +29,20 @@
       <div class="card">{% trans "No tutors yet" as e1 %}{% include "partials/empty.html" with icon="users" title=e1 %}</div>
       {% endif %}
     </div>
+  </div>
+  <div class="container">
+    <form class="quick-search" action="{% url 'tutors' %}" method="get" role="search" aria-label="{% trans 'Quick search' %}">
+        <label class="sr-only" for="qs-subject">{% trans "Subject" %}</label>
+        <select id="qs-subject" name="subject"><option value="">{% trans "Any subject" %}</option>{% for s in subjects %}<option value="{{ s.pk }}">{{ s.name }}</option>{% endfor %}</select>
+        <label class="sr-only" for="qs-format">{% trans "Format" %}</label>
+        <select id="qs-format" name="delivery"><option value="">{% trans "Any format" %}</option><option value="ONLINE">{% trans "Online" %}</option><option value="INPERSON">{% trans "In-person" %}</option></select>
+        <label class="sr-only" for="qs-lang">{% trans "Language" %}</label>
+        <select id="qs-lang" name="lang"><option value="">{% trans "Any language" %}</option><option value="en">English</option><option value="kk">Қазақша</option><option value="ru">Русский</option></select>
+        <label class="sr-only" for="qs-max">{% trans "Max price per hour" %}</label>
+        <select id="qs-max" name="max_price"><option value="">{% trans "Any price" %}</option><option value="4000">≤ 4 000 ₸</option><option value="6000">≤ 6 000 ₸</option><option value="8000">≤ 8 000 ₸</option><option value="12000">≤ 12 000 ₸</option></select>
+        <button class="btn btn-lg"><i data-lucide="search"></i>{% trans "Search" %}</button>
+      </form>
+      {% if trending %}<div class="trend"><span class="small muted">{% trans "Trending:" %}</span>{% for s in trending %}<a class="chip" href="{% url 'tutors' %}?subject={{ s.pk }}"><i data-lucide="{{ s.icon }}" style="width:14px;height:14px"></i>{{ s.name }}</a>{% endfor %}</div>{% endif %}
   </div>
 </section>
 

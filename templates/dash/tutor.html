@@ -68,6 +68,13 @@
   </div>
   {{ chart_earn|json_script:"c-earn" }}{{ chart_top|json_script:"c-top" }}
 
+  {% if in_progress %}
+  <section class="card mt-3" style="border-color:var(--brand-line);background:var(--brand-tint)"><div class="card-head"><h3>{% trans "Lessons to wrap up" %}</h3><span class="small muted">{% trans "Started — mark them completed so students can review." %}</span></div>
+    {% for s in in_progress %}<div class="req">{% avatar user=s.student size="sm" %}<div class="who"><b>{{ s.student }}</b> · {{ s.subject.code }}<div class="small muted">{% trans "Started" %} {{ s.scheduled_at|time:"H:i" }} · {{ s.duration_minutes }} {% trans "min" %}</div></div>
+      <a class="btn btn-secondary btn-sm" href="{% url 'session_detail' s.pk %}">{% trans "Open room" %}</a>
+      <form method="post" action="{% url 'session_action' s.pk 'complete' %}">{% csrf_token %}<button class="btn btn-sm"><i data-lucide="check-circle-2"></i>{% trans "Mark as completed" %}</button></form></div>{% endfor %}
+  </section>
+  {% endif %}
   <section class="card mt-3"><div class="card-head"><h3>{% trans "Upcoming lessons" %}</h3><a class="small" href="{% url 'sessions' %}?status=CONFIRMED">{% trans "All" %}</a></div>
     {% for s in upcoming %}<a class="req" href="{% url 'session_detail' s.pk %}" style="color:var(--ink)">{% avatar user=s.student size="sm" %}<div class="who"><b>{{ s.student }}</b> · {{ s.subject.code }}<div class="small muted">{{ s.scheduled_at|date:"D j M, H:i" }} · {{ s.get_delivery_display }}</div></div><span class="small muted" data-countdown="{{ s.scheduled_at|date:'c' }}"></span></a>
     {% empty %}<p class="small muted mb-0">{% trans "No confirmed lessons coming up." %}</p>{% endfor %}</section>

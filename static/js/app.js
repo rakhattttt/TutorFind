@@ -363,7 +363,7 @@
     if (!window.Chart) return;
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
     Chart.defaults.color = "#64748B"; Chart.defaults.borderColor = "#E2E8F0";
-    Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.boxWidth = 10; Chart.defaults.locale = "ru-RU"; Chart.defaults.elements.line.cubicInterpolationMode = "monotone"; Chart.defaults.plugins.legend.labels.usePointStyle = true;
     $$("canvas[data-chart]").forEach(cv => {
       const cfg = JSON.parse(document.getElementById(cv.dataset.chart).textContent);
       cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: { duration: 700 } }, cfg.options || {});

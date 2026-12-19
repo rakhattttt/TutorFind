@@ -81,7 +81,7 @@
           {% if r.tag_list %}<div class="row gap-sm mt-1">{% for k, label in r.tag_list %}<span class="badge badge-brand">{{ label }}</span>{% endfor %}</div>{% endif %}
           {% if r.comment %}<p class="mt-1 mb-1">{{ r.comment }}</p>{% endif %}
           <div class="row gap-sm">
-            <button class="btn btn-ghost btn-sm{% if r.id in helpful_mine %} on{% endif %}" data-helpful="{% url 'review_helpful' r.id %}" {% if not user.is_authenticated %}data-login="{{ login_url }}?next={{ request.path }}"{% endif %}><i data-lucide="thumbs-up"></i>{% trans "Helpful" %} (<span class="n">{{ r.helpful }}</span>)</button>
+            <button class="btn btn-ghost btn-sm{% if r.id in helpful_mine %} on{% endif %}" data-helpful="{% url 'review_helpful' r.id %}" {% if not user.is_authenticated %}data-login="{{ login_url }}?next={{ request.path }}"{% endif %}><i data-lucide="thumbs-up"></i><span>{% trans "Helpful" %} (<span class="n">{{ r.helpful }}</span>)</span></button>
             {% if user.is_authenticated and user != r.session.student %}<form method="post" action="{% url 'review_report' r.id %}" data-confirm="{% trans 'Report this review to our moderators?' %}" data-confirm-reason="1" data-confirm-ok="{% trans 'Report' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm"><i data-lucide="flag"></i>{% trans "Report" %}</button></form>{% endif %}
           </div>
         </article>
