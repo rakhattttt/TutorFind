@@ -18,10 +18,10 @@
     <a class="brand" href="{% url 'home' %}" aria-label="TutorFind"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span>TutorFind</a>
     <nav class="nav-links" aria-label="{% trans 'Main' %}">
       <a href="{{ tutors_url }}" class="{% if request.path == tutors_url %}on{% endif %}">{% trans "Find tutors" %}</a>
-      <a href="{% url 'home' %}#subjects">{% trans "Subjects" %}</a>
+      <a class="nav-xl" href="{% url 'home' %}#subjects">{% trans "Subjects" %}</a>
       <a href="{% url 'how_it_works' %}" class="{% if request.resolver_match.url_name == 'how_it_works' %}on{% endif %}">{% trans "How it works" %}</a>
       <a href="{% url 'match' %}" class="{% if request.resolver_match.url_name == 'match' %}on{% endif %}">{% trans "Smart match" %}</a>
-      {% if not user.is_authenticated or user.is_student %}<a href="{% url 'become_tutor' %}">{% trans "Become a tutor" %}</a>{% endif %}
+      {% if not user.is_authenticated or user.is_student %}<a class="nav-xl" href="{% url 'become_tutor' %}">{% trans "Become a tutor" %}</a>{% endif %}
     </nav>
     <div class="nav-right">
       <div class="lang-switch hide-sm" role="group" aria-label="{% trans 'Language' %}">

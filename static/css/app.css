@@ -284,6 +284,7 @@ table.table{width:100%;border-collapse:collapse;font-size:14px}
 .menu-btn{display:none}
 .user-btn{display:flex;align-items:center;gap:8px;padding:3px 8px 3px 3px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font:600 13px var(--font);color:var(--ink)}
 .user-btn:hover{border-color:var(--line-2)}
+@media(max-width:1320px){.nav-links .nav-xl{display:none}}
 @media(max-width:1080px){.nav-links{display:none}.menu-btn{display:inline-grid}.nav .hide-sm{display:none}}
 .mobile-nav a{display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:10px;color:var(--ink);font-weight:550}
 .mobile-nav a:hover{background:var(--canvas)}
