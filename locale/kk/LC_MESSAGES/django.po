@@ -1,215 +1,146 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#, fuzzy
 msgid ""
 msgstr ""
+"Project-Id-Version: TutorFind 2.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 01:00+0500\n"
+"PO-Revision-Date: 2026-12-20 12:00+0500\n"
+"Last-Translator: TutorFind team\n"
+"Language-Team: kk\n"
 "Language: kk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#, python-format
-msgid "%(name)s is waiting for approval."
-msgstr "%(name)s мақұлдауды күтуде."
+msgid "Password"
+msgstr "Құпиясөз"
 
-#, python-format
-msgid "%(name)s sent you a message."
-msgstr "%(name)s сізге хабарлама жіберді."
+msgid "I want to"
+msgstr "Мен келесіні қалаймын"
 
-#, python-format
-msgid "%(student)s booked a session on %(date)s."
-msgstr "%(student)s %(date)s күніне сабаққа жазылды."
+msgid "Learn"
+msgstr "Оқу"
 
-#, python-format
-msgid "%(student)s rated you %(n)s/5."
-msgstr "%(student)s сізді %(n)s/5 деп бағалады."
+msgid "Teach"
+msgstr "Сабақ беру"
 
-msgid "About"
-msgstr "Өзі туралы"
+msgid "Username"
+msgstr "Логин"
 
-msgid "Account"
-msgstr "Аккаунт"
+msgid "An account with this email already exists."
+msgstr "Бұл email-мен аккаунт бұрыннан бар."
 
-msgid "Action not allowed."
-msgstr "Бұл әрекетке рұқсат жоқ."
+msgid "Wrong username or password."
+msgstr "Логин немесе құпиясөз қате."
 
-msgid "Active"
-msgstr "Белсенді"
+msgid "This account is inactive."
+msgstr "Бұл аккаунт белсенді емес."
 
-msgid "Active / Upcoming sessions"
-msgstr "Белсенді / Алдағы сабақтар"
+msgid "Your account has been suspended. Contact support."
+msgstr "Аккаунтыңыз тоқтатылды. Қолдау қызметіне жазыңыз."
 
-msgid "Add new"
-msgstr "Жаңа қосу"
+msgid "Teaching languages"
+msgstr "Оқыту тілдері"
 
-msgid "Admin"
-msgstr "Әкімші"
+msgid "Levels you teach"
+msgstr "Оқытатын деңгейлер"
 
-msgid "Admin Panel"
-msgstr "Әкімші панелі"
+msgid "Time slot"
+msgstr "Уақыт"
 
-msgid "Admins only."
-msgstr "Тек әкімшілерге."
+msgid "Online"
+msgstr "Онлайн"
 
-msgid "All"
-msgstr "Барлығы"
+msgid "In-person campus meetup"
+msgstr "Кампуста бетпе-бет кездесу"
 
-msgid "Already have an account?"
-msgstr "Аккаунтыңыз бар ма?"
+msgid "Topic or goal"
+msgstr "Тақырып немесе мақсат"
 
-msgid "Any"
-msgstr "Кез келген"
+msgid "Rating"
+msgstr "Рейтинг"
 
-msgid "Approve"
-msgstr "Мақұлдау"
+msgid "What stood out?"
+msgstr "Не ұнады?"
 
-msgid "Approved"
-msgstr "Мақұлданған"
+msgid "New date and time"
+msgstr "Жаңа күні мен уақыты"
 
-msgid "Avatar"
-msgstr "Аватар"
+msgid "Reason"
+msgstr "Себебі"
 
-msgid "Back to Admin Panel"
-msgstr "Әкімші панеліне оралу"
-
-msgid "Ban"
-msgstr "Бұғаттау"
-
-msgid "Banned"
-msgstr "Бұғатталған"
-
-msgid "Bio"
-msgstr "Өзі туралы"
-
-msgid "Book"
-msgstr "Жазылу"
-
-msgid "Book a session"
-msgstr "Сабаққа жазылу"
-
-msgid "Cancel"
-msgstr "Болдырмау"
-
-msgid "Cancelled"
-msgstr "Болдырылмаған"
-
-msgid "Certificate"
-msgstr "Сертификат"
-
-msgid "Choose a conversation."
-msgstr "Әңгімені таңдаңыз."
-
-msgid "Choose a time in the future."
-msgstr "Болашақ уақытты таңдаңыз."
-
-msgid "Code"
-msgstr "Код"
-
-msgid "Comment"
-msgstr "Пікір"
-
-msgid "Complete"
-msgstr "Аяқтау"
-
-msgid "Completed"
-msgstr "Аяқталған"
-
-msgid "Confirm"
-msgstr "Растау"
-
-msgid "Confirmed"
-msgstr "Расталған"
-
-msgid "Create account"
-msgstr "Аккаунт құру"
-
-msgid "Date"
-msgstr "Күні"
-
-msgid "Date and time"
-msgstr "Күні мен уақыты"
-
-msgid "Delete"
-msgstr "Жою"
-
-msgid "Delete?"
-msgstr "Жою керек пе?"
-
-msgid "Deleted."
-msgstr "Жойылды."
-
-msgid "Duration"
-msgstr "Ұзақтығы"
-
-msgid "Duration (minutes)"
-msgstr "Ұзақтығы (минут)"
-
-msgid "Edit"
-msgstr "Өңдеу"
-
-msgid "Email"
-msgstr "Email"
-
-msgid "English"
-msgstr "Ағылшынша"
-
-msgid "Filters must be numbers."
-msgstr "Сүзгілер сан болуы керек."
-
-msgid "Find the right tutor for any subject"
-msgstr "Кез келген пәнге лайық репетиторды табыңыз"
-
-msgid "Full name"
-msgstr "Толық аты-жөні"
-
-msgid "Hourly rate (₸)"
-msgstr "Сағаттық баға (₸)"
-
-msgid "I am a"
-msgstr "Мен"
-
-msgid "Kazakh"
-msgstr "Қазақша"
-
-msgid "Leave a review"
-msgstr "Пікір қалдыру"
+msgid "File"
+msgstr "Файл"
 
 msgid "Leave empty to keep the current password."
 msgstr "Ағымдағы құпиясөзді сақтау үшін бос қалдырыңыз."
 
-msgid "Leave review"
-msgstr "Пікір қалдыру"
+#, python-format
+msgid "File is too large (max %(mb)s MB)."
+msgstr "Файл тым үлкен (ең көбі %(mb)s МБ)."
 
-msgid "Log in"
-msgstr "Кіру"
+msgid "Student"
+msgstr "Студент"
 
-msgid "Log in as a student to book a session."
-msgstr "Сабаққа жазылу үшін студент ретінде кіріңіз."
+msgid "Tutor"
+msgstr "Репетитор"
 
-msgid "Log out"
-msgstr "Шығу"
+msgid "Admin"
+msgstr "Әкімші"
 
-msgid "Mark all as read"
-msgstr "Барлығын оқылды деп белгілеу"
+msgid "Full name"
+msgstr "Аты-жөні"
 
-msgid "Mark as read"
-msgstr "Оқылды деп белгілеу"
+msgid "Email"
+msgstr "Email"
 
-msgid "Max price"
-msgstr "Ең жоғары баға"
+msgid "Avatar"
+msgstr "Фото"
 
-msgid "Message tutor"
-msgstr "Репетиторға жазу"
+msgid "University"
+msgstr "Университет"
 
-msgid "Messages"
-msgstr "Хабарламалар"
+msgid "Monthly learning goal (hours)"
+msgstr "Айлық оқу мақсаты (сағат)"
 
-msgid "Min price"
-msgstr "Ең төменгі баға"
+msgid "Booking updates"
+msgstr "Брондау жаңартулары"
 
-msgid "Min rating"
-msgstr "Ең төменгі рейтинг"
+msgid "New messages"
+msgstr "Жаңа хабарламалар"
 
-msgid "My profile"
-msgstr "Менің профилім"
+msgid "Reviews"
+msgstr "Пікірлер"
+
+msgid "Verification and system"
+msgstr "Тексеру және жүйе"
+
+msgid "Mathematics"
+msgstr "Математика"
+
+msgid "Computer Science"
+msgstr "Информатика"
+
+msgid "Data & AI"
+msgstr "Деректер және ЖИ"
+
+msgid "Sciences"
+msgstr "Жаратылыстану"
+
+msgid "Languages"
+msgstr "Тілдер"
+
+msgid "Business & Economics"
+msgstr "Бизнес және экономика"
+
+msgid "Code"
+msgstr "Код"
 
 msgid "Name (EN)"
 msgstr "Атауы (EN)"
@@ -220,256 +151,2871 @@ msgstr "Атауы (KZ)"
 msgid "Name (RU)"
 msgstr "Атауы (RU)"
 
-msgid "New message"
-msgstr "Жаңа хабарлама"
+msgid "Category"
+msgstr "Санат"
 
-msgid "New review"
-msgstr "Жаңа пікір"
-
-msgid "New session request"
-msgstr "Жаңа сабаққа сұраныс"
-
-msgid "New tutor registered"
-msgstr "Жаңа репетитор тіркелді"
-
-msgid "No account?"
-msgstr "Аккаунтыңыз жоқ па?"
-
-msgid "No active sessions."
-msgstr "Белсенді сабақтар жоқ."
-
-msgid "No completed sessions yet."
-msgstr "Әзірге аяқталған сабақтар жоқ."
-
-msgid "No conversations yet."
-msgstr "Әзірге әңгімелер жоқ."
-
-msgid "No notifications."
-msgstr "Хабарландырулар жоқ."
-
-msgid "No reviews found."
-msgstr "Пікірлер табылмады."
-
-msgid "No reviews yet."
-msgstr "Әзірге пікірлер жоқ."
-
-msgid "No subjects found."
-msgstr "Пәндер табылмады."
-
-msgid "No tutors found."
-msgstr "Репетиторлар табылмады."
-
-msgid "Nothing found."
-msgstr "Ештеңе табылмады."
-
-msgid "Notifications"
-msgstr "Хабарландырулар"
-
-msgid "Only students can book sessions."
-msgstr "Сабаққа тек студенттер жазыла алады."
-
-msgid "Open public page"
-msgstr "Ашық парақшаны ашу"
-
-msgid "Password"
-msgstr "Құпиясөз"
+msgid "Icon (Lucide name)"
+msgstr "Белгіше (Lucide атауы)"
 
 msgid "Pending"
 msgstr "Күтуде"
 
-msgid "Pending tutors"
-msgstr "Күтудегі репетиторлар"
-
-msgid "Please update your profile and certificate."
-msgstr "Профиліңізді және сертификатыңызды жаңартыңыз."
-
-msgid "Preview"
-msgstr "Алдын ала қарау"
-
-msgid "Profile"
-msgstr "Профиль"
-
-msgid "Profile approved"
-msgstr "Профиль мақұлданды"
-
-msgid "Profile rejected"
-msgstr "Профиль қабылданбады"
-
-msgid "Profile saved."
-msgstr "Профиль сақталды."
-
-msgid "Rate"
-msgstr "Баға"
-
-msgid "Rating"
-msgstr "Рейтинг"
-
-msgid "Reject"
-msgstr "Қабылдамау"
-
-msgid "Rejected"
-msgstr "Қабылданбаған"
-
-msgid "Review"
-msgstr "Пікір"
-
-msgid "Reviews"
-msgstr "Пікірлер"
-
-msgid "Role"
-msgstr "Рөлі"
-
-msgid "Russian"
-msgstr "Орысша"
-
-msgid "Save"
-msgstr "Сақтау"
-
-msgid "Saved."
-msgstr "Сақталды."
-
-msgid "Say hello!"
-msgstr "Сәлем жазыңыз!"
-
-msgid "Search"
-msgstr "Іздеу"
-
-msgid "Search tutors, subjects, reviews"
-msgstr "Репетиторларды, пәндерді, пікірлерді іздеу"
-
-msgid "Send"
-msgstr "Жіберу"
-
-#, python-format
-msgid "Session on %(date)s is now: %(status)s"
-msgstr "%(date)s сабағының мәртебесі: %(status)s"
-
-msgid "Session requested! The tutor will confirm it."
-msgstr "Сұраныс жіберілді! Репетитор оны растайды."
-
-msgid "Session status updated"
-msgstr "Сабақ мәртебесі жаңартылды"
-
-msgid "Sessions"
-msgstr "Сабақтар"
-
-msgid "Sessions Completed"
-msgstr "Аяқталған сабақтар"
-
-msgid "Sign up"
-msgstr "Тіркелу"
-
-msgid "Status"
-msgstr "Мәртебесі"
-
-msgid "Student"
-msgstr "Студент"
-
-msgid "Subject"
-msgstr "Пән"
-
-msgid "Subjects"
-msgstr "Пәндер"
-
-msgid "Submit"
-msgstr "Жіберу"
-
-msgid "Thank you for your review!"
-msgstr "Пікіріңізге рахмет!"
-
-msgid "This account is inactive."
-msgstr "Бұл аккаунт белсенді емес."
-
-msgid "This tutor is not approved yet."
-msgstr "Бұл репетитор әлі мақұлданбаған."
-
-msgid "Total completed"
-msgstr "Барлығы аяқталды"
-
-msgid "Total study hours"
-msgstr "Жалпы оқу сағаттары"
-
-msgid "Tutor"
-msgstr "Репетитор"
-
-msgid "Tutor profile"
-msgstr "Репетитор профилі"
-
-msgid "Tutor profile resubmitted"
-msgstr "Репетитор профилі қайта жіберілді"
-
-msgid "Tutor status updated."
-msgstr "Репетитор мәртебесі жаңартылды."
-
-msgid "Tutors"
-msgstr "Репетиторлар"
-
-msgid "Type a message…"
-msgstr "Хабарлама жазыңыз…"
-
-msgid "Unban"
-msgstr "Бұғаттан шығару"
-
-msgid "User banned."
-msgstr "Пайдаланушы бұғатталды."
-
-msgid "User unbanned."
-msgstr "Пайдаланушы бұғаттан шығарылды."
-
-msgid "Username"
-msgstr "Логин"
-
-msgid "Users"
-msgstr "Пайдаланушылар"
-
 msgid "Verified"
 msgstr "Тексерілген"
 
-msgid "View certificate"
-msgstr "Сертификатты көру"
+msgid "Rejected"
+msgstr "Қабылданбады"
+
+msgid "Changes requested"
+msgstr "Түзету сұралды"
+
+msgid "In-person"
+msgstr "Бетпе-бет"
+
+msgid "Hybrid"
+msgstr "Аралас"
+
+msgid "Beginner"
+msgstr "Бастаушы"
+
+msgid "Midterm prep"
+msgstr "Аралық бақылауға дайындық"
+
+msgid "Exam cram"
+msgstr "Емтиханға жедел дайындық"
+
+msgid "Advanced"
+msgstr "Жоғары деңгей"
+
+msgid "Main subject"
+msgstr "Негізгі пән"
+
+msgid "Other subjects"
+msgstr "Басқа пәндер"
+
+msgid "About me"
+msgstr "Өзім туралы"
+
+msgid "Teaching style"
+msgstr "Оқыту стилі"
+
+msgid "Major"
+msgstr "Мамандығы"
+
+msgid "Years of experience"
+msgstr "Тәжірибе (жыл)"
+
+msgid "Hourly rate (₸)"
+msgstr "Сағаттық баға (₸)"
+
+msgid "Certificate"
+msgstr "Сертификат"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Offer 30-min trial lesson"
+msgstr "30 минуттық сынақ сабағын ұсыну"
+
+msgid "Offer 4/8-lesson packages"
+msgstr "4/8 сабақтық пакеттерді ұсыну"
+
+msgid "Campus meeting place"
+msgstr "Кампустағы кездесу орны"
+
+msgid "Online meeting link"
+msgstr "Онлайн сабақ сілтемесі"
+
+msgid "Upload a profile photo"
+msgstr "Профиль фотосын жүктеңіз"
+
+msgid "Write an About me section (80+ characters)"
+msgstr "«Өзім туралы» бөлімін жазыңыз (80+ таңба)"
+
+msgid "Describe your teaching style"
+msgstr "Оқыту стиліңізді сипаттаңыз"
+
+msgid "Choose your main subject"
+msgstr "Негізгі пәнді таңдаңыз"
+
+msgid "Upload a certificate"
+msgstr "Сертификат жүктеңіз"
+
+msgid "Add at least 3 weekly time slots"
+msgstr "Аптасына кемінде 3 уақыт қосыңыз"
+
+msgid "Add your major"
+msgstr "Мамандығыңызды қосыңыз"
+
+msgid "Mon"
+msgstr "Дс"
+
+msgid "Tue"
+msgstr "Сс"
+
+msgid "Wed"
+msgstr "Ср"
+
+msgid "Thu"
+msgstr "Бс"
+
+msgid "Fri"
+msgstr "Жм"
+
+msgid "Sat"
+msgstr "Сб"
+
+msgid "Sun"
+msgstr "Жс"
+
+msgid "Confirmed"
+msgstr "Расталды"
+
+msgid "Reschedule proposed"
+msgstr "Жаңа уақыт ұсынылды"
+
+msgid "Completed"
+msgstr "Аяқталды"
+
+msgid "Cancelled"
+msgstr "Бас тартылды"
+
+msgid "Disputed"
+msgstr "Дау ашылды"
+
+msgid "Single session"
+msgstr "Бір сабақ"
+
+msgid "4-lesson pack (−10%)"
+msgstr "4 сабақ пакеті (−10%)"
+
+msgid "8-lesson pack (−15%)"
+msgstr "8 сабақ пакеті (−15%)"
+
+msgid "Date and time"
+msgstr "Күні мен уақыты"
+
+msgid "Duration (minutes)"
+msgstr "Ұзақтығы (минут)"
+
+msgid "What do you want to work on?"
+msgstr "Немен айналысқыңыз келеді?"
+
+msgid "Explains clearly"
+msgstr "Түсінікті түсіндіреді"
+
+msgid "Patient"
+msgstr "Шыдамды"
+
+msgid "Exam-focused"
+msgstr "Емтиханға бағытталған"
+
+msgid "Punctual"
+msgstr "Уақытында"
+
+msgid "Well prepared"
+msgstr "Жақсы дайындалған"
+
+msgid "Friendly"
+msgstr "Мейірімді"
+
+msgid "Comment"
+msgstr "Пікір"
+
+msgid "Bookings"
+msgstr "Брондаулар"
+
+msgid "Messages"
+msgstr "Хабарламалар"
+
+msgid "Verification"
+msgstr "Тексеру"
+
+msgid "System"
+msgstr "Жүйе"
+
+msgid "General question"
+msgstr "Жалпы сұрақ"
+
+msgid "Session dispute"
+msgstr "Сабақ бойынша дау"
+
+msgid "Becoming a tutor"
+msgstr "Репетитор болу"
+
+msgid "Report a problem"
+msgstr "Мәселе туралы хабарлау"
+
+msgid "Open"
+msgstr "Ашу"
+
+msgid "In progress"
+msgstr "Орындалуда"
+
+msgid "Resolved"
+msgstr "Шешілді"
+
+msgid "Your name"
+msgstr "Атыңыз"
+
+msgid "Topic"
+msgstr "Тақырып"
+
+msgid "Session code (optional)"
+msgstr "Сабақ коды (міндетті емес)"
+
+msgid "Message"
+msgstr "Хабарлама"
+
+msgid "Homework help"
+msgstr "Үй жұмысына көмек"
+
+msgid "Deep mastery"
+msgstr "Терең меңгеру"
+
+msgid "Language practice"
+msgstr "Тілдік практика"
+
+#, python-format
+msgid "Teaches %(s)s as their main subject"
+msgstr "%(s)s — негізгі пәні"
+
+msgid "Also teaches this subject"
+msgstr "Бұл пәнді де оқытады"
+
+#, python-format
+msgid "Fits your budget (%(r)s ₸/hr)"
+msgstr "Бюджетіңізге сай (%(r)s ₸/сағ)"
+
+msgid "Teaches in your language"
+msgstr "Сіздің тіліңізде оқытады"
+
+msgid "Offers your preferred format"
+msgstr "Қалаған форматыңызды ұсынады"
+
+msgid "Specialises in your goal"
+msgstr "Мақсатыңызға маманданған"
+
+#, python-format
+msgid "Rated %(r)s by students"
+msgstr "Студенттер бағасы: %(r)s"
+
+#, python-format
+msgid "%(r)s out of 5"
+msgstr "5-тен %(r)s"
+
+msgid "New tutor application"
+msgstr "Жаңа репетитор өтінімі"
+
+#, python-format
+msgid "%(name)s signed up as a tutor."
+msgstr "%(name)s репетитор ретінде тіркелді."
 
 msgid "Welcome to TutorFind!"
 msgstr "TutorFind-қа қош келдіңіз!"
 
-msgid "Wrong username or password."
-msgstr "Логин немесе құпиясөз қате."
+msgid "You have been signed out."
+msgstr "Сіз жүйеден шықтыңыз."
 
-msgid "You already reviewed this session."
-msgstr "Сіз бұл сабаққа пікір қалдырдыңыз."
+msgid "Profile saved."
+msgstr "Профиль сақталды."
 
-msgid "You cannot ban yourself."
-msgstr "Өзіңізді бұғаттай алмайсыз."
+msgid "Tutor profile submitted for review"
+msgstr "Репетитор профилі тексеруге жіберілді"
+
+msgid "Saved and sent to our team for verification."
+msgstr "Сақталды және тексеруге жіберілді."
+
+msgid "Teaching profile saved."
+msgstr "Оқытушы профилі сақталды."
+
+msgid "Password changed."
+msgstr "Құпиясөз өзгертілді."
+
+msgid "Notification preferences saved."
+msgstr "Хабарландыру баптаулары сақталды."
+
+msgid "Please fix the highlighted fields."
+msgstr "Белгіленген өрістерді түзетіңіз."
+
+#, python-format
+msgid "Availability saved: %(n)s weekly slots."
+msgstr "Кесте сақталды: аптасына %(n)s слот."
+
+msgid "Hours"
+msgstr "Сағат"
+
+msgid "Requests"
+msgstr "Сұраныстар"
+
+msgid "Pricing options updated."
+msgstr "Баға параметрлері жаңартылды."
+
+msgid "Sessions"
+msgstr "Сабақтар"
+
+msgid "You're verified!"
+msgstr "Сіз тексеруден өттіңіз!"
+
+msgid "Your tutor profile is now live in search."
+msgstr "Профиліңіз енді іздеуде көрінеді."
+
+msgid "A reason is required."
+msgstr "Себебін көрсету міндетті."
+
+msgid "Changes requested on your profile"
+msgstr "Профиліңізге түзету сұралды"
+
+msgid "Tutor application rejected"
+msgstr "Репетитор өтінімі қабылданбады"
+
+msgid "Decision saved and the tutor was notified."
+msgstr "Шешім сақталды, репетиторға хабарланды."
+
+msgid "Inquiry updated."
+msgstr "Өтініш жаңартылды."
+
+msgid "Dispute resolved"
+msgstr "Дау шешілді"
+
+#, python-format
+msgid "Session %(c)s: %(o)s"
+msgstr "%(c)s сабағы: %(o)s"
+
+msgid "Dispute resolved."
+msgstr "Дау шешілді."
+
+msgid "Review updated."
+msgstr "Пікір жаңартылды."
+
+msgid "You cannot suspend yourself."
+msgstr "Өзіңізді тоқтата алмайсыз."
+
+msgid "User suspended."
+msgstr "Пайдаланушы тоқтатылды."
+
+msgid "User reactivated."
+msgstr "Пайдаланушы қайта белсендірілді."
+
+msgid "Saved."
+msgstr "Сақталды."
 
 msgid "You cannot delete yourself."
 msgstr "Өзіңізді жоя алмайсыз."
 
-msgid "Your account has been banned."
-msgstr "Сіздің аккаунтыңыз бұғатталды."
+msgid "Deleted."
+msgstr "Жойылды."
+
+msgid "Hi! Are you free before Friday's midterm?"
+msgstr "Сәлем! Жұмадағы аралық бақылауға дейін бос уақытыңыз бар ма?"
+
+msgid "Could we go over last week's homework?"
+msgstr "Өткен аптадағы үй жұмысын қарап шығайық па?"
+
+msgid "Can we switch this lesson to online?"
+msgstr "Бұл сабақты онлайнға ауыстыра аламыз ба?"
+
+msgid "Thank you for the lesson!"
+msgstr "Сабақ үшін рахмет!"
+
+msgid "This file type is not allowed."
+msgstr "Бұл файл түріне рұқсат жоқ."
+
+msgid "New message"
+msgstr "Жаңа хабарлама"
+
+#, python-format
+msgid "%(name)s: %(text)s"
+msgstr "%(name)s: %(text)s"
+
+msgid "Marked as read."
+msgstr "Оқылды деп белгіленді."
+
+msgid "Best match"
+msgstr "Ең сәйкес"
+
+msgid "Top rated"
+msgstr "Рейтингі жоғары"
+
+msgid "Lowest price"
+msgstr "Ең арзан"
+
+msgid "Highest price"
+msgstr "Ең қымбат"
+
+msgid "Most sessions"
+msgstr "Ең көп сабақ"
+
+msgid "Newest"
+msgstr "Ең жаңа"
+
+#, python-format
+msgid "from %(v)s"
+msgstr "%(v)s бастап"
+
+#, python-format
+msgid "up to %(v)s"
+msgstr "%(v)s дейін"
+
+#, python-format
+msgid "%(r)s+ stars"
+msgstr "%(r)s+ жұлдыз"
+
+msgid "Documents checked"
+msgstr "Құжаттары тексерілген"
+
+msgid "Trial lesson"
+msgstr "Сынақ сабақ"
+
+msgid "Saved to your tutors"
+msgstr "Таңдаулыларға сақталды"
+
+msgid "Removed from saved tutors"
+msgstr "Таңдаулылардан өшірілді"
+
+msgid "This tutor only teaches online."
+msgstr "Бұл репетитор тек онлайн оқытады."
+
+msgid "This tutor only teaches in person."
+msgstr "Бұл репетитор тек бетпе-бет оқытады."
+
+msgid "Choose a time in the future."
+msgstr "Болашақ уақытты таңдаңыз."
+
+msgid "This time is outside the tutor's availability."
+msgstr "Бұл уақыт репетитор кестесінен тыс."
 
 msgid ""
-"Your profile is waiting for admin approval. It will appear in search after "
-"approval."
+"Sorry, this slot was just booked or overlaps another of your lessons. Pick "
+"another time."
 msgstr ""
-"Профиліңіз әкімшінің мақұлдауын күтуде. Мақұлданғаннан кейін іздеуде пайда "
-"болады."
+"Кешіріңіз, бұл уақыт жаңа ғана брондалды немесе басқа сабағыңызбен сәйкес "
+"келеді. Басқа уақыт таңдаңыз."
 
-msgid "Your profile was rejected. Update it and save to send it again."
-msgstr "Профиліңіз қабылданбады. Оны жаңартып, қайта жіберу үшін сақтаңыз."
+msgid "New booking request"
+msgstr "Жаңа брондау сұранысы"
 
-msgid "Your tutor profile is now visible in search."
-msgstr "Репетитор профиліңіз енді іздеуде көрінеді."
+#, python-format
+msgid "%(student)s requested a lesson on %(date)s."
+msgstr "%(student)s %(date)s күнге сабаққа жазылды."
 
-msgid "about"
-msgstr "туралы"
+msgid "Request sent! You'll be notified when the tutor confirms."
+msgstr "Сұраныс жіберілді! Репетитор растағанда хабарлаймыз."
 
-msgid "e.g. Python, CS101, patient"
-msgstr "мысалы: Python, CS101, шыдамды"
+msgid "Thanks — our team will review this."
+msgstr "Рахмет — команда қарап шығады."
 
-msgid "hour"
-msgstr "сағат"
+msgid ""
+"Thanks! We received your message and will reply by email within 1 business "
+"day."
+msgstr ""
+"Рахмет! Хабарламаңызды алдық, 1 жұмыс күні ішінде email арқылы жауап "
+"береміз."
+
+#, python-format
+msgid "New inquiry from %(name)s"
+msgstr "%(name)s жаңа өтініш жіберді"
+
+msgid "All"
+msgstr "Барлығы"
+
+msgid "Rescheduled"
+msgstr "Ауыстырылған"
+
+msgid "Requested"
+msgstr "Сұралды"
+
+msgid "Reviewed"
+msgstr "Бағаланды"
+
+msgid "You already have a lesson at this time. Propose a new time instead."
+msgstr "Бұл уақытта сабағыңыз бар. Жаңа уақыт ұсыныңыз."
+
+msgid "Lesson confirmed"
+msgstr "Сабақ расталды"
+
+#, python-format
+msgid "Your lesson on %(d)s is confirmed."
+msgstr "%(d)s сабағыңыз расталды."
+
+msgid "Lesson confirmed. The student has been notified."
+msgstr "Сабақ расталды. Студентке хабарланды."
+
+msgid "Request declined"
+msgstr "Сұраныс қабылданбады"
+
+#, python-format
+msgid "The tutor could not take the lesson on %(d)s. Reason: %(r)s"
+msgstr "Репетитор %(d)s сабақты өткізе алмайды. Себебі: %(r)s"
+
+msgid "Request declined."
+msgstr "Сұраныс қабылданбады."
+
+msgid "Please give a reason for cancelling."
+msgstr "Бас тарту себебін көрсетіңіз."
+
+msgid "Lesson cancelled"
+msgstr "Сабақ тоқтатылды"
+
+#, python-format
+msgid "%(who)s cancelled the lesson on %(d)s. Reason: %(r)s"
+msgstr "%(who)s %(d)s сабағын тоқтатты. Себебі: %(r)s"
+
+msgid "Lesson cancelled."
+msgstr "Сабақ тоқтатылды."
+
+msgid "You can mark a lesson completed only after it has started."
+msgstr "Сабақты басталғаннан кейін ғана аяқталды деп белгілеуге болады."
+
+msgid "Lesson completed"
+msgstr "Сабақ аяқталды"
+
+msgid "How did it go? Leave a quick review to help other students."
+msgstr "Қалай өтті? Басқа студенттерге көмектесу үшін қысқа пікір қалдырыңыз."
+
+msgid "Marked as completed."
+msgstr "Аяқталды деп белгіленді."
+
+msgid "Please describe the problem."
+msgstr "Мәселені сипаттаңыз."
+
+msgid "New dispute opened"
+msgstr "Жаңа дау ашылды"
+
+#, python-format
+msgid "Session %(c)s: %(r)s"
+msgstr "%(c)s сабағы: %(r)s"
+
+msgid "A dispute was opened"
+msgstr "Дау ашылды"
+
+#, python-format
+msgid "Session %(c)s is under review by our team."
+msgstr "%(c)s сабағын команда қарап жатыр."
+
+msgid "Dispute opened. Our team will contact you within 1 business day."
+msgstr "Дау ашылды. Команда 1 жұмыс күні ішінде хабарласады."
+
+msgid "Choose a new date and time and give a reason."
+msgstr "Жаңа күн мен уақытты таңдап, себебін жазыңыз."
+
+msgid "The tutor already has a lesson at that time."
+msgstr "Репетиторда бұл уақытта сабақ бар."
+
+msgid "New time proposed"
+msgstr "Жаңа уақыт ұсынылды"
+
+#, python-format
+msgid "%(who)s proposed moving the lesson to %(d)s."
+msgstr "%(who)s сабақты %(d)s уақытына ауыстыруды ұсынды."
+
+msgid "New time proposed. Waiting for the other person to respond."
+msgstr "Жаңа уақыт ұсынылды. Екінші тараптың жауабын күтуде."
+
+msgid "That time is no longer free."
+msgstr "Бұл уақыт енді бос емес."
+
+msgid "New time accepted"
+msgstr "Жаңа уақыт қабылданды"
+
+#, python-format
+msgid "Your lesson is now on %(d)s."
+msgstr "Сабағыңыз енді %(d)s."
+
+msgid "New time accepted. The lesson is confirmed."
+msgstr "Жаңа уақыт қабылданды. Сабақ расталды."
+
+msgid "New time declined"
+msgstr "Жаңа уақыт қабылданбады"
+
+#, python-format
+msgid "The original time %(d)s stays."
+msgstr "Бастапқы уақыт (%(d)s) өзгеріссіз."
+
+msgid "Proposal declined. The original time stays."
+msgstr "Ұсыныс қабылданбады. Бастапқы уақыт қалады."
+
+msgid "Added to the agenda."
+msgstr "Күн тәртібіне қосылды."
+
+msgid "Lesson notes added"
+msgstr "Сабақ жазбалары қосылды"
+
+msgid "Your tutor added a recap to your lesson."
+msgstr "Репетиторыңыз сабақ қорытындысын қосты."
+
+msgid "Recap saved and shared with the student."
+msgstr "Қорытынды сақталып, студентпен бөлісілді."
+
+msgid "Choose a file first."
+msgstr "Алдымен файл таңдаңыз."
+
+msgid "New file shared"
+msgstr "Жаңа файл бөлісілді"
+
+#, python-format
+msgid "%(who)s shared %(f)s."
+msgstr "%(who)s %(f)s файлын бөлісті."
+
+msgid "File uploaded."
+msgstr "Файл жүктелді."
+
+msgid "File removed."
+msgstr "Файл жойылды."
+
+msgid "You already reviewed this lesson."
+msgstr "Сіз бұл сабаққа пікір қалдырдыңыз."
+
+msgid "New review"
+msgstr "Жаңа пікір"
+
+#, python-format
+msgid "%(who)s rated your lesson %(n)s/5."
+msgstr "%(who)s сабағыңызды %(n)s/5 деп бағалады."
+
+msgid "Thanks for your review!"
+msgstr "Пікіріңізге рахмет!"
+
+msgid "Page not found"
+msgstr "Бет табылмады"
+
+msgid "This page doesn't exist"
+msgstr "Мұндай бет жоқ"
+
+msgid "The link may be broken, or the page was moved."
+msgstr "Сілтеме қате болуы немесе бет жылжытылған болуы мүмкін."
+
+msgid "Go home"
+msgstr "Басты бетке"
+
+msgid "Find tutors"
+msgstr "Репетитор табу"
+
+msgid "Admin ops"
+msgstr "Әкімші панелі"
+
+msgid "Back to Admin ops"
+msgstr "Әкімші панеліне оралу"
+
+msgid "Edit"
+msgstr "Өңдеу"
+
+msgid "Add new"
+msgstr "Жаңа қосу"
+
+msgid ""
+"Icon names come from <a href=\"https://lucide.dev/icons\" target=\"_blank\" "
+"rel=\"noopener\">lucide.dev/icons</a>, e.g. sigma, code-2, database, flask-"
+"conical."
+msgstr ""
+"Белгіше атаулары <a href=\"https://lucide.dev/icons\" target=\"_blank\" "
+"rel=\"noopener\">lucide.dev/icons</a> сайтынан алынады, мысалы: sigma, "
+"code-2, database, flask-conical."
+
+msgid "Cancel"
+msgstr "Болдырмау"
+
+msgid "Save"
+msgstr "Сақтау"
+
+msgid "Verification, moderation, support and analytics."
+msgstr "Тексеру, модерация, қолдау және аналитика."
+
+msgid "Export CSV"
+msgstr "CSV экспорттау"
+
+msgid "Tutors"
+msgstr "Репетиторлар"
+
+msgid "Earnings summary"
+msgstr "Табыс қорытындысы"
+
+msgid "Overview"
+msgstr "Шолу"
+
+msgid "Inquiries & disputes"
+msgstr "Өтініштер мен даулар"
+
+msgid "Reported reviews"
+msgstr "Шағым түскен пікірлер"
+
+msgid "Users"
+msgstr "Пайдаланушылар"
+
+msgid "Subjects"
+msgstr "Пәндер"
+
+msgid "Active tutors"
+msgstr "Белсенді репетиторлар"
+
+msgid "Pending verifications"
+msgstr "Тексеруді күтетіндер"
+
+msgid "Completed lessons"
+msgstr "Өткен сабақтар"
+
+msgid "Platform GMV"
+msgstr "Платформа айналымы (GMV)"
+
+msgid "Value of completed lessons"
+msgstr "Өткен сабақтардың құны"
+
+msgid "Average rating"
+msgstr "Орташа рейтинг"
+
+msgid "Open inquiries"
+msgstr "Ашық өтініштер"
+
+#, python-format
+msgid "%(n)s dispute"
+msgid_plural "%(n)s disputes"
+msgstr[0] "%(n)s дау"
+msgstr[1] "%(n)s дау"
+
+msgid "Bookings per week"
+msgstr "Аптасына брондаулар"
+
+msgid "Session status"
+msgstr "Сабақ мәртебесі"
+
+msgid "Top subjects"
+msgstr "Танымал пәндер"
+
+msgid "Interface language"
+msgstr "Интерфейс тілі"
+
+msgid "Latest bookings"
+msgstr "Соңғы брондаулар"
+
+msgid "Student → Tutor"
+msgstr "Студент → Репетитор"
+
+msgid "Subject"
+msgstr "Пән"
+
+msgid "When"
+msgstr "Қашан"
+
+msgid "Status"
+msgstr "Мәртебе"
+
+msgid "Price"
+msgstr "Баға"
+
+msgid "applied"
+msgstr "өтінім берді"
+
+msgid "hr"
+msgstr "сағ"
+
+msgid "No bio yet."
+msgstr "Әзірге сипаттама жоқ."
+
+msgid "Preview document"
+msgstr "Құжатты қарау"
+
+msgid "No document"
+msgstr "Құжат жоқ"
+
+msgid "Approve"
+msgstr "Мақұлдау"
+
+msgid "Tell the tutor exactly what to change. They will see this message."
+msgstr ""
+"Репетиторға нені өзгерту керегін нақты жазыңыз. Ол бұл хабарламаны көреді."
+
+msgid "Request changes"
+msgstr "Түзету сұрау"
+
+msgid "Send request"
+msgstr "Сұрау жіберу"
+
+msgid "Reject this tutor? Give a reason; they will see it."
+msgstr "Бұл репетиторды қабылдамайсыз ба? Себебін жазыңыз — ол оны көреді."
+
+msgid "Reject application"
+msgstr "Өтінімді қабылдамау"
+
+msgid "Reject"
+msgstr "Қабылдамау"
+
+msgid "Queue is empty"
+msgstr "Кезек бос"
+
+msgid "No tutors with this status."
+msgstr "Бұл мәртебемен репетитор жоқ."
+
+msgid "Open disputes"
+msgstr "Ашық даулар"
+
+msgid "Open lesson"
+msgstr "Сабақты ашу"
+
+msgid "Keep the lesson as completed and close the dispute?"
+msgstr "Сабақты өтті деп қалдырып, дауды жабасыз ба?"
+
+msgid "Close: lesson valid"
+msgstr "Жабу: сабақ өтті"
+
+msgid "Cancel the lesson and mark it refunded?"
+msgstr "Сабақты тоқтатып, ақшасы қайтарылды деп белгілейсіз бе?"
+
+msgid "Refund student"
+msgstr "Студентке қайтару"
+
+msgid "No open disputes."
+msgstr "Ашық даулар жоқ."
+
+msgid "Contact inquiries"
+msgstr "Байланыс өтініштері"
+
+msgid "Received"
+msgstr "Келді"
+
+msgid "From"
+msgstr "Кімнен"
+
+msgid "No inquiries"
+msgstr "Өтініштер жоқ"
+
+msgid "Hidden"
+msgstr "Жасырылған"
+
+msgid ""
+"Hide this review from the public profile? The rating will be recalculated."
+msgstr "Бұл пікірді профильден жасырасыз ба? Рейтинг қайта есептеледі."
+
+msgid "Hide"
+msgstr "Жасыру"
+
+msgid "Restore"
+msgstr "Қалпына келтіру"
+
+msgid "Keep"
+msgstr "Қалдыру"
+
+msgid "Nothing to moderate"
+msgstr "Модерацияға ештеңе жоқ"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "User"
+msgstr "Пайдаланушы"
+
+msgid "Role"
+msgstr "Рөлі"
+
+msgid "Language"
+msgstr "Тіл"
+
+msgid "Suspended"
+msgstr "Тоқтатылған"
+
+msgid "Active"
+msgstr "Белсенді"
+
+msgid "Suspend this user? They will be signed out immediately."
+msgstr "Бұл пайдаланушыны тоқтатасыз ба? Ол бірден жүйеден шығарылады."
+
+msgid "Suspend"
+msgstr "Тоқтату"
+
+msgid "Reactivate"
+msgstr "Қайта белсендіру"
+
+msgid "Delete this user and all their data? This cannot be undone."
+msgstr ""
+"Пайдаланушыны және оның барлық деректерін жоясыз ба? Мұны қайтару мүмкін "
+"емес."
+
+msgid "Delete"
+msgstr "Жою"
+
+msgid "Delete this subject? Tutors keep their profiles but lose this subject."
+msgstr ""
+"Бұл пәнді жоясыз ба? Репетиторлардың профилі қалады, бірақ бұл пән өшеді."
+
+msgid "Nothing found"
+msgstr "Ештеңе табылмады"
+
+msgid ""
+"Verified tutors for university students in Kazakhstan. Book online or on "
+"campus, in English, Kazakh or Russian."
+msgstr ""
+"Қазақстандағы студенттерге арналған тексерілген репетиторлар. Онлайн немесе "
+"кампуста, қазақ, орыс не ағылшын тілінде."
+
+msgid "Skip to content"
+msgstr "Мазмұнға өту"
+
+msgid "Main"
+msgstr "Басты мәзір"
+
+msgid "How it works"
+msgstr "Қалай жұмыс істейді"
+
+msgid "Smart match"
+msgstr "Ақылды таңдау"
+
+msgid "Become a tutor"
+msgstr "Репетитор болу"
+
+msgid "Notifications"
+msgstr "Хабарландырулар"
+
+msgid "Mark all read"
+msgstr "Барлығын оқылды деу"
+
+msgid "View all notifications"
+msgstr "Барлық хабарландырулар"
+
+msgid "Tutor studio"
+msgstr "Репетитор студиясы"
+
+msgid "Dashboard"
+msgstr "Басқару тақтасы"
+
+msgid "My sessions"
+msgstr "Менің сабақтарым"
+
+msgid "Saved tutors"
+msgstr "Таңдаулы репетиторлар"
+
+msgid "Public profile"
+msgstr "Ашық профиль"
+
+msgid "Settings"
+msgstr "Баптаулар"
+
+msgid "Log out"
+msgstr "Шығу"
+
+msgid "Sign in"
+msgstr "Кіру"
+
+msgid "Get started"
+msgstr "Бастау"
+
+msgid "Open menu"
+msgstr "Мәзірді ашу"
+
+msgid "Menu"
+msgstr "Мәзір"
+
+msgid "Close"
+msgstr "Жабу"
+
+msgid ""
+"Verified tutors for university students in Kazakhstan — online or on campus,"
+" in English, Kazakh and Russian."
+msgstr ""
+"Қазақстан студенттеріне арналған тексерілген репетиторлар — онлайн не "
+"кампуста, қазақ, орыс және ағылшын тілдерінде."
+
+msgid "Students"
+msgstr "Студенттерге"
+
+msgid "FAQ"
+msgstr "Жиі сұрақтар"
+
+msgid "Earnings estimator"
+msgstr "Табыс калькуляторы"
+
+msgid "Verification process"
+msgstr "Тексеру тәртібі"
+
+msgid "Company"
+msgstr "Компания"
+
+msgid "About"
+msgstr "Біз туралы"
+
+msgid "Trust & safety"
+msgstr "Сенім және қауіпсіздік"
+
+msgid "Contact"
+msgstr "Байланыс"
+
+msgid "Legal"
+msgstr "Құқықтық ақпарат"
+
+msgid "Terms of use"
+msgstr "Пайдалану шарттары"
+
+msgid "Privacy policy"
+msgstr "Құпиялылық саясаты"
+
+msgid "Basics of Information Systems final project, KBTU"
+msgstr "«Ақпараттық жүйелер негіздері» қорытынды жобасы, ҚБТУ"
+
+msgid "Prices in tenge (₸)"
+msgstr "Бағалар теңгемен (₸)"
+
+msgid "Are you sure?"
+msgstr "Сенімдісіз бе?"
+
+msgid "Go back"
+msgstr "Артқа"
+
+msgid "Confirm"
+msgstr "Растау"
+
+msgid "This field is required."
+msgstr "Бұл өрісті толтыру міндетті."
+
+msgid "Enter a valid email address."
+msgstr "Дұрыс email енгізіңіз."
+
+#, python-brace-format
+msgid "Must be at least {n} characters."
+msgstr "Кемінде {n} таңба болуы керек."
+
+msgid "Value is out of range."
+msgstr "Мән рұқсат етілген шектен тыс."
+
+msgid "Weak"
+msgstr "Әлсіз"
+
+msgid "Okay"
+msgstr "Орташа"
+
+msgid "Good"
+msgstr "Жақсы"
+
+msgid "Strong"
+msgstr "Мықты"
+
+msgid "Show password"
+msgstr "Құпиясөзді көрсету"
+
+msgid "Hide password"
+msgstr "Құпиясөзді жасыру"
+
+msgid "Something went wrong. Please try again."
+msgstr "Бірдеңе дұрыс болмады. Қайталап көріңіз."
+
+msgid "You can compare up to 3 tutors."
+msgstr "Ең көбі 3 репетиторды салыстыруға болады."
+
+msgid "Pick at least 2 tutors to compare."
+msgstr "Салыстыру үшін кемінде 2 репетитор таңдаңыз."
+
+msgid "Starting now"
+msgstr "Қазір басталады"
+
+msgctxt "days short"
+msgid "d"
+msgstr "к"
+
+msgid "Link copied"
+msgstr "Сілтеме көшірілді"
+
+msgid "Copied to Mon–Fri. Remember to save."
+msgstr "Дс–Жм күндеріне көшірілді. Сақтауды ұмытпаңыз."
+
+msgid "Please choose an option."
+msgstr "Нұсқаны таңдаңыз."
+
+msgid "Could not load."
+msgstr "Жүктелмеді."
+
+msgid "Keyword"
+msgstr "Кілт сөз"
+
+msgid "Name, course code, topic…"
+msgstr "Аты, курс коды, тақырып…"
+
+msgid "Any subject"
+msgstr "Кез келген пән"
+
+msgid "Price per hour (₸)"
+msgstr "Сағаттық баға (₸)"
+
+msgid "Min"
+msgstr "Мин"
+
+msgid "Min price"
+msgstr "Ең төмен баға"
+
+msgid "Max"
+msgstr "Макс"
+
+msgid "Max price"
+msgstr "Ең жоғары баға"
+
+msgid "Minimum rating"
+msgstr "Ең төмен рейтинг"
+
+msgid "Teaching language"
+msgstr "Оқыту тілі"
+
+msgid "Available on"
+msgstr "Бос күндері"
+
+msgid "Offers a trial lesson"
+msgstr "Сынақ сабағы бар"
+
+msgid "Apply filters"
+msgstr "Сүзгілерді қолдану"
+
+msgid "Book a lesson"
+msgstr "Сабаққа жазылу"
+
+msgid "Choose a time"
+msgstr "Уақытты таңдаңыз"
+
+msgid "Next 14 days · Almaty time"
+msgstr "Келесі 14 күн · Алматы уақыты"
+
+msgid "Available times"
+msgstr "Бос уақыттар"
+
+msgid "No open times in the next 2 weeks"
+msgstr "Келесі 2 аптада бос уақыт жоқ"
+
+msgid "Send the tutor a message to agree on a time."
+msgstr "Уақытты келісу үшін репетиторға жазыңыз."
+
+msgid "Message tutor"
+msgstr "Репетиторға жазу"
+
+msgid "Lesson type"
+msgstr "Сабақ түрі"
+
+msgid "Make it a 30-minute trial lesson (half price)"
+msgstr "30 минуттық сынақ сабағы (жарты бағасы)"
+
+msgid "Duration"
+msgstr "Ұзақтығы"
 
 msgid "min"
 msgstr "мин"
 
-msgid "reviews"
-msgstr "пікір"
+msgid "Package"
+msgstr "Пакет"
+
+msgid "4-lesson pack"
+msgstr "4 сабақ пакеті"
+
+msgid "8-lesson pack"
+msgstr "8 сабақ пакеті"
+
+msgid "Details"
+msgstr "Толығырақ"
+
+msgid ""
+"e.g. Integration by parts before Friday’s midterm, problems 4–9 from the "
+"homework"
+msgstr ""
+"мысалы: жұмадағы бақылау алдында бөліктеп интегралдау, үй жұмысының 4–9 "
+"есептері"
+
+msgid "Price summary"
+msgstr "Баға қорытындысы"
+
+msgid "Per lesson"
+msgstr "Бір сабақ"
+
+msgid "Lessons"
+msgstr "Сабақтар"
+
+msgid "Subtotal"
+msgstr "Аралық сома"
+
+msgid "Package discount"
+msgstr "Пакет жеңілдігі"
+
+msgid "Total"
+msgstr "Барлығы"
+
+msgid ""
+"Calculated on our server. You pay the tutor directly after the lesson is "
+"confirmed."
+msgstr ""
+"Біздің серверде есептелген. Сабақ расталған соң репетиторға тікелей "
+"төлейсіз."
+
+msgid "Send booking request"
+msgstr "Сұраныс жіберу"
+
+msgid "Free cancellation with a reason, any time before the lesson."
+msgstr "Сабаққа дейін себебін көрсетіп тегін бас тартуға болады."
+
+msgid "Compare tutors"
+msgstr "Репетиторларды салыстыру"
+
+msgid "Leaders in each row are highlighted."
+msgstr "Әр жолдағы көшбасшы белгіленген."
+
+msgid "Back to tutors"
+msgstr "Репетиторларға оралу"
+
+msgid "Pick at least 2 tutors"
+msgstr "Кемінде 2 репетитор таңдаңыз"
+
+msgid "Tick “Compare” on 2 or 3 tutor cards, then press Compare now."
+msgstr ""
+"2 не 3 карточкада «Салыстыру» белгісін қойып, «Қазір салыстыру» батырмасын "
+"басыңыз."
+
+msgid "Browse tutors"
+msgstr "Репетиторларды қарау"
+
+msgid "Price per hour"
+msgstr "Сағаттық баға"
+
+msgid "Best price"
+msgstr "Ең тиімді баға"
+
+msgid "Highest rated"
+msgstr "Ең жоғары рейтинг"
+
+msgid "Acceptance rate"
+msgstr "Қабылдау үлесі"
+
+msgid "Typical response"
+msgstr "Әдеттегі жауап уақыты"
+
+#, python-format
+msgid "~%(h)s h"
+msgstr "~%(h)s сағ"
+
+msgid "Yes"
+msgstr "Иә"
+
+msgid "No"
+msgstr "Жоқ"
+
+msgid "Lesson packs"
+msgstr "Сабақ пакеттері"
+
+msgid "Experience"
+msgstr "Тәжірибе"
+
+#, python-format
+msgid "%(n)s year"
+msgid_plural "%(n)s years"
+msgstr[0] "%(n)s жыл"
+msgstr[1] "%(n)s жыл"
+
+msgid "View profile"
+msgstr "Профильді көру"
+
+msgid "Search conversations"
+msgstr "Сөйлесулерді іздеу"
+
+msgid "You:"
+msgstr "Сіз:"
+
+msgid "New conversation"
+msgstr "Жаңа сөйлесу"
+
+msgid "No conversations yet"
+msgstr "Әзірге сөйлесулер жоқ"
+
+msgid "Message a tutor from their profile to start."
+msgstr "Бастау үшін репетитор профилінен жазыңыз."
+
+msgid "Back"
+msgstr "Артқа"
+
+msgid "Say hello and describe what you need help with."
+msgstr "Сәлемдесіп, қандай көмек керегін жазыңыз."
+
+msgid "Attach image or PDF"
+msgstr "Сурет немесе PDF тіркеу"
+
+msgid "Write a message… (Enter to send)"
+msgstr "Хабарлама жазыңыз… (жіберу — Enter)"
+
+msgid "Send"
+msgstr "Жіберу"
+
+msgid "Choose a conversation"
+msgstr "Сөйлесуді таңдаңыз"
+
+msgid "Messages update live while this tab is open."
+msgstr "Бұл бет ашық тұрғанда хабарламалар автоматты жаңарады."
+
+msgid "Latest lesson"
+msgstr "Соңғы сабақ"
+
+msgid "Details about your lessons together appear here."
+msgstr "Бірлескен сабақтарыңыз туралы ақпарат осында шығады."
+
+msgid "Welcome back."
+msgstr "Қайта қош келдіңіз."
+
+msgid "Your upcoming lessons and countdown"
+msgstr "Алдағы сабақтар және кері санақ"
+
+msgid "Messages and files from your tutors"
+msgstr "Репетиторлардан хабарламалар мен файлдар"
+
+msgid "Study hours and goals"
+msgstr "Оқу сағаттары мен мақсаттар"
+
+msgid "Verified tutors · EN / KZ / RU · Prices in ₸"
+msgstr "Тексерілген репетиторлар · EN / KZ / RU · Бағалар ₸"
+
+msgid "No account?"
+msgstr "Аккаунтыңыз жоқ па?"
+
+msgid "Create one in a minute"
+msgstr "Бір минутта тіркеліңіз"
+
+msgid "Quick demo sign-in"
+msgstr "Демо-кіру"
+
+msgid "Only visible while DEBUG is on. Run seed_demo first."
+msgstr "Тек DEBUG режимінде көрінеді. Алдымен seed_demo іске қосыңыз."
+
+msgid "Preferences"
+msgstr "Баптаулар"
+
+msgid "Unread only"
+msgstr "Тек оқылмағандар"
+
+msgid "Receipt"
+msgstr "Түбіртек"
+
+msgid "Back to lesson"
+msgstr "Сабаққа оралу"
+
+msgid "Print / Save PDF"
+msgstr "Басып шығару / PDF"
+
+msgid "Lesson date"
+msgstr "Сабақ күні"
+
+msgid "Item"
+msgstr "Атауы"
+
+msgid "Qty"
+msgstr "Саны"
+
+msgid "Amount"
+msgstr "Сома"
+
+msgid "Lesson"
+msgstr "Сабақ"
+
+msgid "rate"
+msgstr "мөлшерлеме"
+
+msgid "discount"
+msgstr "жеңілдік"
+
+#, python-format
+msgid ""
+"Issued %(d)s (Almaty time). Paid directly to the tutor; TutorFind does not "
+"hold payments. Questions? Contact support with the session code."
+msgstr ""
+"Берілген уақыты: %(d)s (Алматы уақыты). Төлем репетиторға тікелей жасалады; "
+"TutorFind ақша ұстамайды. Сұрақтарыңыз болса, сабақ кодымен қолдау қызметіне"
+" жазыңыз."
+
+msgid "Create account"
+msgstr "Аккаунт ашу"
+
+msgid "Learn faster with someone who's been there."
+msgstr "Бұл жолдан өткен адаммен тезірек үйреніңіз."
+
+msgid "Tutors checked by a real person"
+msgstr "Репетиторларды адам тексереді"
+
+msgid "30-minute trial lessons"
+msgstr "30 минуттық сынақ сабақтары"
+
+#, python-format
+msgid "Packs save up to 15%%"
+msgstr "Пакеттермен 15%% дейін үнем"
+
+msgid "Free to join. No card needed."
+msgstr "Тіркелу тегін. Карта қажет емес."
+
+msgid "Create your account"
+msgstr "Аккаунт ашыңыз"
+
+msgid "Already have one?"
+msgstr "Аккаунтыңыз бар ма?"
+
+msgid "Share what you know and earn"
+msgstr "Біліміңізбен бөлісіп, табыс табыңыз"
+
+msgid "Find a tutor and book lessons"
+msgstr "Репетитор тауып, сабаққа жазылыңыз"
+
+#, python-format
+msgid ""
+"By signing up you agree to our <a href=\"%(t)s\">Terms</a> and <a "
+"href=\"%(p)s\">Privacy policy</a>."
+msgstr ""
+"Тіркелу арқылы <a href=\"%(t)s\">Шарттар</a> мен <a "
+"href=\"%(p)s\">Құпиялылық саясатына</a> келісесіз."
+
+msgid "Rate your lesson"
+msgstr "Сабақты бағалаңыз"
+
+msgid "How was your lesson?"
+msgstr "Сабақ қалай өтті?"
+
+msgid "Your rating"
+msgstr "Бағаңыз"
+
+msgid "Your review"
+msgstr "Пікіріңіз"
+
+msgid "What helped? What could be better?"
+msgstr "Не көмектесті? Нені жақсартуға болады?"
+
+msgid "Post review"
+msgstr "Пікір жариялау"
+
+msgid "All sessions"
+msgstr "Барлық сабақтар"
+
+msgid "Trial"
+msgstr "Сынақ"
+
+msgid "This lesson was cancelled."
+msgstr "Бұл сабақ тоқтатылды."
+
+msgid "Dispute open."
+msgstr "Дау ашық."
+
+msgid "Our team is reviewing this lesson and will contact both of you."
+msgstr "Команда сабақты тексеріп, екеуіңізбен де байланысады."
+
+msgid "Lesson progress"
+msgstr "Сабақ барысы"
+
+#, python-format
+msgid "%(who)s proposed a new time: %(d)s"
+msgstr "%(who)s жаңа уақыт ұсынды: %(d)s"
+
+msgid "Accept new time"
+msgstr "Жаңа уақытты қабылдау"
+
+msgid "Keep original time"
+msgstr "Бастапқы уақытты қалдыру"
+
+msgid "Waiting for the other person to respond."
+msgstr "Екінші тараптың жауабы күтілуде."
+
+msgid "Review posted. Want to keep the momentum?"
+msgstr "Пікір жарияланды. Жалғастырамыз ба?"
+
+msgid "Book again"
+msgstr "Қайта жазылу"
+
+msgid "Starts in"
+msgstr "Басталуына"
+
+msgid "Online room"
+msgstr "Онлайн бөлме"
+
+msgid "Campus meetup"
+msgstr "Кампуста кездесу"
+
+msgid "Open room"
+msgstr "Бөлмені ашу"
+
+msgid "The tutor will send the link in Messages."
+msgstr "Репетитор сілтемені хабарламада жібереді."
+
+msgid "Location will be shared in Messages."
+msgstr "Орны хабарламада айтылады."
+
+msgid "Shown once the lesson is confirmed."
+msgstr "Сабақ расталғаннан кейін көрсетіледі."
+
+msgid "Student's goal"
+msgstr "Студенттің мақсаты"
+
+msgid "Agenda & checklist"
+msgstr "Күн тәртібі және тізім"
+
+msgid "Student adds what they're stuck on; tutor ticks items off."
+msgstr "Студент қиын тұстарды жазады, репетитор орындалғанын белгілейді."
+
+msgid "Toggle done"
+msgstr "Орындалды деп белгілеу"
+
+msgid "No agenda items yet."
+msgstr "Әзірге тармақтар жоқ."
+
+msgid "New item"
+msgstr "Жаңа тармақ"
+
+msgid "e.g. Problem 7: why does the integral diverge?"
+msgstr "мысалы: 7-есеп: интеграл неге жинақталмайды?"
+
+msgid "Add"
+msgstr "Қосу"
+
+msgid "Lesson recap"
+msgstr "Сабақ қорытындысы"
+
+msgid "What you covered, homework, and what to practise next."
+msgstr "Не өттіңіздер, үй жұмысы және келесіде не жаттығу керек."
+
+msgid "Save recap"
+msgstr "Қорытындыны сақтау"
+
+msgid "Your tutor will add notes after the lesson."
+msgstr "Репетитор сабақтан кейін жазба қосады."
+
+msgid "Homework & resources"
+msgstr "Үй жұмысы және материалдар"
+
+msgid "max 5 MB"
+msgstr "ең көбі 5 МБ"
+
+msgid "Download"
+msgstr "Жүктеп алу"
+
+msgid "Delete this file for both of you?"
+msgstr "Бұл файлды екеуіңізден де жоясыз ба?"
+
+msgid "No files yet."
+msgstr "Әзірге файл жоқ."
+
+msgid "Upload"
+msgstr "Жүктеу"
+
+msgid "Review"
+msgstr "Пікір"
+
+msgid "Your tutor"
+msgstr "Сіздің репетиторыңыз"
+
+msgid "Actions"
+msgstr "Әрекеттер"
+
+msgid "Accept request"
+msgstr "Сұранысты қабылдау"
+
+msgid "Decline this request? The student will see your reason."
+msgstr "Сұраныстан бас тартасыз ба? Студент себебін көреді."
+
+msgid "Decline"
+msgstr "Бас тарту"
+
+msgid "Mark as completed"
+msgstr "Аяқталды деп белгілеу"
+
+msgid "You can mark the lesson completed once it starts."
+msgstr "Сабақ басталғаннан кейін аяқталды деп белгілеуге болады."
+
+msgid "Rate this lesson"
+msgstr "Сабақты бағалау"
+
+msgid "Propose new time"
+msgstr "Жаңа уақыт ұсыну"
+
+msgid "Cancel this lesson? The other person will be notified."
+msgstr "Сабақты тоқтатасыз ба? Екінші тарапқа хабарланады."
+
+msgid "Cancel lesson"
+msgstr "Сабақты тоқтату"
+
+msgid ""
+"Report a problem with this lesson? Our team will review it within 1 business"
+" day."
+msgstr ""
+"Сабақ бойынша мәселе туралы хабарлайсыз ба? Команда 1 жұмыс күні ішінде "
+"қарайды."
+
+msgid "Open a dispute"
+msgstr "Дау ашу"
+
+msgid "Open dispute"
+msgstr "Дау ашу"
+
+msgid "No actions available."
+msgstr "Қолжетімді әрекет жоқ."
+
+msgid "Propose a new time"
+msgstr "Жаңа уақыт ұсыну"
+
+msgid "The other person can accept or keep the original time."
+msgstr "Екінші тарап қабылдай алады немесе бастапқы уақытты қалдырады."
+
+msgid "e.g. My midterm moved to Thursday"
+msgstr "мысалы: аралық бақылауым бейсенбіге ауысты"
+
+msgid "Send proposal"
+msgstr "Ұсыныс жіберу"
+
+msgid "Every booking, its status and the next step."
+msgstr "Барлық брондаулар, олардың мәртебесі және келесі қадам."
+
+msgid "Search by code, name or subject"
+msgstr "Код, есім не пән бойынша іздеу"
+
+msgid "Search sessions"
+msgstr "Сабақтарды іздеу"
+
+msgid "Type"
+msgstr "Түрі"
+
+msgid "Rate"
+msgstr "Бағалау"
+
+msgid "Nothing here"
+msgstr "Мұнда ештеңе жоқ"
+
+msgid "No sessions match this filter."
+msgstr "Бұл сүзгіге сай сабақ жоқ."
+
+msgid "Show all sessions"
+msgstr "Барлық сабақтарды көрсету"
+
+msgid "No lessons yet"
+msgstr "Әзірге сабақ жоқ"
+
+msgid "Find a tutor and book your first lesson — trials take just 30 minutes."
+msgstr ""
+"Репетитор тауып, алғашқы сабаққа жазылыңыз — сынақ сабақ небәрі 30 минут."
+
+msgid ""
+"Open more weekly slots and complete your profile to get your first request."
+msgstr "Алғашқы сұранысты алу үшін көбірек уақыт ашып, профильді толтырыңыз."
+
+msgid "Edit availability"
+msgstr "Кестені өңдеу"
+
+msgid "Manage your profile, teaching details, security and notifications."
+msgstr ""
+"Профиль, оқыту мәліметтері, қауіпсіздік және хабарландыруларды басқарыңыз."
+
+msgid "Preview public profile"
+msgstr "Ашық профильді қарау"
+
+msgid "Settings sections"
+msgstr "Баптау бөлімдері"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Teaching profile"
+msgstr "Оқытушы профилі"
+
+msgid "Availability"
+msgstr "Кесте"
+
+msgid "Receipts"
+msgstr "Түбіртектер"
+
+msgid "JPG, PNG or WebP, up to 5 MB. Without a photo we show your initials."
+msgstr ""
+"JPG, PNG не WebP, 5 МБ дейін. Фото болмаса, аты-жөніңіздің бас әріптері "
+"көрсетіледі."
+
+msgid "Save changes"
+msgstr "Өзгерістерді сақтау"
+
+msgid ""
+"Complete your profile and upload a certificate. Our team reviews "
+"applications within 48 hours."
+msgstr ""
+"Профильді толтырып, сертификат жүктеңіз. Өтінімдер 48 сағат ішінде қаралады."
+
+msgid "Admin feedback:"
+msgstr "Әкімші пікірі:"
+
+#, python-format
+msgid "%(p)s%% complete"
+msgstr "%(p)s%% толтырылды"
+
+msgid "Credentials"
+msgstr "Құжаттар"
+
+msgid "A document is on file."
+msgstr "Құжат жүктелген."
+
+msgid "PDF, JPG or PNG up to 5 MB. Only you and TutorFind admins can open it."
+msgstr ""
+"PDF, JPG не PNG, 5 МБ дейін. Оны тек сіз бен TutorFind әкімшілері аша алады."
+
+msgid "Save teaching profile"
+msgstr "Оқытушы профилін сақтау"
+
+msgid "Weekly availability"
+msgstr "Апталық кесте"
+
+msgid ""
+"Click cells to open or close 1-hour slots. Students can book only open "
+"slots."
+msgstr ""
+"1 сағаттық уақытты ашу/жабу үшін ұяшықты басыңыз. Студенттер тек ашық "
+"уақытқа жазыла алады."
+
+msgid "Copy Monday to weekdays"
+msgstr "Дүйсенбіні жұмыс күндеріне көшіру"
+
+msgid "Clear all"
+msgstr "Барлығын тазарту"
+
+msgid "Save availability"
+msgstr "Кестені сақтау"
+
+msgid "Change password"
+msgstr "Құпиясөзді өзгерту"
+
+msgid "Update password"
+msgstr "Құпиясөзді жаңарту"
+
+msgid "Choose which in-app alerts you receive."
+msgstr "Қай хабарландыруларды алатыныңызды таңдаңыз."
+
+msgid "Save preferences"
+msgstr "Баптауларды сақтау"
+
+msgid "No saved tutors yet"
+msgstr "Әзірге таңдаулы репетитор жоқ"
+
+msgid "Tap the heart on any tutor to keep them here."
+msgstr "Репетиторды осында сақтау үшін жүрекшені басыңыз."
+
+msgid "Date"
+msgstr "Күні"
+
+msgid "No receipts yet"
+msgstr "Әзірге түбіртек жоқ"
+
+msgid "Receipts appear after you book a lesson."
+msgstr "Түбіртектер сабаққа жазылғаннан кейін пайда болады."
+
+msgid "This profile is not public yet. Only you and admins can see it."
+msgstr "Бұл профиль әлі жария емес. Оны тек сіз бен әкімшілер көреді."
+
+msgid "Share"
+msgstr "Бөлісу"
+
+msgid "What we checked"
+msgstr "Не тексерілді"
+
+msgid "Identity matches university records"
+msgstr "Жеке басы университет деректерімен сәйкес"
+
+msgid "Diploma, transcript or certificate reviewed by an admin"
+msgstr "Дипломды, транскриптті не сертификатты әкімші тексерді"
+
+msgid "Profile and rate approved"
+msgstr "Профиль мен баға мақұлданды"
+
+#, python-format
+msgid "%(n)s review"
+msgid_plural "%(n)s reviews"
+msgstr[0] "%(n)s пікір"
+msgstr[1] "%(n)s пікір"
+
+msgid "No reviews yet"
+msgstr "Әзірге пікір жоқ"
+
+#, python-format
+msgid "%(n)s year teaching"
+msgid_plural "%(n)s years teaching"
+msgstr[0] "%(n)s жыл тәжірибе"
+msgstr[1] "%(n)s жыл тәжірибе"
+
+#, python-format
+msgid "%(n)s lesson completed"
+msgid_plural "%(n)s lessons completed"
+msgstr[0] "%(n)s сабақ өтті"
+msgstr[1] "%(n)s сабақ өтті"
+
+#, python-format
+msgid "%(a)s%% acceptance"
+msgstr "%(a)s%% қабылдайды"
+
+#, python-format
+msgid "Responds in ~%(h)s h"
+msgstr "~%(h)s сағатта жауап береді"
+
+msgid "This tutor hasn't written a bio yet."
+msgstr "Репетитор әлі өзі туралы жазбаған."
+
+msgid "Subjects & levels"
+msgstr "Пәндер мен деңгейлер"
+
+msgid "Credentials & verification"
+msgstr "Құжаттар және тексеру"
+
+msgid "Profile reviewed and approved by TutorFind"
+msgstr "Профильді TutorFind тексеріп, мақұлдады"
+
+msgid "Qualification document on file"
+msgstr "Біліктілік құжаты бар"
+
+msgid "No qualification document uploaded"
+msgstr "Біліктілік құжаты жүктелмеген"
+
+msgid "Open (private)"
+msgstr "Ашу (жабық)"
+
+msgid "Reviews only from completed lessons"
+msgstr "Пікірлер тек өткен сабақтардан"
+
+msgid "Times in Almaty (UTC+5)"
+msgstr "Алматы уақыты (UTC+5)"
+
+msgid "Open for booking"
+msgstr "Жазылуға ашық"
+
+msgid ""
+"This tutor hasn't published their weekly hours yet. Send a message to ask."
+msgstr "Репетитор апталық кестесін әлі жарияламаған. Сұрау үшін жазыңыз."
+
+#, python-format
+msgid "Show %(star)s-star reviews"
+msgstr "%(star)s жұлдызды пікірлерді көрсету"
+
+msgid "Helpful"
+msgstr "Пайдалы"
+
+msgid "Report this review to our moderators?"
+msgstr "Бұл пікір туралы модераторларға хабарлайсыз ба?"
+
+msgid "Report"
+msgstr "Шағымдану"
+
+msgid "No reviews with this rating."
+msgstr "Бұл бағамен пікір жоқ."
+
+msgid "Reviews appear here after students complete a lesson."
+msgstr "Пікірлер студенттер сабақты аяқтағаннан кейін шығады."
+
+msgid "Similar tutors"
+msgstr "Ұқсас репетиторлар"
+
+msgid "hour"
+msgstr "сағат"
+
+msgid "Single lesson"
+msgstr "Бір сабақ"
+
+msgid "30-min trial"
+msgstr "30 мин сынақ"
+
+msgid "60-minute lessons. Final price is calculated when you book."
+msgstr "60 минуттық сабақтар. Соңғы баға жазылғанда есептеледі."
+
+msgid "Sign in with a student account to book."
+msgstr "Жазылу үшін студент аккаунтымен кіріңіз."
+
+msgid "Book a 30-min trial"
+msgstr "30 минуттық сынаққа жазылу"
+
+msgid "Next open times"
+msgstr "Жақын бос уақыттар"
+
+msgid ""
+"Every tutor here is verified by our team. Compare up to 3, save favourites, "
+"and book a real slot."
+msgstr ""
+"Мұндағы әр репетиторды команда тексерген. 3-ке дейін салыстырып, таңдаулыға "
+"сақтап, нақты уақытқа жазылыңыз."
+
+msgid "Filters"
+msgstr "Сүзгілер"
+
+msgid "tutor"
+msgid_plural "tutors"
+msgstr[0] "репетитор"
+msgstr[1] "репетитор"
+
+msgid "Sort by"
+msgstr "Сұрыптау"
+
+msgid "Apply"
+msgstr "Қолдану"
+
+msgid "View"
+msgstr "Көрініс"
+
+msgid "Grid view"
+msgstr "Тор"
+
+msgid "List view"
+msgstr "Тізім"
+
+msgid "Remove filter"
+msgstr "Сүзгіні алып тастау"
+
+msgid "No tutors match these filters"
+msgstr "Бұл сүзгілерге сай репетитор жоқ"
+
+msgid "Try removing a filter or raising your price limit."
+msgstr "Бір сүзгіні алып тастаңыз немесе баға шегін көтеріңіз."
+
+msgid "Clear all filters"
+msgstr "Барлық сүзгіні тазарту"
+
+msgid "Pages"
+msgstr "Беттер"
+
+msgid "Previous"
+msgstr "Алдыңғы"
+
+msgid "Next"
+msgstr "Келесі"
+
+msgid "Compare"
+msgstr "Салыстыру"
+
+msgid "Clear"
+msgstr "Тазарту"
+
+msgid "Compare now"
+msgstr "Қазір салыстыру"
+
+#, python-format
+msgid "Hi, %(n)s"
+msgstr "Сәлем, %(n)s"
+
+msgid "Here's your learning at a glance."
+msgstr "Оқуыңыз бір көзқараста."
+
+msgid "Next lesson"
+msgstr "Келесі сабақ"
+
+#, python-format
+msgid "with %(t)s"
+msgstr "%(t)s-мен"
+
+msgid "No upcoming lessons"
+msgstr "Алдағы сабақ жоқ"
+
+msgid "Book a 30-minute trial to get started."
+msgstr "Бастау үшін 30 минуттық сынаққа жазылыңыз."
+
+msgid "Find a tutor"
+msgstr "Репетитор табу"
+
+msgid "Monthly goal"
+msgstr "Айлық мақсат"
+
+msgid "Change"
+msgstr "Өзгерту"
+
+msgid "h"
+msgstr "сағ"
+
+msgid "Goal reached this month — great work!"
+msgstr "Осы айдағы мақсатқа жеттіңіз — жарайсыз!"
+
+msgid "Hours from completed lessons this month."
+msgstr "Осы айда өткен сабақ сағаттары."
+
+msgid "Upcoming"
+msgstr "Алдағы"
+
+msgid "Hours learned"
+msgstr "Оқылған сағат"
+
+msgid "Unread messages"
+msgstr "Оқылмаған хабарламалар"
+
+msgid "Rate your recent lessons"
+msgstr "Соңғы сабақтарды бағалаңыз"
+
+msgid "Study hours by month"
+msgstr "Айлар бойынша оқу сағаттары"
+
+msgid "No completed lessons yet"
+msgstr "Әзірге өткен сабақ жоқ"
+
+msgid "Hours by subject"
+msgstr "Пәндер бойынша сағаттар"
+
+msgid "Your subjects will appear here"
+msgstr "Пәндеріңіз осында шығады"
+
+msgid "Upcoming lessons"
+msgstr "Алдағы сабақтар"
+
+msgid "Nothing scheduled."
+msgstr "Жоспарланған сабақ жоқ."
+
+msgid "Tutors you've learned with will appear here."
+msgstr "Бірге оқыған репетиторларыңыз осында шығады."
+
+msgid "See all"
+msgstr "Барлығын көру"
+
+msgid "Tap the heart on any tutor to save them."
+msgstr "Репетиторды сақтау үшін жүрекшені басыңыз."
+
+#, python-format
+msgid "Welcome back, %(n)s."
+msgstr "Қайта қош келдіңіз, %(n)s."
+
+msgid "Verification:"
+msgstr "Тексеру:"
+
+msgid ""
+"Your profile is hidden from search until an admin approves it. Make sure "
+"your certificate is uploaded."
+msgstr ""
+"Әкімші мақұлдағанға дейін профиль іздеуде көрінбейді. Сертификаттың "
+"жүктелгеніне көз жеткізіңіз."
+
+msgid "Update profile"
+msgstr "Профильді жаңарту"
+
+msgid "Pending requests"
+msgstr "Күтудегі сұраныстар"
+
+msgid "Est. earnings this month"
+msgstr "Осы айдағы болжамды табыс"
+
+msgid "Confirmed + completed lessons"
+msgstr "Расталған + өткен сабақтар"
+
+msgid "Rating · acceptance"
+msgstr "Рейтинг · қабылдау"
+
+msgid "Request queue"
+msgstr "Сұраныстар кезегі"
+
+msgid "All requests"
+msgstr "Барлық сұраныстар"
+
+msgid "proposed a new time"
+msgstr "жаңа уақыт ұсынды"
+
+msgid "Accept"
+msgstr "Қабылдау"
+
+msgid "Keep original"
+msgstr "Бұрынғыны қалдыру"
+
+msgid "New time"
+msgstr "Жаңа уақыт"
+
+msgid "No pending requests"
+msgstr "Күтудегі сұраныс жоқ"
+
+msgid "New booking requests will appear here instantly."
+msgstr "Жаңа сұраныстар осында бірден шығады."
+
+msgid "Profile completion"
+msgstr "Профильдің толуы"
+
+msgid "Pricing options"
+msgstr "Баға параметрлері"
+
+msgid "Offer 30-min trial lessons"
+msgstr "30 минуттық сынақ сабақтарын ұсыну"
+
+#, python-format
+msgid "Offer 4- and 8-lesson packs (−10%% / −15%%)"
+msgstr "4 және 8 сабақтық пакеттерді ұсыну (−10%% / −15%%)"
+
+msgid "Rate:"
+msgstr "Баға:"
+
+#, python-format
+msgid "%(n)s weekly slot"
+msgid_plural "%(n)s weekly slots"
+msgstr[0] "аптасына %(n)s слот"
+msgstr[1] "аптасына %(n)s слот"
+
+msgid "Monthly earnings"
+msgstr "Айлық табыс"
+
+msgid "Completed lessons, ₸"
+msgstr "Өткен сабақтар, ₸"
+
+msgid "Top requested subjects"
+msgstr "Ең көп сұралған пәндер"
+
+msgid "No requests yet"
+msgstr "Әзірге сұраныс жоқ"
+
+msgid "Lessons to wrap up"
+msgstr "Аяқтау керек сабақтар"
+
+msgid "Started — mark them completed so students can review."
+msgstr "Басталды — студенттер пікір қалдыруы үшін аяқталды деп белгілеңіз."
+
+msgid "Started"
+msgstr "Басталды"
+
+msgid "No confirmed lessons coming up."
+msgstr "Алдағы расталған сабақ жоқ."
+
+msgid "About TutorFind"
+msgstr "TutorFind туралы"
+
+msgid "Built by students, for students"
+msgstr "Студенттерден студенттерге"
+
+msgid ""
+"TutorFind started as a Basics of Information Systems project at KBTU. "
+"Finding a good tutor in Kazakhstan usually means asking in Telegram chats "
+"with no way to check qualifications, prices or reviews. We wanted one "
+"trusted place for that."
+msgstr ""
+"TutorFind ҚБТУ-дағы «Ақпараттық жүйелер негіздері» жобасы ретінде басталды. "
+"Қазақстанда жақсы репетиторды әдетте Telegram-чаттардан іздейді, ал "
+"біліктілікті, бағаны не пікірлерді тексеру мүмкін емес. Біз бұл үшін бір "
+"сенімді орын жасағымыз келді."
+
+msgid "Verified tutors"
+msgstr "Тексерілген репетиторлар"
+
+msgid "Lessons completed"
+msgstr "Өткен сабақтар"
+
+msgid "Subjects covered"
+msgstr "Пәндер саны"
+
+msgid "Our mission"
+msgstr "Біздің миссия"
+
+msgid ""
+"Make expert help affordable and trustworthy for every university student, in"
+" the language they think in."
+msgstr ""
+"Әр студентке сапалы көмекті қолжетімді және сенімді ету — өзі ойлайтын "
+"тілде."
+
+msgid "The team"
+msgstr "Команда"
+
+msgid ""
+"Zhenisbek Rakhat and Rakhymzhan Kuanysh, Site and Information Technologies, "
+"KBTU."
+msgstr ""
+"Жеңісбек Рахат және Рахымжан Қуаныш, Ақпараттық технологиялар мектебі, ҚБТУ."
+
+msgid "How it's built"
+msgstr "Қалай жасалған"
+
+msgid ""
+"Django, SQLite and plain HTML/CSS/JS: fast, accessible and easy to run "
+"anywhere."
+msgstr ""
+"Django, SQLite және таза HTML/CSS/JS: жылдам, қолжетімді, кез келген жерде "
+"оңай іске қосылады."
+
+msgid "Contact us"
+msgstr "Бізге жазыңыз"
+
+msgid "Teach what you're great at."
+msgstr "Мықты білетін нәрсеңізді үйретіңіз."
+
+msgid ""
+"Set your own rate and hours, teach online or on campus, and get paid "
+"directly by students. Verification takes about 48 hours."
+msgstr ""
+"Бағаңыз бен уақытыңызды өзіңіз белгілеп, онлайн не кампуста сабақ беріп, "
+"төлемді студенттен тікелей алыңыз. Тексеру шамамен 48 сағат."
+
+msgid "Apply now"
+msgstr "Өтінім беру"
+
+msgid "Estimate earnings"
+msgstr "Табысты есептеу"
+
+msgid "Hours per week"
+msgstr "Аптасына сағат"
+
+msgid "Your hourly rate"
+msgstr "Сағаттық бағаңыз"
+
+msgid "Per week"
+msgstr "Аптасына"
+
+msgid "Per month (≈4.3 weeks)"
+msgstr "Айына (≈4,3 апта)"
+
+msgid "Estimate only. TutorFind charges no commission in this version."
+msgstr "Тек болжам. Бұл нұсқада TutorFind комиссия алмайды."
+
+msgid "Your schedule"
+msgstr "Өз кестеңіз"
+
+msgid "Open only the hours you want. Accept or decline every request."
+msgstr ""
+"Тек қалаған сағаттарды ашыңыз. Әр сұранысты қабылдаңыз не бас тартыңыз."
+
+msgid "Verified badge"
+msgstr "Тексерілді белгісі"
+
+msgid "Approved tutors get a badge that students trust."
+msgstr "Мақұлданған репетиторлар студенттер сенетін белгі алады."
+
+msgid ""
+"Requests, earnings charts, ratings and a profile checklist in one place."
+msgstr ""
+"Сұраныстар, табыс графиктері, рейтинг және профиль тізімі — бір жерде."
+
+msgid "How can we help?"
+msgstr "Қалай көмектесе аламыз?"
+
+msgid ""
+"We reply within 1 business day. For a problem with a lesson, include its "
+"session code (it starts with TF-)."
+msgstr ""
+"1 жұмыс күні ішінде жауап береміз. Сабақ бойынша мәселе болса, оның кодын "
+"жазыңыз (TF- деп басталады)."
+
+msgid "Send message"
+msgstr "Хабарлама жіберу"
+
+msgid "Office"
+msgstr "Кеңсе"
+
+msgid "KBTU, Tole Bi 59, Almaty"
+msgstr "ҚБТУ, Төле би 59, Алматы"
+
+msgid "Mon–Fri, 9:00–18:00 (Almaty)"
+msgstr "Дс–Жм, 9:00–18:00 (Алматы)"
+
+msgid "Frequently asked questions"
+msgstr "Жиі қойылатын сұрақтар"
+
+msgid "Search questions"
+msgstr "Сұрақтарды іздеу"
+
+msgid "How much does a lesson cost?"
+msgstr "Сабақ қанша тұрады?"
+
+#, python-format
+msgid ""
+"Tutors set their own hourly rate, usually 2 500–12 000 ₸. 4-lesson packs "
+"save 10%% and 8-lesson packs save 15%%. The price is always shown before you"
+" book."
+msgstr ""
+"Репетиторлар сағаттық бағаны өздері белгілейді, әдетте 2 500–12 000 ₸. 4 "
+"сабақ пакеті 10%%, 8 сабақ пакеті 15%% үнемдейді. Баға әрқашан жазылмас "
+"бұрын көрсетіледі."
+
+msgid "What is a trial lesson?"
+msgstr "Сынақ сабақ дегеніміз не?"
+
+msgid ""
+"Many tutors offer a 30-minute trial at half of their 30-minute price, so you"
+" can check if their style fits you."
+msgstr ""
+"Көп репетитор 30 минуттық сынақты жарты бағамен ұсынады — стилі сізге сай "
+"ма, тексеріп көресіз."
+
+msgid "How do I pay?"
+msgstr "Қалай төлеймін?"
+
+msgid ""
+"You pay the tutor directly (for example by Kaspi transfer) after the lesson "
+"is confirmed. Every lesson has a printable receipt in tenge."
+msgstr ""
+"Сабақ расталған соң репетиторға тікелей төлейсіз (мысалы, Kaspi "
+"аударымымен). Әр сабақтың теңгедегі түбіртегі бар."
+
+msgid "How are tutors verified?"
+msgstr "Репетиторлар қалай тексеріледі?"
+
+msgid ""
+"Tutors upload a diploma, transcript or certificate. An admin checks it and "
+"either approves, asks for changes, or rejects the application."
+msgstr ""
+"Репетиторлар диплом, транскрипт не сертификат жүктейді. Әкімші оны тексеріп,"
+" мақұлдайды, түзету сұрайды немесе қабылдамайды."
+
+msgid "Can I reschedule or cancel?"
+msgstr "Уақытты ауыстыруға не бас тартуға бола ма?"
+
+msgid ""
+"Yes. From the lesson page you can propose a new time or cancel with a "
+"reason. The other person is notified instantly."
+msgstr ""
+"Иә. Сабақ бетінен жаңа уақыт ұсынып немесе себебін жазып бас тартуға болады."
+" Екінші тарапқа бірден хабарланады."
+
+msgid "Can lessons be in Kazakh or Russian?"
+msgstr "Сабақ қазақ не орыс тілінде бола ма?"
+
+msgid ""
+"Yes. Each tutor lists their teaching languages and you can filter by them. "
+"The whole site also works in English, Kazakh and Russian."
+msgstr ""
+"Иә. Әр репетитор оқыту тілдерін көрсетеді, олар бойынша сүзуге болады. Сайт "
+"та қазақ, орыс және ағылшын тілдерінде жұмыс істейді."
+
+msgid "What if the tutor doesn't show up?"
+msgstr "Репетитор келмесе ше?"
+
+msgid ""
+"Open a dispute from the lesson page. Our team will contact both sides and "
+"can mark the lesson refunded."
+msgstr ""
+"Сабақ бетінен дау ашыңыз. Команда екі тараппен байланысып, ақшаны қайтарылды"
+" деп белгілей алады."
+
+msgid "How do I become a tutor?"
+msgstr "Қалай репетитор болуға болады?"
+
+msgid ""
+"Sign up, choose “Teach”, complete your profile and upload a document. You'll"
+" get a notification when you're approved."
+msgstr ""
+"Тіркеліп, «Сабақ беру» нұсқасын таңдаңыз, профильді толтырып, құжат "
+"жүктеңіз. Мақұлданғанда хабарландыру келеді."
+
+msgid "No questions match. Try another word or contact us."
+msgstr "Сай сұрақ жоқ. Басқа сөзбен іздеңіз не бізге жазыңыз."
+
+msgid "Still have a question?"
+msgstr "Әлі де сұрағыңыз бар ма?"
+
+msgid "Find a verified tutor"
+msgstr "Тексерілген репетитор табыңыз"
+
+#, python-format
+msgid "%(n)s verified tutors · EN / KZ / RU"
+msgstr "%(n)s тексерілген репетитор · EN / KZ / RU"
+
+msgid "The right tutor for your"
+msgstr "Келесі"
+
+msgid "next exam"
+msgstr "емтиханыңызға лайық репетитор"
+
+msgid ""
+"Verified tutors from Kazakhstan's universities. Book a 30-minute trial, meet"
+" online or on campus, and track your progress in one place."
+msgstr ""
+"Қазақстан университеттерінің тексерілген репетиторлары. 30 минуттық сынаққа "
+"жазылып, онлайн не кампуста кездесіп, прогресіңізді бір жерде бақылаңыз."
+
+msgid "Verified tutor"
+msgstr "Тексерілген репетитор"
+
+msgid "See profile"
+msgstr "Профильді көру"
+
+msgid "Trial lesson: 30 min"
+msgstr "Сынақ сабақ: 30 мин"
+
+msgid "Diploma checked"
+msgstr "Диплом тексерілген"
+
+msgid "No tutors yet"
+msgstr "Әзірге репетитор жоқ"
+
+msgid "Quick search"
+msgstr "Жылдам іздеу"
+
+msgid "Any format"
+msgstr "Кез келген формат"
+
+msgid "Any language"
+msgstr "Кез келген тіл"
+
+msgid "Max price per hour"
+msgstr "Сағатына ең жоғары баға"
+
+msgid "Any price"
+msgstr "Кез келген баға"
+
+msgid "Trending:"
+msgstr "Танымал:"
+
+msgid "Not sure who to pick? Answer 4 questions."
+msgstr "Кімді таңдарыңызды білмейсіз бе? 4 сұраққа жауап беріңіз."
+
+msgid ""
+"Tell us your subject, goal, format and budget. We score every verified tutor"
+" and show your top 3 with the reasons why."
+msgstr ""
+"Пәніңізді, мақсатыңызды, форматты және бюджетті айтыңыз. Біз әр тексерілген "
+"репетиторды бағалап, себептерімен ең үздік 3-ін көрсетеміз."
+
+msgid "Find my tutor"
+msgstr "Репетиторымды табу"
+
+msgid "Browse by subject"
+msgstr "Пәндер бойынша қарау"
+
+msgid "All tutors"
+msgstr "Барлық репетиторлар"
+
+#, python-format
+msgid "%(n)s tutor"
+msgid_plural "%(n)s tutors"
+msgstr[0] "%(n)s репетитор"
+msgstr[1] "%(n)s репетитор"
+
+msgid "From search to progress in three steps"
+msgstr "Іздеуден нәтижеге дейін — үш қадам"
+
+msgid "For students"
+msgstr "Студенттерге"
+
+msgid "For tutors"
+msgstr "Репетиторларға"
+
+msgid "Find your tutor"
+msgstr "Репетиторыңызды табыңыз"
+
+msgid ""
+"Filter by course, price, language and format, or let Smart match pick for "
+"you."
+msgstr ""
+"Курс, баға, тіл және формат бойынша сүзіңіз немесе Ақылды таңдауға сеніңіз."
+
+msgid "Book a real slot"
+msgstr "Нақты уақытқа жазылыңыз"
+
+msgid ""
+"Choose an open time from the tutor's calendar, a single lesson or a "
+"discounted pack."
+msgstr ""
+"Репетитор кестесінен бос уақытты, бір сабақты не жеңілдікті пакетті "
+"таңдаңыз."
+
+msgid "Learn and track"
+msgstr "Оқып, бақылаңыз"
+
+msgid ""
+"Share your agenda and files, get a recap after each lesson, and see your "
+"study hours grow."
+msgstr ""
+"Жоспар мен файлдарды бөлісіңіз, әр сабақтан кейін қорытынды алып, оқу "
+"сағаттарыңыздың өсуін көріңіз."
+
+msgid "Apply and get verified"
+msgstr "Өтінім беріп, тексеруден өтіңіз"
+
+msgid ""
+"Upload your diploma or transcript. Our team reviews it within 48 hours."
+msgstr "Диплом не транскрипт жүктеңіз. Команда оны 48 сағатта қарайды."
+
+msgid "Set your schedule"
+msgstr "Кестеңізді белгілеңіз"
+
+msgid ""
+"Pick weekly time slots, your rate in tenge, and whether you offer trials and"
+" packs."
+msgstr "Апталық уақытты, теңгедегі бағаны және сынақ пен пакеттерді таңдаңыз."
+
+msgid "Teach and earn"
+msgstr "Сабақ беріп, табыс табыңыз"
+
+msgid ""
+"Accept requests, run lessons, and follow your earnings in Tutor studio."
+msgstr ""
+"Сұраныстарды қабылдап, сабақ өткізіп, табысыңызды Репетитор студиясында "
+"бақылаңыз."
+
+msgid "Featured"
+msgstr "Таңдаулы"
+
+msgid "Top-rated verified tutors"
+msgstr "Рейтингі жоғары тексерілген репетиторлар"
+
+msgid "Why students trust TutorFind"
+msgstr "Студенттер TutorFind-қа неге сенеді"
+
+msgid "How we verify"
+msgstr "Қалай тексереміз"
+
+msgid "Credential checks"
+msgstr "Құжаттарды тексеру"
+
+msgid ""
+"Every tutor's diploma or transcript is reviewed by a person before they "
+"appear."
+msgstr ""
+"Әр репетитордың дипломын не транскриптін жарияланбас бұрын адам тексереді."
+
+msgid "Verified reviews"
+msgstr "Шынайы пікірлер"
+
+msgid "Only students who completed a lesson can leave a review."
+msgstr "Пікірді тек сабақты аяқтаған студент қалдыра алады."
+
+msgid "Safe meetups"
+msgstr "Қауіпсіз кездесулер"
+
+msgid ""
+"In-person lessons happen in public campus spaces; disputes are handled "
+"within 1 business day."
+msgstr ""
+"Бетпе-бет сабақтар кампустың қоғамдық орындарында өтеді; даулар 1 жұмыс "
+"күнінде қаралады."
+
+msgid "Three languages"
+msgstr "Үш тіл"
+
+msgid "Learn and get support in English, Kazakh or Russian."
+msgstr "Қазақ, орыс не ағылшын тілінде оқып, қолдау алыңыз."
+
+msgid "Testimonials"
+msgstr "Пікірлер"
+
+msgid "What students say"
+msgstr "Студенттер не дейді"
+
+#, python-format
+msgid "%(s)s with %(t)s"
+msgstr "%(s)s · %(t)s"
+
+msgid "Turn what you know into income"
+msgstr "Біліміңізді табысқа айналдырыңыз"
+
+msgid ""
+"Senior students and graduates earn between 2 500 and 12 000 ₸ per hour on "
+"TutorFind. 6 hours a week at 6 000 ₸ is about 155 000 ₸ a month."
+msgstr ""
+"Жоғары курс студенттері мен түлектер TutorFind-та сағатына 2 500–12 000 ₸ "
+"табады. Аптасына 6 сағат × 6 000 ₸ — айына шамамен 155 000 ₸."
+
+msgid "Estimate my earnings"
+msgstr "Табысымды есептеу"
+
+msgid "Common questions"
+msgstr "Жиі сұрақтар"
+
+msgid "All questions"
+msgstr "Барлық сұрақтар"
+
+msgid "Simple for students. Fair for tutors."
+msgstr "Студентке — оңай. Репетиторға — әділ."
+
+msgid "Search or Smart match"
+msgstr "Іздеу немесе Ақылды таңдау"
+
+msgid ""
+"Filter by course code, price in ₸, rating, language, format and day — or "
+"answer 4 questions and get your top 3 matches."
+msgstr ""
+"Курс коды, ₸ бағасы, рейтинг, тіл, формат және күн бойынша сүзіңіз — не 4 "
+"сұраққа жауап беріп, үздік 3 нұсқаны алыңыз."
+
+msgid "Compare and save"
+msgstr "Салыстырып, сақтаңыз"
+
+msgid "Put up to three tutors side by side. Save favourites with one tap."
+msgstr ""
+"Үш репетиторды қатар қойып салыстырыңыз. Таңдаулыны бір басумен сақтаңыз."
+
+msgid ""
+"Pick an open time, choose 60 or 90 minutes or a discounted pack, and see the"
+" exact price before sending."
+msgstr ""
+"Бос уақытты, 60 не 90 минутты немесе жеңілдікті пакетті таңдап, нақты бағаны"
+" жібермес бұрын көріңіз."
+
+msgid "Learn in the lesson room"
+msgstr "Сабақ бөлмесінде оқыңыз"
+
+msgid ""
+"Share an agenda and files, get the room link or meetup place, then a recap "
+"and a receipt."
+msgstr ""
+"Жоспар мен файлдарды бөлісіп, бөлме сілтемесін не кездесу орнын, кейін "
+"қорытынды мен түбіртекті алыңыз."
+
+msgid ""
+"Create an account, fill in your teaching profile and upload a diploma or "
+"transcript."
+msgstr ""
+"Аккаунт ашып, оқытушы профилін толтырып, диплом не транскрипт жүктеңіз."
+
+msgid "Get verified"
+msgstr "Тексеруден өтіңіз"
+
+msgid "An admin approves you, or tells you exactly what to change."
+msgstr "Әкімші мақұлдайды немесе нені түзету керегін нақты айтады."
+
+msgid "Publish your hours"
+msgstr "Сағаттарыңызды жариялаңыз"
+
+msgid ""
+"Open weekly slots in the visual editor. Students can only book times you've "
+"opened."
+msgstr ""
+"Апталық уақыттарды көрнекі редакторда ашыңыз. Студенттер тек сіз ашқан "
+"уақытқа жазыла алады."
+
+msgid "Teach and grow"
+msgstr "Сабақ беріп, дамыңыз"
+
+msgid ""
+"Accept, decline or propose a new time. Track earnings and ratings in Tutor "
+"studio."
+msgstr ""
+"Қабылдаңыз, бас тартыңыз не жаңа уақыт ұсыныңыз. Табыс пен рейтингті "
+"студияда бақылаңыз."
+
+msgid "Try Smart match"
+msgstr "Ақылды таңдауды байқап көру"
+
+msgid ""
+"Four quick questions. We score every verified tutor on subject, budget, "
+"language, format, goal and rating, then show the best three."
+msgstr ""
+"Төрт жылдам сұрақ. Әр тексерілген репетиторды пән, бюджет, тіл, формат, "
+"мақсат және рейтинг бойынша бағалап, үздік үшеуін көрсетеміз."
+
+msgid "Your top matches"
+msgstr "Сізге ең сәйкес келетіндер"
+
+msgid "Start over"
+msgstr "Қайта бастау"
+
+msgid "match"
+msgstr "сәйкестік"
+
+msgid "Highly rated in your subject area"
+msgstr "Сіздің салаңызда рейтингі жоғары"
+
+msgid "No exact matches"
+msgstr "Дәл сәйкес нұсқа жоқ"
+
+msgid "Try a higher budget or another format. You can also browse all tutors."
+msgstr ""
+"Бюджетті көтеріп не басқа формат таңдап көріңіз. Барлық репетиторларды да "
+"қарауға болады."
+
+msgid "Browse all tutors"
+msgstr "Барлық репетиторларды қарау"
+
+msgid "1. Which subject do you need help with?"
+msgstr "1. Қай пәннен көмек керек?"
+
+msgid "2. What's your goal?"
+msgstr "2. Мақсатыңыз қандай?"
+
+msgid "3. Format and language"
+msgstr "3. Формат және тіл"
+
+msgid "4. Your maximum price per hour"
+msgstr "4. Сағатына ең жоғары бағаңыз"
+
+msgid "Show my matches"
+msgstr "Нәтижені көрсету"
+
+msgid "Last updated: 20 December 2026"
+msgstr "Соңғы жаңарту: 2026 жылғы 20 желтоқсан"
+
+msgid "What we collect"
+msgstr "Не жинаймыз"
+
+msgid ""
+"Your name, email, university, language, lessons, messages and files you "
+"upload."
+msgstr ""
+"Атыңыз, email, университет, тіл, сабақтар, хабарламалар және жүктеген "
+"файлдарыңыз."
+
+msgid "How we use it"
+msgstr "Қалай қолданамыз"
+
+msgid ""
+"To run bookings, show your profile (tutors), send in-app notifications and "
+"keep the platform safe."
+msgstr ""
+"Брондауды жүргізу, профильді көрсету (репетиторлар), хабарландыру жіберу "
+"және платформа қауіпсіздігі үшін."
+
+msgid "Who can see it"
+msgstr "Оны кім көре алады"
+
+msgid ""
+"Tutor profiles are public. Certificates, lesson files and message "
+"attachments are private: only the people in the lesson (and admins for "
+"moderation) can open them."
+msgstr ""
+"Репетитор профильдері жария. Сертификаттар, сабақ файлдары мен тіркемелер "
+"жабық: оларды тек сабаққа қатысушылар (және модерация үшін әкімшілер) аша "
+"алады."
+
+msgid "Your choices"
+msgstr "Сіздің таңдауыңыз"
+
+msgid ""
+"You can edit your profile, change notification settings, or ask us to delete"
+" your account through the contact form."
+msgstr ""
+"Профильді өңдеуге, хабарландыру баптауларын өзгертуге немесе байланыс "
+"формасы арқылы аккаунтты жоюды сұрауға болады."
+
+msgid "Cookies"
+msgstr "Cookie файлдары"
+
+msgid ""
+"We use only essential cookies: your session, security token and language "
+"choice."
+msgstr ""
+"Тек қажетті cookie қолданамыз: сессия, қауіпсіздік токені және тіл таңдауы."
+
+msgid "How we keep TutorFind safe"
+msgstr "TutorFind қауіпсіздігін қалай сақтаймыз"
+
+msgid "Tutor verification"
+msgstr "Репетиторларды тексеру"
+
+msgid ""
+"The tutor uploads a diploma, transcript or certificate (PDF or image, max 5 "
+"MB)."
+msgstr ""
+"Репетитор диплом, транскрипт не сертификат жүктейді (PDF не сурет, ең көбі 5"
+" МБ)."
+
+msgid ""
+"An admin checks the document against the profile and the subjects listed."
+msgstr "Әкімші құжатты профильмен және көрсетілген пәндермен салыстырады."
+
+msgid ""
+"The admin approves, requests changes with a written reason, or rejects."
+msgstr ""
+"Әкімші мақұлдайды, жазбаша себеппен түзету сұрайды немесе қабылдамайды."
+
+msgid ""
+"Only approved tutors appear in search. Documents are private and never shown"
+" publicly."
+msgstr ""
+"Іздеуде тек мақұлданған репетиторлар көрінеді. Құжаттар жабық және ешқашан "
+"жарияланбайды."
+
+msgid "Honest reviews"
+msgstr "Адал пікірлер"
+
+msgid ""
+"Only a student who completed a lesson can review it, once. Anyone can report"
+" a review; moderators can hide it and the rating is recalculated."
+msgstr ""
+"Сабақты аяқтаған студент қана бір рет пікір қалдырады. Кез келген адам "
+"пікірге шағымдана алады; модераторлар оны жасырса, рейтинг қайта есептеледі."
+
+msgid "Academic honesty"
+msgstr "Академиялық адалдық"
+
+msgid ""
+"Tutors explain and practise with you. They do not write graded assignments "
+"or take exams for students. Accounts that do this are suspended."
+msgstr ""
+"Репетиторлар түсіндіреді және бірге жаттығады. Олар бағаланатын жұмыстарды "
+"жазбайды, студент орнына емтихан тапсырмайды. Мұны істеген аккаунттар "
+"тоқтатылады."
+
+msgid "Meeting in person"
+msgstr "Бетпе-бет кездесу"
+
+msgid ""
+"Meet in public campus spaces such as libraries or study rooms. The meetup "
+"place is shown only after a lesson is confirmed."
+msgstr ""
+"Кітапхана не оқу залы сияқты кампустың қоғамдық орындарында кездесіңіз. "
+"Кездесу орны сабақ расталғаннан кейін ғана көрсетіледі."
+
+msgid "Disputes"
+msgstr "Даулар"
+
+msgid ""
+"If something went wrong, open a dispute from the lesson page within 7 days. "
+"Our team reviews it within 1 business day and can mark the lesson refunded."
+msgstr ""
+"Бірдеңе дұрыс болмаса, 7 күн ішінде сабақ бетінен дау ашыңыз. Команда оны 1 "
+"жұмыс күнінде қарап, ақшаны қайтарылды деп белгілей алады."
+
+msgid "Read the FAQ"
+msgstr "Жиі сұрақтарды оқу"
+
+msgid ""
+"TutorFind connects students with independent tutors. By using the site you "
+"agree to these terms."
+msgstr ""
+"TutorFind студенттерді тәуелсіз репетиторлармен байланыстырады. Сайтты "
+"қолдану арқылы осы шарттарға келісесіз."
+
+msgid "1. Accounts"
+msgstr "1. Аккаунттар"
+
+msgid ""
+"Give accurate information and keep your password safe. One person, one "
+"account."
+msgstr "Нақты ақпарат беріп, құпиясөзді қорғаңыз. Бір адам — бір аккаунт."
+
+msgid "2. Bookings and payment"
+msgstr "2. Брондау және төлем"
+
+msgid ""
+"Prices are set by tutors and shown in tenge before booking. Payment is made "
+"directly to the tutor. TutorFind does not hold funds."
+msgstr ""
+"Бағаны репетиторлар белгілейді, жазылмас бұрын теңгемен көрсетіледі. Төлем "
+"репетиторға тікелей жасалады. TutorFind ақша ұстамайды."
+
+msgid "3. Cancellations"
+msgstr "3. Бас тарту"
+
+msgid ""
+"Either side may cancel before the lesson with a reason. Repeated late "
+"cancellations may lead to suspension."
+msgstr ""
+"Кез келген тарап сабаққа дейін себебін көрсетіп бас тарта алады. Жиі кеш бас"
+" тарту аккаунтты тоқтатуға әкелуі мүмкін."
+
+msgid "4. Conduct"
+msgstr "4. Мінез-құлық"
+
+msgid ""
+"Be respectful. No harassment, spam or academic dishonesty. We may suspend "
+"accounts that break these rules."
+msgstr ""
+"Сыйлы болыңыз. Қудалау, спам және академиялық адалсыздыққа жол жоқ. Ережені "
+"бұзған аккаунттарды тоқтатуымыз мүмкін."
+
+msgid "5. Reviews"
+msgstr "5. Пікірлер"
+
+msgid ""
+"Reviews must be honest and about the lesson. We may hide reviews that break "
+"the rules."
+msgstr ""
+"Пікір адал әрі сабақ туралы болуы керек. Ережені бұзатын пікірлерді "
+"жасыруымыз мүмкін."
+
+msgid "6. Liability"
+msgstr "6. Жауапкершілік"
+
+msgid ""
+"Tutors are independent. TutorFind is a student project and is provided as "
+"is."
+msgstr ""
+"Репетиторлар тәуелсіз. TutorFind — студенттік жоба, «сол күйінде» ұсынылады."
+
+msgid "You're all caught up."
+msgstr "Барлығы оқылды."
+
+msgid "New"
+msgstr "Жаңа"
+
+msgid "Save tutor"
+msgstr "Репетиторды сақтау"
+
+msgid "Trial 30 min"
+msgstr "Сынақ 30 мин"
+
+#, python-format
+msgid "%(n)s lesson"
+msgid_plural "%(n)s lessons"
+msgstr[0] "%(n)s сабақ"
+msgstr[1] "%(n)s сабақ"
+
+msgid "English"
+msgstr "Ағылшынша"
+
+msgid "Kazakh"
+msgstr "Қазақша"
+
+msgid "Russian"
+msgstr "Орысша"

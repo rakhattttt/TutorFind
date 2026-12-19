@@ -4,7 +4,7 @@ from decimal import Decimal
 
 from django.db.models import Avg, Count, F, Q, Sum
 from django.utils import timezone
-from django.utils.translation import gettext as _, gettext_lazy as L
+from django.utils.translation import gettext as _, gettext_lazy
 
 from .models import Availability, Review, Session, TutorProfile
 
@@ -103,8 +103,8 @@ def tutor_stats(tutor):
             "completed": qs.filter(status=Session.COMPLETED).count()}
 
 
-GOALS = [("EXAM", L("Exam cram")), ("HOMEWORK", L("Homework help")),
-         ("MASTERY", L("Deep mastery")), ("LANGUAGE", L("Language practice"))]
+GOALS = [("EXAM", gettext_lazy("Exam cram")), ("HOMEWORK", gettext_lazy("Homework help")),
+         ("MASTERY", gettext_lazy("Deep mastery")), ("LANGUAGE", gettext_lazy("Language practice"))]
 GOAL_LEVEL = {"EXAM": "EXAM", "HOMEWORK": "MIDTERM", "MASTERY": "ADVANCED", "LANGUAGE": "BEGINNER"}
 
 

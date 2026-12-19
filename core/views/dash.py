@@ -9,7 +9,7 @@ from django.db.models.functions import TruncMonth, TruncWeek
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from django.utils.translation import gettext as _, gettext_lazy as L
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.http import require_POST
 
 from ..forms import AdminSubjectForm, AdminUserForm
@@ -222,14 +222,14 @@ def admin_verify(request, pk, decision):
     reason = request.POST.get("reason", "").strip()[:800]
     if decision == "approve":
         tp.approval_status, tp.admin_feedback = TutorProfile.APPROVED, ""
-        notify(tp.user, L("You're verified!"), L("Your tutor profile is now live in search."), "VERIFY", f"/tutors/{tp.pk}/")
+        notify(tp.user, gettext_lazy("You're verified!"), gettext_lazy("Your tutor profile is now live in search."), "VERIFY", f"/tutors/{tp.pk}/")
     elif decision in ("changes", "reject"):
         if not reason:
             messages.error(request, _("A reason is required."))
             return redirect("admin_tab", tab="verification")
         tp.approval_status = TutorProfile.CHANGES if decision == "changes" else TutorProfile.REJECTED
         tp.admin_feedback = reason
-        title = L("Changes requested on your profile") if decision == "changes" else L("Tutor application rejected")
+        title = gettext_lazy("Changes requested on your profile") if decision == "changes" else gettext_lazy("Tutor application rejected")
         notify(tp.user, title, reason, "VERIFY", "/dashboard/")
     else:
         return redirect("admin_tab", tab="verification")
@@ -266,7 +266,7 @@ def admin_dispute(request, pk, outcome):
         s.status = Session.COMPLETED
     s.save(update_fields=["status", "status_note"])
     for u in (s.student, s.tutor.user):
-        notify(u, L("Dispute resolved"), (L("Session %(c)s: %(o)s"), {"c": s.code, "o": str(s.get_status_display())}),
+        notify(u, gettext_lazy("Dispute resolved"), (gettext_lazy("Session %(c)s: %(o)s"), {"c": s.code, "o": str(s.get_status_display())}),
                "SYSTEM", f"/sessions/{s.pk}/")
     ContactInquiry.objects.filter(kind="DISPUTE", session_code=s.code).update(status="RESOLVED")
     messages.success(request, _("Dispute resolved."))

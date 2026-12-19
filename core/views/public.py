@@ -116,8 +116,8 @@ def contact(request):
 
 
 def _l_inquiry(inquiry):
-    from django.utils.translation import gettext_lazy as L
-    return (L("New inquiry from %(name)s"), {"name": inquiry.name})
+    from django.utils.translation import gettext_lazy
+    return (gettext_lazy("New inquiry from %(name)s"), {"name": inquiry.name})
 
 
 def error_404(request, exception=None):

@@ -129,17 +129,17 @@ class Command(BaseCommand):
         parser.add_argument("--reset", action="store_true", help="Delete ALL data first")
 
     def handle(self, *args, **opts):
-        if opts["reset"]:
-            self.stdout.write("Resetting database…")
-            for m in (Notification, Message, AgendaItem, SessionResource, Review, Session, Favorite, Availability,
-                      ContactInquiry, TutorProfile, Subject):
-                m.objects.all().delete()
-            User.objects.all().delete()
-        elif User.objects.filter(username="aigerim").exists():
+        if not opts["reset"] and User.objects.filter(username="aigerim").exists():
             self.stdout.write(self.style.WARNING("Demo data already present — nothing changed. Use --reset to recreate."))
             self.print_creds()
             return
-        with transaction.atomic():
+        with transaction.atomic():  # reset + rebuild succeed or fail together
+            if opts["reset"]:
+                self.stdout.write("Resetting database…")
+                for m in (Notification, Message, AgendaItem, SessionResource, Review, Session, Favorite, Availability,
+                          ContactInquiry, TutorProfile, Subject):
+                    m.objects.all().delete()
+                User.objects.all().delete()
             self.build()
         self.print_creds()
 

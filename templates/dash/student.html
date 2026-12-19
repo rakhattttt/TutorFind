@@ -6,7 +6,7 @@
   <div class="page-head row between"><div><h1 class="mb-0">{% blocktrans with n=user.full_name|default:user.username %}Hi, {{ n }}{% endblocktrans %}</h1><p class="mb-0">{% trans "Here's your learning at a glance." %}</p></div>
     <div class="row"><a class="btn btn-secondary" href="{% url 'match' %}"><i data-lucide="sparkles"></i>{% trans "Smart match" %}</a><a class="btn" href="{% url 'tutors' %}"><i data-lucide="plus"></i>{% trans "Book a lesson" %}</a></div></div>
 
-  <div class="grid mt-3" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+  <div class="grid-hero mt-3">
     {% if next %}
     <section class="card hero-session">
       <div class="row between"><span class="badge" style="background:rgba(255,255,255,.15);color:#fff;border-color:transparent">{% trans "Next lesson" %}</span>{% include "partials/status.html" with s=next %}</div>
@@ -26,7 +26,7 @@
     </section>
   </div>
 
-  <div class="grid g4 mt-2">
+  <div class="grid g4 kpis mt-2">
     <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="calendar-days"></i></span>{% trans "Upcoming" %}</span><span class="val">{{ kpi.upcoming }}</span></div>
     <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="hourglass"></i></span>{% trans "Hours learned" %}</span><span class="val">{{ kpi.hours }}</span></div>
     <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="heart"></i></span>{% trans "Saved tutors" %}</span><span class="val">{{ kpi.saved }}</span></div>

@@ -17,7 +17,7 @@
   </nav>
 
 {% if tab == 'overview' %}
-  <div class="grid g4">
+  <div class="grid g4 kpis">
     <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="users"></i></span>{% trans "Users" %}</span><span class="val">{{ kpi.users }}</span></div>
     <div class="card kpi"><span class="lbl"><span class="kpi-ico"><i data-lucide="badge-check"></i></span>{% trans "Active tutors" %}</span><span class="val">{{ kpi.tutors }}</span></div>
     <a class="card kpi lift" style="color:inherit" href="{% url 'admin_tab' 'verification' %}"><span class="lbl"><span class="kpi-ico" style="background:var(--warn-tint);color:var(--warn)"><i data-lucide="hourglass"></i></span>{% trans "Pending verifications" %}</span><span class="val">{{ kpi.pending }}</span></a>

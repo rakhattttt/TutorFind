@@ -6,14 +6,14 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils.translation import gettext as _, gettext_lazy as L
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.http import require_POST
 
 from ..models import Message, Notification, Session, User, notify
 from .common import is_fetch, serve_private
 
-STARTERS = [L("Hi! Are you free before Friday's midterm?"), L("Could we go over last week's homework?"),
-            L("Can we switch this lesson to online?"), L("Thank you for the lesson!")]
+STARTERS = [gettext_lazy("Hi! Are you free before Friday's midterm?"), gettext_lazy("Could we go over last week's homework?"),
+            gettext_lazy("Can we switch this lesson to online?"), gettext_lazy("Thank you for the lesson!")]
 
 
 def _threads(me):
@@ -86,7 +86,7 @@ def send_message(request, user_id):
             messages.error(request, msg)
             return redirect("thread", user_id=user_id)
     m.save()
-    notify(other, L("New message"), (L("%(name)s: %(text)s"), {"name": str(me), "text": (body or m.attachment_name)[:80]}),
+    notify(other, gettext_lazy("New message"), (gettext_lazy("%(name)s: %(text)s"), {"name": str(me), "text": (body or m.attachment_name)[:80]}),
            "MESSAGE", reverse("thread", args=[me.id]))
     if is_fetch(request):
         return JsonResponse({"ok": True, "id": m.id})

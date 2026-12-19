@@ -10,7 +10,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext as _, gettext_lazy as L
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.http import require_POST
 
 from ..forms import BookingForm
@@ -19,8 +19,8 @@ from ..services import has_overlap, money, open_slots, quote, slot_is_available,
 from .common import is_fetch, serve_private, student_required
 from .public import approved_tutors
 
-SORTS = [("match", L("Best match")), ("rating", L("Top rated")), ("price_asc", L("Lowest price")),
-         ("price_desc", L("Highest price")), ("sessions", L("Most sessions")), ("newest", L("Newest"))]
+SORTS = [("match", gettext_lazy("Best match")), ("rating", gettext_lazy("Top rated")), ("price_asc", gettext_lazy("Lowest price")),
+         ("price_desc", gettext_lazy("Highest price")), ("sessions", gettext_lazy("Most sessions")), ("newest", gettext_lazy("Newest"))]
 
 
 def _dec(v):
@@ -235,8 +235,8 @@ def book(request, pk):
                         student=request.user, tutor=tutor, subject=subj, scheduled_at=start,
                         duration_minutes=q["duration"], package=q["package"], is_trial=trial, delivery=cd["delivery"],
                         rate=q["rate"], discount_pct=q["discount_pct"], price=q["total"], goal=cd["goal"])
-                    notify(tutor.user, L("New booking request"),
-                           (L("%(student)s requested a lesson on %(date)s."),
+                    notify(tutor.user, gettext_lazy("New booking request"),
+                           (gettext_lazy("%(student)s requested a lesson on %(date)s."),
                             {"student": str(request.user), "date": timezone.localtime(start).strftime("%d.%m %H:%M")}),
                            "BOOKING", reverse("session_detail", args=[s.pk]))
             if not form.errors:

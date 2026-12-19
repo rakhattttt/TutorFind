@@ -8,16 +8,16 @@ from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext as _, gettext_lazy as L
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.http import require_POST
 
 from ..forms import RescheduleForm, ResourceForm, ReviewForm
 from ..models import AgendaItem, ContactInquiry, Review, Session, SessionResource, notify
 from .common import admins, serve_private
 
-TABS = [("all", L("All")), ("PENDING", L("Pending")), ("CONFIRMED", L("Confirmed")),
-        ("RESCHEDULED", L("Rescheduled")), ("COMPLETED", L("Completed")), ("CANCELLED", L("Cancelled")),
-        ("DISPUTED", L("Disputed"))]
+TABS = [("all", gettext_lazy("All")), ("PENDING", gettext_lazy("Pending")), ("CONFIRMED", gettext_lazy("Confirmed")),
+        ("RESCHEDULED", gettext_lazy("Rescheduled")), ("COMPLETED", gettext_lazy("Completed")), ("CANCELLED", gettext_lazy("Cancelled")),
+        ("DISPUTED", gettext_lazy("Disputed"))]
 
 
 def _base_qs(user):
@@ -56,7 +56,7 @@ def _get_session(request, pk):
     return s
 
 
-STEPS = [("PENDING", L("Requested")), ("CONFIRMED", L("Confirmed")), ("COMPLETED", L("Completed")), ("REVIEWED", L("Reviewed"))]
+STEPS = [("PENDING", gettext_lazy("Requested")), ("CONFIRMED", gettext_lazy("Confirmed")), ("COMPLETED", gettext_lazy("Completed")), ("REVIEWED", gettext_lazy("Reviewed"))]
 
 
 @login_required
@@ -114,12 +114,12 @@ def session_action(request, pk, action):
                 return redirect("session_detail", pk=pk)
             s.status, s.responded_at = Session.CONFIRMED, s.responded_at or now
             s.save(update_fields=["status", "responded_at"])
-        _tell_other(s, me, L("Lesson confirmed"), (L("Your lesson on %(d)s is confirmed."), {"d": _when(s)}))
+        _tell_other(s, me, gettext_lazy("Lesson confirmed"), (gettext_lazy("Your lesson on %(d)s is confirmed."), {"d": _when(s)}))
         messages.success(request, _("Lesson confirmed. The student has been notified."))
     elif action == "decline" and (is_tutor or is_admin) and s.status == Session.PENDING:
         s.status, s.responded_at, s.status_note = Session.CANCELLED, now, "DECLINED: " + reason
         s.save(update_fields=["status", "responded_at", "status_note"])
-        _tell_other(s, me, L("Request declined"), (L("The tutor could not take the lesson on %(d)s. Reason: %(r)s"),
+        _tell_other(s, me, gettext_lazy("Request declined"), (gettext_lazy("The tutor could not take the lesson on %(d)s. Reason: %(r)s"),
                                                    {"d": _when(s), "r": reason or "—"}))
         messages.success(request, _("Request declined."))
     elif action == "cancel" and (is_student or is_tutor or is_admin) and s.status in (Session.PENDING, Session.CONFIRMED, Session.RESCHEDULED):
@@ -129,7 +129,7 @@ def session_action(request, pk, action):
         s.status, s.status_note = Session.CANCELLED, "CANCELLED: " + reason
         s.proposed_at = None
         s.save(update_fields=["status", "status_note", "proposed_at"])
-        _tell_other(s, me, L("Lesson cancelled"), (L("%(who)s cancelled the lesson on %(d)s. Reason: %(r)s"),
+        _tell_other(s, me, gettext_lazy("Lesson cancelled"), (gettext_lazy("%(who)s cancelled the lesson on %(d)s. Reason: %(r)s"),
                                                    {"who": str(me), "d": _when(s), "r": reason}))
         messages.success(request, _("Lesson cancelled."))
     elif action == "complete" and (is_tutor or is_admin) and s.status == Session.CONFIRMED:
@@ -138,7 +138,7 @@ def session_action(request, pk, action):
             return redirect("session_detail", pk=pk)
         s.status = Session.COMPLETED
         s.save(update_fields=["status"])
-        _tell_other(s, me, L("Lesson completed"), L("How did it go? Leave a quick review to help other students."))
+        _tell_other(s, me, gettext_lazy("Lesson completed"), gettext_lazy("How did it go? Leave a quick review to help other students."))
         messages.success(request, _("Marked as completed."))
     elif action == "dispute" and is_student and s.status == Session.COMPLETED:
         if not reason:
@@ -149,9 +149,9 @@ def session_action(request, pk, action):
         ContactInquiry.objects.create(name=str(me), email=me.email, kind="DISPUTE", session_code=s.code,
                                       message=reason, user=me)
         for a in admins():
-            notify(a, L("New dispute opened"), (L("Session %(c)s: %(r)s"), {"c": s.code, "r": reason[:100]}),
+            notify(a, gettext_lazy("New dispute opened"), (gettext_lazy("Session %(c)s: %(r)s"), {"c": s.code, "r": reason[:100]}),
                    "SYSTEM", "/admin-panel/inquiries/")
-        _tell_other(s, me, L("A dispute was opened"), (L("Session %(c)s is under review by our team."), {"c": s.code}))
+        _tell_other(s, me, gettext_lazy("A dispute was opened"), (gettext_lazy("Session %(c)s is under review by our team."), {"c": s.code}))
         messages.success(request, _("Dispute opened. Our team will contact you within 1 business day."))
     elif action == "reschedule" and (is_student or is_tutor) and s.status in (Session.PENDING, Session.CONFIRMED):
         form = RescheduleForm(request.POST)
@@ -169,7 +169,7 @@ def session_action(request, pk, action):
             s.previous_status, s.status = s.status, Session.RESCHEDULED
             s.proposed_at, s.proposed_by, s.status_note = new, me, "RESCHEDULE: " + form.cleaned_data["reason"]
             s.save(update_fields=["previous_status", "status", "proposed_at", "proposed_by", "status_note"])
-            _tell_other(s, me, L("New time proposed"), (L("%(who)s proposed moving the lesson to %(d)s."),
+            _tell_other(s, me, gettext_lazy("New time proposed"), (gettext_lazy("%(who)s proposed moving the lesson to %(d)s."),
                                                         {"who": str(me), "d": _when(s, new)}))
             messages.success(request, _("New time proposed. Waiting for the other person to respond."))
     elif action in ("accept_time", "decline_time") and s.status == Session.RESCHEDULED and \
@@ -181,11 +181,11 @@ def session_action(request, pk, action):
                 return redirect("session_detail", pk=pk)
             s.scheduled_at, s.status = s.proposed_at, Session.CONFIRMED
             s.responded_at = s.responded_at or now
-            _tell_other(s, me, L("New time accepted"), (L("Your lesson is now on %(d)s."), {"d": _when(s, s.proposed_at)}))
+            _tell_other(s, me, gettext_lazy("New time accepted"), (gettext_lazy("Your lesson is now on %(d)s."), {"d": _when(s, s.proposed_at)}))
             messages.success(request, _("New time accepted. The lesson is confirmed."))
         else:
             s.status = s.previous_status or Session.PENDING
-            _tell_other(s, me, L("New time declined"), (L("The original time %(d)s stays."), {"d": _when(s)}))
+            _tell_other(s, me, gettext_lazy("New time declined"), (gettext_lazy("The original time %(d)s stays."), {"d": _when(s)}))
             messages.success(request, _("Proposal declined. The original time stays."))
         s.proposed_at, s.proposed_by = None, None
         s.save(update_fields=["scheduled_at", "status", "proposed_at", "proposed_by", "responded_at"])
@@ -225,7 +225,7 @@ def recap_save(request, pk):
         raise PermissionDenied
     s.recap = request.POST.get("recap", "").strip()[:3000]
     s.save(update_fields=["recap"])
-    notify(s.student, L("Lesson notes added"), L("Your tutor added a recap to your lesson."), "BOOKING",
+    notify(s.student, gettext_lazy("Lesson notes added"), gettext_lazy("Your tutor added a recap to your lesson."), "BOOKING",
            reverse("session_detail", args=[s.pk]))
     messages.success(request, _("Recap saved and shared with the student."))
     return redirect(reverse("session_detail", args=[pk]) + "#agenda")
@@ -252,7 +252,7 @@ def resource_upload(request, pk):
         return redirect(reverse("session_detail", args=[pk]) + "#files")
     res.save()
     other = s.tutor.user if request.user.id == s.student_id else s.student
-    notify(other, L("New file shared"), (L("%(who)s shared %(f)s."), {"who": str(request.user), "f": res.name}),
+    notify(other, gettext_lazy("New file shared"), (gettext_lazy("%(who)s shared %(f)s."), {"who": str(request.user), "f": res.name}),
            "BOOKING", reverse("session_detail", args=[s.pk]) + "#files")
     messages.success(request, _("File uploaded."))
     return redirect(reverse("session_detail", args=[pk]) + "#files")
@@ -303,7 +303,7 @@ def leave_review(request, pk):
         r.tags = ",".join(form.cleaned_data.get("tag_list") or [])
         r.save()
         s.tutor.recalc_rating()
-        notify(s.tutor.user, L("New review"), (L("%(who)s rated your lesson %(n)s/5."), {"who": str(request.user), "n": r.rating}),
+        notify(s.tutor.user, gettext_lazy("New review"), (gettext_lazy("%(who)s rated your lesson %(n)s/5."), {"who": str(request.user), "n": r.rating}),
                "REVIEW", reverse("tutor_detail", args=[s.tutor_id]) + "#reviews")
         messages.success(request, _("Thanks for your review!"))
         return redirect(reverse("session_detail", args=[pk]) + "?reviewed=1")

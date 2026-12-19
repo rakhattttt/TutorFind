@@ -102,7 +102,7 @@
     let msg = "";
     if (el.validity.valueMissing) msg = t("required", "This field is required.");
     else if (el.validity.typeMismatch && el.type === "email") msg = t("email", "Enter a valid email address.");
-    else if (el.validity.tooShort) msg = t("too_short", "Too short.").replace("%s", el.minLength);
+    else if (el.validity.tooShort) msg = t("too_short", "Too short.").replace("{n}", el.minLength);
     else if (el.validity.rangeUnderflow || el.validity.rangeOverflow) msg = t("range", "Value is out of range.");
     else if (!el.validity.valid) msg = el.validationMessage;
     if (field) {

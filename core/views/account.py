@@ -6,7 +6,7 @@ from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.views import LoginView
 from django.db.models import Sum
 from django.shortcuts import redirect, render
-from django.utils.translation import gettext as _, gettext_lazy as L
+from django.utils.translation import gettext as _, gettext_lazy
 from django.views.decorators.http import require_POST
 
 from ..forms import LoginForm, NotificationPrefsForm, ProfileForm, RegisterForm, TutorProfileForm
@@ -30,7 +30,7 @@ def register(request):
         if user.is_tutor:
             TutorProfile.objects.create(user=user, languages=user.preferred_lang)
             for a in admins():
-                notify(a, L("New tutor application"), (L("%(name)s signed up as a tutor."), {"name": str(user)}),
+                notify(a, gettext_lazy("New tutor application"), (gettext_lazy("%(name)s signed up as a tutor."), {"name": str(user)}),
                        "VERIFY", "/admin-panel/verification/")
         login(request, user)
         messages.success(request, _("Welcome to TutorFind!"))
@@ -95,7 +95,7 @@ def settings_view(request):
                 tp.approval_status = TutorProfile.PENDING
                 tp.save(update_fields=["approval_status"])
                 for a in admins():
-                    notify(a, L("Tutor profile submitted for review"), str(user), "VERIFY", "/admin-panel/verification/")
+                    notify(a, gettext_lazy("Tutor profile submitted for review"), str(user), "VERIFY", "/admin-panel/verification/")
                 messages.success(request, _("Saved and sent to our team for verification."))
             else:
                 messages.success(request, _("Teaching profile saved."))
